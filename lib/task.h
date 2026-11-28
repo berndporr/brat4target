@@ -124,6 +124,11 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          */
         std::shared_ptr<AbstractTask> taskWhichSentMessage = nullptr;
 
+        /**
+         * @brief The world snapshot.
+         */
+         std::shared_ptr<b2World> world = nullptr;
+
         /** 
          * @brief Constructor which fills both the reason and pointer to this class.
          */
@@ -633,6 +638,9 @@ class TargetTask : public AbstractTask
                     threats.nLeft, threats.nRight);
                 TerminationMessage tm (TerminationMessage::ObstacleDetected,
                                        shared_from_this ());
+                // We also need to transmit the world it has happened to allow for
+                // simulations in it.
+                tm.world = world;
                 terminatedEvent (tm);
             }
         }

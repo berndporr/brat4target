@@ -264,6 +264,7 @@ class ReactiveConfigurator : public BaseConfigurator
         {
             setCurrentTask (std::make_shared<EndTask> ());
             bratlogger.log ("Reached max tasks. Stopping!");
+            return;
         }
         setCurrentTask (terminationMessage2task (tm));
     }
