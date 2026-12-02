@@ -20,7 +20,7 @@ CoordinateContainer loadLIDARdata (const char *filename)
     return cc;
 }
 
-void avoid_obstacle_drive_to_arget ()
+void reactive_avoid_obstacle_drive_to_target ()
 {
     bratlogger.start ("/tmp", "test_configurator");
     printf ("->>> Reactive configurator test:\n");
@@ -35,7 +35,8 @@ void avoid_obstacle_drive_to_arget ()
         "/tmp/test_configur_close_obst_far_target_bodies_seq.tsv");
     BaseConfigurator::TaskSimulator simulator (world);
     simulator.setTarget (target_distance, target_angle);
-    std::shared_ptr<AbstractTask> task = std::make_shared<Waiting4TargetTask> ();
+    std::shared_ptr<AbstractTask> task
+        = std::make_shared<Waiting4TargetTask> ();
     task->registerMotorEvent ([&] (const float l, const float r) {
         printf ("Motor event: %f,%f\n", l, r);
     });
@@ -48,4 +49,30 @@ void avoid_obstacle_drive_to_arget ()
     }
 }
 
-int main (int, char **) { avoid_obstacle_drive_to_arget (); }
+void plan2avoid_obstacle_drive_to_target ()
+{
+    bratlogger.start ("/tmp", "test_configurator");
+    printf ("->>> Planning configurator test:\n");
+    CoordinateContainer coords
+        = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
+    WorldClusterBuilder worldBuilder;
+    std::shared_ptr<b2World> world
+        = worldBuilder.buildWorld (coords, b2Transform_zero);
+    worldBuilder.exportWorldToSVG (
+        "/tmp/test_configur_close_obst_far_target_bodies_seq.svg");
+    worldBuilder.bodies_dump (
+        "/tmp/test_configur_close_obst_far_target_bodies_seq.tsv");
+    BaseConfigurator::TaskSimulator simulator (world);
+    simulator.setTarget (target_distance, target_angle);
+    std::shared_ptr<AbstractTask> task
+        = std::make_shared<Waiting4TargetTask> ();
+    task->registerMotorEvent ([&] (const float l, const float r) {
+        printf ("Motor event: %f,%f\n", l, r);
+    });
+    AvoidancePlanningConfigurator configurator;
+    AvoidancePlanningConfigurator::State state;
+    state.tm = simulator.run (task);
+    state.task = task;
+}
+
+int main (int, char **) { reactive_avoid_obstacle_drive_to_target (); }

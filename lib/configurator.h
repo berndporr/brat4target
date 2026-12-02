@@ -9,16 +9,6 @@
 #include <memory>
 #include <optional>
 #include <sys/stat.h>
-#include <vector>
-
-/** 
- * @brief Cognitive map node.
- */
-struct State
-{
-    std::vector<std::shared_ptr<State> > children;
-    std::shared_ptr<AbstractTask> task = std::make_shared<EndTask> ();
-};
 
 /**
  * @brief Decides which task is next after it has terminated.
@@ -272,4 +262,164 @@ class ReactiveConfigurator : public BaseConfigurator
   private:
     int maxTasks = 0xfffffff;
     int nTasks = 1;
+};
+
+class AvoidancePlanningConfigurator : public BaseConfigurator
+{
+  public:
+
+  /**
+   * @brief Cognitive map
+   * A node (state) has optional branches to avoid to the left, to the right
+   * or drive towards the target.
+   */
+    struct State
+    {
+        std::shared_ptr<State> avoidLeft;
+        std::shared_ptr<State> avoidRight;
+        std::shared_ptr<State> target;
+        std::shared_ptr<AbstractTask> task;
+        AbstractTask::TerminationMessage tm;
+    };
+
+    void simulate (std::shared_ptr<State> state,
+                   BaseConfigurator::TaskSimulator simulator, int depth = 1)
+    {
+        bratlogger.log ("AvoidancePlanningConfigurator: sim");
+        if (depth > maxDepth)
+        {
+            bratlogger.log (
+                "AvoidancePlanningConfigurator: max depth reached.");
+            return;
+        }
+        switch (state->tm.terminationReason)
+        {
+        case AbstractTask::TerminationMessage::TargetDetected:
+            bratlogger.log ("AvoidancePlanningConfigurator: Target detected. "
+                            "We are targeting.");
+            return;
+        case AbstractTask::TerminationMessage::ObstacleDetected:
+        {
+            bratlogger.log (
+                "AvoidancePlanningConfigurator: obstacle detected. depth=%d",depth);
+            state->avoidLeft = std::make_shared<State> ();
+            state->avoidRight = std::make_shared<State> ();
+            state->avoidLeft->task
+                = std::make_shared<AvoidTask> (AvoidTask::LEFT);
+            state->avoidRight->task
+                = std::make_shared<AvoidTask> (AvoidTask::RIGHT);
+            BaseConfigurator::TaskSimulator simulatorLeft = simulator;
+            BaseConfigurator::TaskSimulator simulatorRight = simulator;
+            state->avoidLeft->tm = simulatorLeft.run (state->avoidLeft->task);
+            state->avoidRight->tm
+                = simulatorRight.run (state->avoidRight->task);
+            simulate (state->avoidLeft, simulatorLeft, depth + 1);
+            simulate (state->avoidRight, simulatorRight, depth + 1);
+            return;
+        }
+        case AbstractTask::TerminationMessage::ObstacleAvoided:
+        {
+            bratlogger.log (
+                "AvoidancePlanningConfigurator: obstacle avoided. depth=%d",depth);
+            state->target = std::make_shared<State> ();
+            state->target->task = std::make_shared<TargetTask> ();
+            BaseConfigurator::TaskSimulator simulatorTarget = simulator;
+            state->target->tm = simulatorTarget.run (state->target->task);
+            simulate (state->target, simulatorTarget, depth + 1);
+            return;
+        }
+        case AbstractTask::TerminationMessage::TargetReached:
+            return;
+        case AbstractTask::TerminationMessage::INVALID:
+            return;
+        }
+        bratlogger.log (
+            "ReactiveConfigurator: Message==??? (BUG?): stopping.");
+        return;
+    }
+
+    /**
+     * @brief Turns termination reason into a task.
+     * Translates termination reasons from the termination message into
+     * a new task. It constructs that new task and returns it.
+     * This method is static so that unit tests can test it without
+     * creating an instance of the configurator.
+     **/
+    static std::unique_ptr<AbstractTask>
+    terminationMessage2task (AbstractTask::TerminationMessage tm)
+    {
+        bratlogger.log ("Reactive: onTaskTerminated");
+        switch (tm.terminationReason)
+        {
+        case AbstractTask::TerminationMessage::TargetDetected:
+            bratlogger.log (
+                "ReactiveConfigurator: Target detected. We are targeting.");
+            return std::make_unique<TargetTask> (tm.taskWhichSentMessage);
+        case AbstractTask::TerminationMessage::ObstacleDetected:
+        {
+            const AbstractTask::Threats thr
+                = tm.taskWhichSentMessage->getThreats ();
+            bratlogger.log (
+                "ReactiveConfigurator: Obstacle detected: l=%d, r=%d",
+                thr.nLeft, thr.nRight);
+            if (thr.nLeft > thr.nRight)
+            {
+                bratlogger.log ("ReactiveConfigurator: Avoidance to the "
+                                "RIGHT b/c obstacle to the left.");
+                return std::make_unique<AvoidTask> (
+                    tm.taskWhichSentMessage, AvoidTask::AvoidDirecton::RIGHT);
+            }
+            else
+            {
+                bratlogger.log ("ReactiveConfigurator: Avoidance to the "
+                                "LEFT b/c obstacle to the right.");
+                return std::make_unique<AvoidTask> (
+                    tm.taskWhichSentMessage, AvoidTask::AvoidDirecton::LEFT);
+            }
+        }
+        break;
+        case AbstractTask::TerminationMessage::ObstacleAvoided:
+            bratlogger.log ("ReactiveConfigurator: Obstacle avoided. Now "
+                            "targeting again.");
+            return std::make_unique<TargetTask> (tm.taskWhichSentMessage);
+        case AbstractTask::TerminationMessage::TargetReached:
+            bratlogger.log ("ReactiveConfigurator: TargetReached: stopping.");
+            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
+        case AbstractTask::TerminationMessage::INVALID:
+            bratlogger.log (
+                "ReactiveConfigurator: Message==INVALID (BUG?): stopping.");
+            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
+        }
+        bratlogger.log (
+            "ReactiveConfigurator: Message==??? (BUG?): stopping.");
+        return std::make_unique<EndTask> (tm.taskWhichSentMessage);
+    }
+
+    /**
+     * @brief Max number of tasks in a sequence. 
+     * If it's more than max tasks the configurator will stop the robot with a EndTask.
+     */
+    void setMaxTasks (int mt) { maxTasks = mt; }
+
+  protected:
+    /**
+     * @brief Event: the current task has signalled that it's terminated.
+     * Create a new task if the number of max tasks hasn't been reached.
+     */
+    virtual void
+    onTaskTerminated (AbstractTask::TerminationMessage tm) override
+    {
+        if (nTasks > maxTasks)
+        {
+            setCurrentTask (std::make_shared<EndTask> ());
+            bratlogger.log ("Reached max tasks. Stopping!");
+            return;
+        }
+        setCurrentTask (terminationMessage2task (tm));
+    }
+
+  private:
+    int maxTasks = 0xfffffff;
+    int nTasks = 1;
+    int maxDepth = 5;
 };
