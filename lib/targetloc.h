@@ -24,14 +24,14 @@ struct TargetLocSettings
      * @brief Camera field of view. 
      * Default: 62.2 degrees.
      */
-    float fieldOfView = 62.2 / 180.0 * M_PI;
+    float fieldOfView = 79 / 180.0 * M_PI;
 
     /**
      * @brief Factor mapping from QR code size to distance.
      * Distance is inferred from the height of the QR code.
      * QR code height must be 8cm.
      */
-    float QRcodeYsize2distance = 0.108;
+    float QRcodeYsize2distance = 0.11;
 };
 
 /**

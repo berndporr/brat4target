@@ -27,7 +27,7 @@ with these components:
 ### Development packages
 
 ```
-sudo apt install g++ cmake libopencv-dev libboost-all-dev xorg-dev libglu1-mesa-dev libgtest-dev xauth x11-apps xfonts-base
+sudo apt install g++ cmake libopencv-dev libboost-all-dev xorg-dev libglu1-mesa-dev libgtest-dev xauth x11-apps xfonts-base libbox2d-dev
 ```
 
 ### Install powersave service
@@ -46,6 +46,18 @@ git checkout brat4target
 cd brat4target
 cmake .
 make
+```
+
+## Running
+
+Print out the [qr-code.pdf](qr-code.pdf) and glue it on an obstacle.
+
+Put more obstacles in the playground.
+
+Run (for now)
+
+```
+./reactive
 ```
 
 ## Credits
