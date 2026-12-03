@@ -1,6 +1,7 @@
 #pragma once
 
 #include "debug.h"
+#include "lib/const.h"
 #include "robot.h"
 #include "task.h"
 #include <box2d/b2_math.h>
@@ -121,17 +122,22 @@ class BaseConfigurator
          * The simulator is initialised with the world (LIDAR scan). The LIDAR
          * scan stays always the same while run() can be called multiple times
          * with different tasks.
+         * @param _world The world to simulate in.
+         * @param _start The position and orientation of the robot at the start.
          */
-        TaskSimulator (std::shared_ptr<b2World> _world)
+        TaskSimulator (std::shared_ptr<b2World> _world,
+                       b2Transform _start = b2Transform_zero)
         {
             world = _world;
-            start = b2Transform_zero;
+            start = _start;
         }
 
         /**
          * @brief Setting the target locaton (radius and angle).
          * This will then be turned into callbacks onTargetDetected 
          * by the simulator for the task being executed.
+         * @param r Distance to target in m
+         * @param phi Angle to target in rad
          */
         void setTarget (float r, float phi)
         {
@@ -142,8 +148,18 @@ class BaseConfigurator
         }
 
         /**
+         * @brief Sets the field of view of the camera.
+         * 
+         * @param phi The angle in rad.
+         */
+        void setCameraAngle (float phi) { cameraAngle = phi; }
+
+        /**
          * @brief Runs the task in box2d till it terminates.
          * Optionally, one can add a file which logs the coordinates of the robot till it terminates.
+         * @param task The task which turns sensor events into motor events.
+         * @param plan_file An optional filename for dumping the coordinates of the robot.
+         * @return AbstractTask::TerminationMessage The reason why it has terminated.
          */
         AbstractTask::TerminationMessage
         run (std::shared_ptr<AbstractTask> task,
@@ -153,7 +169,6 @@ class BaseConfigurator
         float cameraAngle = M_PI / 2;
         void checkTarget (Robot &robot, std::shared_ptr<AbstractTask> task);
         std::shared_ptr<b2World> world;
-        float theta = 0;
         b2Transform start = b2Transform_zero;
         std::optional<b2Vec2> targetPos;
     };
@@ -267,20 +282,40 @@ class ReactiveConfigurator : public BaseConfigurator
 class AvoidancePlanningConfigurator : public BaseConfigurator
 {
   public:
-    /**
+  /**
    * @brief Cognitive map
-   * A state is a task which has terminated and has follow up
-   * states of terminated tasks.
+   * A state contains a terminated task and has follow up
+   * states which in turn again contain terminated tasks.
    * The follow up state can be a single node or a left / right
    * branch.
    */
     struct State
     {
+        /**
+         * @brief Optional child node which contains an avoidance to the left
+         */
         std::shared_ptr<State> avoidLeft;
+
+        /**
+         * @brief Optional child node which contains an avoidance to the right
+         */
         std::shared_ptr<State> avoidRight;
+
+        /**
+         * @brief Optional child node which has only a single option.
+         */
         std::shared_ptr<State> single;
-        std::shared_ptr<AbstractTask> task;
-        AbstractTask::TerminationMessage tm;
+
+        /**
+         * @brief Termination reason of the task.
+         * This must be set.
+         */
+        AbstractTask::TerminationMessage terminationMessage;
+
+        /**
+         * @brief Default constructor mostly for constructing the tree.
+         */
+        State () = default;
     };
 
     /**
@@ -300,17 +335,17 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 "AvoidancePlanningConfigurator: max depth reached.");
             return;
         }
-        switch (state->tm.terminationReason)
+        switch (state->terminationMessage.terminationReason)
         {
         case AbstractTask::TerminationMessage::TargetDetected:
         {
             bratlogger.log ("AvoidancePlanningConfigurator: Target detected. "
                             "We are targeting.");
             state->single = std::make_shared<State> ();
-            state->single->task = std::make_shared<TargetTask> (
-                state->tm.taskWhichSentMessage);
+            auto task = std::make_shared<TargetTask> (
+                state->terminationMessage.taskWhichSentMessage);
             BaseConfigurator::TaskSimulator simulatorTarget = simulator;
-            state->single->tm = simulatorTarget.run (state->single->task);
+            state->single->terminationMessage = simulatorTarget.run (task);
             simulate (state->single, simulatorTarget, depth + 1);
             return;
         }
@@ -321,15 +356,14 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 depth);
             state->avoidLeft = std::make_shared<State> ();
             state->avoidRight = std::make_shared<State> ();
-            state->avoidLeft->task = std::make_shared<AvoidTask> (
-                state->tm.taskWhichSentMessage, AvoidTask::LEFT);
-            state->avoidRight->task = std::make_shared<AvoidTask> (
-                state->tm.taskWhichSentMessage, AvoidTask::RIGHT);
+            auto taskLeft = std::make_shared<AvoidTask> (
+                state->terminationMessage.taskWhichSentMessage, AvoidTask::LEFT);
+            auto taskRight = std::make_shared<AvoidTask> (
+                state->terminationMessage.taskWhichSentMessage, AvoidTask::RIGHT);
             BaseConfigurator::TaskSimulator simulatorLeft = simulator;
             BaseConfigurator::TaskSimulator simulatorRight = simulator;
-            state->avoidLeft->tm = simulatorLeft.run (state->avoidLeft->task);
-            state->avoidRight->tm
-                = simulatorRight.run (state->avoidRight->task);
+            state->avoidLeft->terminationMessage = simulatorLeft.run (taskLeft);
+            state->avoidRight->terminationMessage = simulatorRight.run (taskRight);
             simulate (state->avoidLeft, simulatorLeft, depth + 1);
             simulate (state->avoidRight, simulatorRight, depth + 1);
             return;
@@ -340,10 +374,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 "AvoidancePlanningConfigurator: obstacle avoided. depth=%d",
                 depth);
             state->single = std::make_shared<State> ();
-            state->single->task = std::make_shared<TargetTask> (
-                state->tm.taskWhichSentMessage);
+            auto task = std::make_shared<TargetTask> (
+                state->terminationMessage.taskWhichSentMessage);
             BaseConfigurator::TaskSimulator simulatorTarget = simulator;
-            state->single->tm = simulatorTarget.run (state->single->task);
+            state->single->terminationMessage = simulatorTarget.run (task);
             simulate (state->single, simulatorTarget, depth + 1);
             return;
         }

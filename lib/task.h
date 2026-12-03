@@ -144,6 +144,17 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @brief Default constructor which constructs an invalid message.
          */
         TerminationMessage () = default;
+
+        /**
+         * @brief Construct a new Termination Message
+         * 
+         * @param _world The world context where the termination happend.
+         * @param _task The task which just terminated and emitted the message.
+         */
+        TerminationMessage (std::shared_ptr<AbstractTask> _task, std::shared_ptr<b2World> _world = nullptr) {
+            world = _world;
+            taskWhichSentMessage = _task;
+        }
     };
 
     /**

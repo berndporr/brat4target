@@ -66,11 +66,11 @@ void plan2avoid_obstacle_drive_to_target ()
     simulator.setTarget (target_distance, target_angle);
     AvoidancePlanningConfigurator configurator;
     auto state = std::make_shared<AvoidancePlanningConfigurator::State> ();
-    state->task = std::make_shared<Waiting4TargetTask> ();
-    state->task->registerMotorEvent ([&] (const float l, const float r) {
+    auto task = std::make_shared<Waiting4TargetTask> ();
+    task->registerMotorEvent ([&] (const float l, const float r) {
         printf ("Motor event: %f,%f\n", l, r);
     });
-    state->tm = simulator.run (state->task);
+    state->terminationMessage = simulator.run (task);
     configurator.simulate (state, simulator);
 }
 

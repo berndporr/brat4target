@@ -35,8 +35,8 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
 {
     FILE *robotPath = nullptr;
     Robot robot (world, start);
-    theta = start.q.GetAngle ();
-    AbstractTask::TerminationMessage simResult;
+    float theta = start.q.GetAngle ();
+    AbstractTask::TerminationMessage simResult(task,world);
     bool running = true;
     task->registerTerminated ([&] (AbstractTask::TerminationMessage tm) {
         running = false;
