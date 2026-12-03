@@ -613,6 +613,9 @@ class TargetTask : public AbstractTask
         targetTracker->onGyroTurn (dphi);
         // loging how that was corrected
         logTargetAngle ();
+        if (!getTargetAngle()) {
+            bratlogger.log("BUG: We are in the TargetTask but we have no target angle.");
+        }
         // We generate a new motor event based on the new target angle.
         targetAngle2MotorAngularVelocity ();
     }

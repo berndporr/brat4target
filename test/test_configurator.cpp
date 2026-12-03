@@ -70,9 +70,8 @@ void plan2avoid_obstacle_drive_to_target ()
     task->registerMotorEvent ([&] (const float l, const float r) {
         printf ("Motor event: %f,%f\n", l, r);
     });
-    std::string debugout = std::format ("/tmp/configurator_w.tsv");
-    state->terminationMessage = simulator.run (task,debugout);
-    configurator.setMaxDepth(10);
+    state->terminationMessage = simulator.run (task);
+    configurator.setMaxDepth(3);
     configurator.simulate (state, simulator, "w", true);
 }
 

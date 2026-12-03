@@ -330,6 +330,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                    BaseConfigurator::TaskSimulator simulator, std::string depth = "",
                    bool debug = false)
     {
+        const std::string prefix = "/tmp/AvoidancePlanningConfigurator";
         bratlogger.log ("AvoidancePlanningConfigurator: sim. Depth = %s",
                         depth.c_str());
         if (depth.length() > maxDepth)
@@ -353,7 +354,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             if (debug)
             {
                 debugout
-                    = std::format ("/tmp/configurator_{}.tsv", depth);
+                    = std::format ("{}_{}.tsv", prefix, depth);
             }
             state->single->terminationMessage
                 = simulatorTarget.run (task, debugout);
@@ -381,13 +382,13 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             if (debug)
             {
                 debugoutLeft
-                    = std::format ("/tmp/configurator_{}.tsv", depthLeft);
+                    = std::format ("{}_{}.tsv", prefix, depthLeft);
             }
             std::string debugoutRight;
             if (debug)
             {
                 debugoutRight
-                    = std::format ("/tmp/configurator_{}.tsv", depthRight);
+                    = std::format ("{}_{}.tsv", prefix, depthRight);
             }
             state->avoidLeft->terminationMessage
                 = simulatorLeft.run (taskLeft, debugoutLeft);
@@ -411,7 +412,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             if (debug)
             {
                 debugout
-                    = std::format ("/tmp/configurator_{}.tsv", depth);
+                    = std::format ("{}_{}.tsv", prefix, depth);
             }
             state->single->terminationMessage
                 = simulatorTarget.run (task, debugout);

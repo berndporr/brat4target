@@ -27,7 +27,7 @@ void drive_to_target ()
     printf ("Drive to target:\n");
     bratlogger.start ("/tmp", "sim", "drive2target.txt");
     auto task = std::make_shared<TargetTask> ();
-    task->setLinearSpeed(LINEAR_SPEED_DEFAULT);
+    task->setLinearSpeed (LINEAR_SPEED_DEFAULT);
     CoordinateContainer coords = loadLIDARdata ("lidar_scans/far_target.tsv");
     WorldClusterBuilder worldBuilder;
     std::shared_ptr<b2World> world
@@ -43,41 +43,15 @@ void drive_to_target ()
     printf ("\n");
 }
 
-void avoid_obstacle (AvoidTask::AvoidDirecton ad)
-{
-    printf ("Avoid obstacle:\n");
-    auto filename = std::format ("avoid_obstacle{}.txt", (int)ad);
-    bratlogger.start ("/tmp", "sim", filename);
-    auto task = std::make_shared<AvoidTask> (ad);
-    task->setLinearSpeed(LINEAR_SPEED_DEFAULT);
-    CoordinateContainer coords
-        = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
-    WorldClusterBuilder worldBuilder;
-    std::shared_ptr<b2World> world
-        = worldBuilder.buildWorld (coords, b2Transform_zero);
-    worldBuilder.exportWorldToSVG (
-        "/tmp/test_configur_close_obst_far_target_bodies.svg");
-    worldBuilder.bodies_dump (
-        "/tmp/test_configur_close_obst_far_target_bodies.tsv");
-    task->registerMotorEvent ([&] (const float l, const float r) {
-        printf ("Motor event: %f,%f\n", l, r);
-    });
-    BaseConfigurator::TaskSimulator simulator (world);
-    simulator.setTarget (target_distance, target_angle);
-    filename = std::format (
-        "/tmp/test_configur_close_obst_far_target_sim_dir_ad{}.tsv", (int)ad);
-    simulator.run (task, filename);
-    printf ("\n");
-}
-
 void avoid_obstacle_drive_to_target (AvoidTask::AvoidDirecton ad)
 {
     printf ("->>> Avoid obstacle & drive to target:\n");
+    std::string prefix = "/tmp/test_configur_close_obst_far_target_sim_ad";
     auto filename
         = std::format ("avoid_obstacle_drive_to_target{}.txt", (int)ad);
     bratlogger.start ("/tmp/", "sim", filename);
     auto taskAvoid = std::make_shared<AvoidTask> (ad);
-    taskAvoid->setLinearSpeed(LINEAR_SPEED_DEFAULT);
+    taskAvoid->setLinearSpeed (LINEAR_SPEED_DEFAULT);
     CoordinateContainer coords
         = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
     WorldClusterBuilder worldBuilder;
@@ -93,15 +67,11 @@ void avoid_obstacle_drive_to_target (AvoidTask::AvoidDirecton ad)
     BaseConfigurator::TaskSimulator simulator (world);
     simulator.setTarget (target_distance, target_angle);
     printf ("->Avoid obstacle:\n");
-    filename = std::format (
-        "/tmp/test_configur_close_obst_far_target_sim_ad{}_seq_avoid.tsv",
-        (int)ad);
+    filename = std::format ("{}_{}_seq_avoid.tsv", prefix, (int)ad);
     simulator.run (taskAvoid, filename);
     auto taskTarget = std::make_shared<TargetTask> (taskAvoid);
     printf ("->>> Drive to target:\n");
-    filename = std::format (
-        "/tmp/test_configur_close_obst_far_target_sim_ad{}_seq_target.tsv",
-        (int)ad);
+    filename = std::format ("{}_{}_seq_target.tsv", prefix, (int)ad);
     simulator.run (taskTarget, filename);
     printf ("\n");
 }
@@ -109,8 +79,6 @@ void avoid_obstacle_drive_to_target (AvoidTask::AvoidDirecton ad)
 int main (int, char **)
 {
     drive_to_target ();
-    avoid_obstacle (AvoidTask::LEFT);
-    avoid_obstacle (AvoidTask::RIGHT);
     avoid_obstacle_drive_to_target (AvoidTask::LEFT);
     avoid_obstacle_drive_to_target (AvoidTask::RIGHT);
 }
