@@ -163,7 +163,6 @@ void AvoidTask::onLIDARworld (std::shared_ptr<b2World> world,
         {
             TerminationMessage tm (TerminationMessage::ObstacleAvoided,
                                    shared_from_this ());
-            tm.world = world;
             terminatedEvent (tm);
         }
     }

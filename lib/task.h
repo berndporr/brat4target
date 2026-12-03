@@ -124,11 +124,6 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          */
         std::shared_ptr<AbstractTask> taskWhichSentMessage = nullptr;
 
-        /**
-         * @brief The world snapshot.
-         */
-         std::shared_ptr<b2World> world = nullptr;
-
         /** 
          * @brief Constructor which fills both the reason and pointer to this class.
          */
@@ -148,11 +143,9 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
         /**
          * @brief Construct a new Termination Message
          * 
-         * @param _world The world context where the termination happend.
          * @param _task The task which just terminated and emitted the message.
          */
-        TerminationMessage (std::shared_ptr<AbstractTask> _task, std::shared_ptr<b2World> _world = nullptr) {
-            world = _world;
+        TerminationMessage (std::shared_ptr<AbstractTask> _task) {
             taskWhichSentMessage = _task;
         }
     };
@@ -651,7 +644,6 @@ class TargetTask : public AbstractTask
                                        shared_from_this ());
                 // We also need to transmit the world it has happened to allow for
                 // simulations in it.
-                tm.world = world;
                 terminatedEvent (tm);
             }
         }
