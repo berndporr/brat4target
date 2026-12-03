@@ -7,6 +7,7 @@
 #include <box2d/b2_math.h>
 #include <box2d/b2_world.h>
 #include <dirent.h>
+#include <format>
 #include <memory>
 #include <optional>
 #include <sys/stat.h>
@@ -162,8 +163,7 @@ class BaseConfigurator
          * @return AbstractTask::TerminationMessage The reason why it has terminated.
          */
         AbstractTask::TerminationMessage
-        run (std::shared_ptr<AbstractTask> task,
-             const char *plan_file = nullptr);
+        run (std::shared_ptr<AbstractTask> task, std::string plan_file = "");
 
       private:
         float cameraAngle = M_PI / 2;
@@ -282,7 +282,7 @@ class ReactiveConfigurator : public BaseConfigurator
 class AvoidancePlanningConfigurator : public BaseConfigurator
 {
   public:
-  /**
+    /**
    * @brief Cognitive map
    * A state contains a terminated task and has follow up
    * states which in turn again contain terminated tasks.
@@ -326,9 +326,11 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * @param depth How many times it has called itself.
      */
     void simulate (std::shared_ptr<State> state,
-                   BaseConfigurator::TaskSimulator simulator, int depth = 1)
+                   BaseConfigurator::TaskSimulator simulator, int depth = 1,
+                   bool debug = false)
     {
-        bratlogger.log ("AvoidancePlanningConfigurator: sim");
+        bratlogger.log ("AvoidancePlanningConfigurator: sim. Depth = %d",
+                        depth);
         if (depth > maxDepth)
         {
             bratlogger.log (
@@ -345,8 +347,15 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             auto task = std::make_shared<TargetTask> (
                 state->terminationMessage.taskWhichSentMessage);
             BaseConfigurator::TaskSimulator simulatorTarget = simulator;
-            state->single->terminationMessage = simulatorTarget.run (task);
-            simulate (state->single, simulatorTarget, depth + 1);
+            std::string debugout;
+            if (debug)
+            {
+                debugout
+                    = std::format ("/tmp/configurator_{}_target.tsv", depth);
+            }
+            state->single->terminationMessage
+                = simulatorTarget.run (task, debugout);
+            simulate (state->single, simulatorTarget, depth + 1, debug);
             return;
         }
         case AbstractTask::TerminationMessage::ObstacleDetected:
@@ -357,15 +366,31 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             state->avoidLeft = std::make_shared<State> ();
             state->avoidRight = std::make_shared<State> ();
             auto taskLeft = std::make_shared<AvoidTask> (
-                state->terminationMessage.taskWhichSentMessage, AvoidTask::LEFT);
+                state->terminationMessage.taskWhichSentMessage,
+                AvoidTask::LEFT);
             auto taskRight = std::make_shared<AvoidTask> (
-                state->terminationMessage.taskWhichSentMessage, AvoidTask::RIGHT);
+                state->terminationMessage.taskWhichSentMessage,
+                AvoidTask::RIGHT);
             BaseConfigurator::TaskSimulator simulatorLeft = simulator;
             BaseConfigurator::TaskSimulator simulatorRight = simulator;
-            state->avoidLeft->terminationMessage = simulatorLeft.run (taskLeft);
-            state->avoidRight->terminationMessage = simulatorRight.run (taskRight);
-            simulate (state->avoidLeft, simulatorLeft, depth + 1);
-            simulate (state->avoidRight, simulatorRight, depth + 1);
+            std::string debugoutLeft;
+            if (debug)
+            {
+                debugoutLeft
+                    = std::format ("/tmp/configurator_{}_left.tsv", depth);
+            }
+            std::string debugoutRight;
+            if (debug)
+            {
+                debugoutRight
+                    = std::format ("/tmp/configurator_{}_right.tsv", depth);
+            }
+            state->avoidLeft->terminationMessage
+                = simulatorLeft.run (taskLeft, debugoutLeft);
+            state->avoidRight->terminationMessage
+                = simulatorRight.run (taskRight, debugoutRight);
+            simulate (state->avoidLeft, simulatorLeft, depth + 1, debug);
+            simulate (state->avoidRight, simulatorRight, depth + 1, debug);
             return;
         }
         case AbstractTask::TerminationMessage::ObstacleAvoided:
@@ -377,8 +402,15 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             auto task = std::make_shared<TargetTask> (
                 state->terminationMessage.taskWhichSentMessage);
             BaseConfigurator::TaskSimulator simulatorTarget = simulator;
-            state->single->terminationMessage = simulatorTarget.run (task);
-            simulate (state->single, simulatorTarget, depth + 1);
+            std::string debugout;
+            if (debug)
+            {
+                debugout
+                    = std::format ("/tmp/configurator_{}_target.tsv", depth);
+            }
+            state->single->terminationMessage
+                = simulatorTarget.run (task, debugout);
+            simulate (state->single, simulatorTarget, depth + 1, debug);
             return;
         }
         case AbstractTask::TerminationMessage::TargetReached:
@@ -455,6 +487,13 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * If it's more than max tasks the configurator will stop the robot with a EndTask.
      */
     void setMaxTasks (int mt) { maxTasks = mt; }
+
+    /**
+     * @brief Set the Max Deph of the recursive simultions
+     * 
+     * @param _max The max depth.
+     */
+    void setMaxDepth (int _max) { maxDepth = _max; }
 
   protected:
     /**

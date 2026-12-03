@@ -31,7 +31,7 @@ void BaseConfigurator::TaskSimulator::checkTarget (
 
 AbstractTask::TerminationMessage
 BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
-                                      const char *plan_file)
+                                      std::string plan_file)
 {
     FILE *robotPath = nullptr;
     Robot robot (world, start);
@@ -44,9 +44,9 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
         bratlogger.log (
             "BaseConfigurator::TaskSimulator::run Simulation terminating.");
     });
-    if (plan_file)
+    if (!(plan_file.empty()))
     {
-        robotPath = fopen (plan_file, "wt");
+        robotPath = fopen (plan_file.c_str(), "wt");
     }
     // needs to be called before it can be used. Sets for example the wheel speed.
     task->onStart ();

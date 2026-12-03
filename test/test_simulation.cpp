@@ -66,7 +66,7 @@ void avoid_obstacle (AvoidTask::AvoidDirecton ad)
     simulator.setTarget (target_distance, target_angle);
     filename = std::format (
         "/tmp/test_configur_close_obst_far_target_sim_dir_ad{}.tsv", (int)ad);
-    simulator.run (task, filename.c_str());
+    simulator.run (task, filename);
     printf ("\n");
 }
 
@@ -96,13 +96,13 @@ void avoid_obstacle_drive_to_target (AvoidTask::AvoidDirecton ad)
     filename = std::format (
         "/tmp/test_configur_close_obst_far_target_sim_ad{}_seq_avoid.tsv",
         (int)ad);
-    simulator.run (taskAvoid, filename.c_str ());
+    simulator.run (taskAvoid, filename);
     auto taskTarget = std::make_shared<TargetTask> (taskAvoid);
     printf ("->>> Drive to target:\n");
     filename = std::format (
         "/tmp/test_configur_close_obst_far_target_sim_ad{}_seq_target.tsv",
         (int)ad);
-    simulator.run (taskTarget, filename.c_str ());
+    simulator.run (taskTarget, filename);
     printf ("\n");
 }
 
