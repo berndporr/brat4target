@@ -267,21 +267,29 @@ class ReactiveConfigurator : public BaseConfigurator
 class AvoidancePlanningConfigurator : public BaseConfigurator
 {
   public:
-
-  /**
+    /**
    * @brief Cognitive map
-   * A node (state) has optional branches to avoid to the left, to the right
-   * or drive towards the target.
+   * A state is a task which has terminated and has follow up
+   * states of terminated tasks.
+   * The follow up state can be a single node or a left / right
+   * branch.
    */
     struct State
     {
         std::shared_ptr<State> avoidLeft;
         std::shared_ptr<State> avoidRight;
-        std::shared_ptr<State> target;
+        std::shared_ptr<State> single;
         std::shared_ptr<AbstractTask> task;
         AbstractTask::TerminationMessage tm;
     };
 
+    /**
+     * @brief Simulates the next steps ahead by choosing various tasks.
+     * This is done recursively by calling itself over and over again.
+     * @param state The current state.
+     * @param simulator The underlying simulator with the world and robot.
+     * @param depth How many times it has called itself.
+     */
     void simulate (std::shared_ptr<State> state,
                    BaseConfigurator::TaskSimulator simulator, int depth = 1)
     {
@@ -295,19 +303,28 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         switch (state->tm.terminationReason)
         {
         case AbstractTask::TerminationMessage::TargetDetected:
+        {
             bratlogger.log ("AvoidancePlanningConfigurator: Target detected. "
                             "We are targeting.");
+            state->single = std::make_shared<State> ();
+            state->single->task = std::make_shared<TargetTask> (
+                state->tm.taskWhichSentMessage);
+            BaseConfigurator::TaskSimulator simulatorTarget = simulator;
+            state->single->tm = simulatorTarget.run (state->single->task);
+            simulate (state->single, simulatorTarget, depth + 1);
             return;
+        }
         case AbstractTask::TerminationMessage::ObstacleDetected:
         {
             bratlogger.log (
-                "AvoidancePlanningConfigurator: obstacle detected. depth=%d",depth);
+                "AvoidancePlanningConfigurator: obstacle detected. depth=%d",
+                depth);
             state->avoidLeft = std::make_shared<State> ();
             state->avoidRight = std::make_shared<State> ();
-            state->avoidLeft->task
-                = std::make_shared<AvoidTask> (AvoidTask::LEFT);
-            state->avoidRight->task
-                = std::make_shared<AvoidTask> (AvoidTask::RIGHT);
+            state->avoidLeft->task = std::make_shared<AvoidTask> (
+                state->tm.taskWhichSentMessage, AvoidTask::LEFT);
+            state->avoidRight->task = std::make_shared<AvoidTask> (
+                state->tm.taskWhichSentMessage, AvoidTask::RIGHT);
             BaseConfigurator::TaskSimulator simulatorLeft = simulator;
             BaseConfigurator::TaskSimulator simulatorRight = simulator;
             state->avoidLeft->tm = simulatorLeft.run (state->avoidLeft->task);
@@ -320,21 +337,25 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         case AbstractTask::TerminationMessage::ObstacleAvoided:
         {
             bratlogger.log (
-                "AvoidancePlanningConfigurator: obstacle avoided. depth=%d",depth);
-            state->target = std::make_shared<State> ();
-            state->target->task = std::make_shared<TargetTask> ();
+                "AvoidancePlanningConfigurator: obstacle avoided. depth=%d",
+                depth);
+            state->single = std::make_shared<State> ();
+            state->single->task = std::make_shared<TargetTask> (
+                state->tm.taskWhichSentMessage);
             BaseConfigurator::TaskSimulator simulatorTarget = simulator;
-            state->target->tm = simulatorTarget.run (state->target->task);
-            simulate (state->target, simulatorTarget, depth + 1);
+            state->single->tm = simulatorTarget.run (state->single->task);
+            simulate (state->single, simulatorTarget, depth + 1);
             return;
         }
         case AbstractTask::TerminationMessage::TargetReached:
+            // no need to create a follow up state as we have arrived.
             return;
         case AbstractTask::TerminationMessage::INVALID:
+            // something went wrong
             return;
         }
         bratlogger.log (
-            "ReactiveConfigurator: Message==??? (BUG?): stopping.");
+            "AvoidancePlanningConfigurator: Message==??? (BUG?): stopping.");
         return;
     }
 

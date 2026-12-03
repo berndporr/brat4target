@@ -22,7 +22,7 @@ CoordinateContainer loadLIDARdata (const char *filename)
 
 void reactive_avoid_obstacle_drive_to_target ()
 {
-    bratlogger.start ("/tmp", "test_configurator");
+    bratlogger.start ("/tmp", "test_configurator_reactive");
     printf ("->>> Reactive configurator test:\n");
     CoordinateContainer coords
         = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
@@ -51,7 +51,7 @@ void reactive_avoid_obstacle_drive_to_target ()
 
 void plan2avoid_obstacle_drive_to_target ()
 {
-    bratlogger.start ("/tmp", "test_configurator");
+    bratlogger.start ("/tmp", "test_configurator_planning");
     printf ("->>> Planning configurator test:\n");
     CoordinateContainer coords
         = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
@@ -64,15 +64,18 @@ void plan2avoid_obstacle_drive_to_target ()
         "/tmp/test_configur_close_obst_far_target_bodies_seq.tsv");
     BaseConfigurator::TaskSimulator simulator (world);
     simulator.setTarget (target_distance, target_angle);
-    std::shared_ptr<AbstractTask> task
-        = std::make_shared<Waiting4TargetTask> ();
-    task->registerMotorEvent ([&] (const float l, const float r) {
+    AvoidancePlanningConfigurator configurator;
+    auto state = std::make_shared<AvoidancePlanningConfigurator::State> ();
+    state->task = std::make_shared<Waiting4TargetTask> ();
+    state->task->registerMotorEvent ([&] (const float l, const float r) {
         printf ("Motor event: %f,%f\n", l, r);
     });
-    AvoidancePlanningConfigurator configurator;
-    AvoidancePlanningConfigurator::State state;
-    state.tm = simulator.run (task);
-    state.task = task;
+    state->tm = simulator.run (state->task);
+    configurator.simulate (state, simulator);
 }
 
-int main (int, char **) { reactive_avoid_obstacle_drive_to_target (); }
+int main (int, char **)
+{
+    reactive_avoid_obstacle_drive_to_target ();
+    plan2avoid_obstacle_drive_to_target ();
+}
