@@ -11,16 +11,9 @@
 #include <iostream>
 #include <memory>
 
-int main (int nargs, char **argv)
+int main (int, char **)
 {
     printf ("->>> Reactive.\n");
-
-    if (nargs < 2)
-    {
-        fprintf (stderr, "%s [number of tasks generated]\n", argv[0]);
-        return -1;
-    }
-    const int nTasks = atoi (argv[1]);
 
     bratlogger.start ("/tmp", "reactive");
 
@@ -42,8 +35,6 @@ int main (int nargs, char **argv)
         zetabot.setRightWheelSpeed (r);
         bratlogger.log ("Motor out: %f,%f", l, r);
     });
-
-    configurator.setMaxTasks (nTasks);
 
     targetLoc.registerDetectionEvent ([&] (const float r, const float phi) {
         bratlogger.log ("Target detected:%f,%f", r, phi);

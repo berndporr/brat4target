@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['qrcodeysize2distance_0',['QRcodeYsize2distance',['../structTargetLocSettings.html#aadb37beb2309553bae5c2c1eceb65d5a',1,'TargetLocSettings']]]
+  ['nearbymaxobstacledetectionangle_0',['nearbyMaxObstacleDetectionAngle',['../classAbstractTask.html#acf922f58151bed95a4b1bafe7d7d650d',1,'AbstractTask']]],
+  ['nearbyobstacledetectionradius_1',['nearbyObstacleDetectionRadius',['../classAbstractTask.html#a7af984b52b8146b5aa3261a490a0f4c5',1,'AbstractTask']]]
 ];

@@ -285,10 +285,12 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
   public:
     /**
    * @brief Cognitive map
-   * A state contains a terminated task and has follow up
-   * states which in turn again contain terminated tasks.
-   * The follow up state can be a single node or a left / right
-   * branch.
+   * A binary tree of tasks which have terminated.
+   * A state contains a termination reason of the task, the task
+   * and has potentially follow up states which in turn 
+   * again contain terminated tasks.
+   * The follow up state can be a single node when driving
+   * to the target or left / right avoidance states.
    */
     struct State
     {
@@ -320,8 +322,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     };
 
     /**
-     * @brief Simulates the next steps ahead by choosing various tasks.
-     * This is done recursively by calling itself over and over again.
+     * @brief Simulates the next steps ahead by calling itself.
+     * It's called with a state which contains a termination resason
+     * of a task. Then depening on the termination reason a new task
+     * or more tasks are generated and simulated.
      * @param state The current state.
      * @param simulator The underlying simulator with the world and robot.
      * @param depth A string representing the depth with letters of the tasks.

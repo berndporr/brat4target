@@ -1,0 +1,5 @@
+<map id="AvoidancePlanningConfigurator::State" name="AvoidancePlanningConfigurator::State">
+<area shape="rect" id="Node000001" title="Cognitive map A binary tree of tasks which have terminated. A state contains a termination reason of ..." alt="" coords="5,123,230,168"/>
+<area shape="rect" id="Node000002" href="$structAbstractTask_1_1TerminationMessage.html" title="Termination message emitted by the task. Message emitted when the task decides to terminate for the r..." alt="" coords="23,5,212,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,64,120,123,115,122,116,68"/>
+</map>

@@ -106,6 +106,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:af233d1e2aac97489e063a5ab7ee270eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
 <tr class="memitem:ab36b62b72c81acf7440e769a2c133a22" id="r_ab36b62b72c81acf7440e769a2c133a22"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab36b62b72c81acf7440e769a2c133a22">getAngle</a> () const</td></tr>
 <tr class="memdesc:ab36b62b72c81acf7440e769a2c133a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the estimated Angle of the target.  <br /></td></tr>
+<tr class="memitem:a6bc92c805e103d3a14c689995b20fd46" id="r_a6bc92c805e103d3a14c689995b20fd46"><td class="memItemLeft" align="right" valign="top">virtual std::shared_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bc92c805e103d3a14c689995b20fd46">clone</a> () const =0</td></tr>
+<tr class="memdesc:a6bc92c805e103d3a14c689995b20fd46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a clone of the derived class. Needs to be implemented by the derived class in this way: std::shared_ptr&lt;TargetTrackerInterface&gt; clone () const override { return std::make_shared&lt;MyDrivedTargetTracker&gt; (*this); }.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -116,6 +118,36 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Interface definition of a Target Tracker. The tracker has the same event names as throughout and they are being called from within the task. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a6bc92c805e103d3a14c689995b20fd46" name="a6bc92c805e103d3a14c689995b20fd46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bc92c805e103d3a14c689995b20fd46">&#9670;&#160;</a></span>clone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::shared_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt; TargetTrackerInterface::clone </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a clone of the derived class. Needs to be implemented by the derived class in this way: std::shared_ptr&lt;TargetTrackerInterface&gt; clone () const override { return std::make_shared&lt;MyDrivedTargetTracker&gt; (*this); }. </p>
+<dl class="section return"><dt>Returns</dt><dd>The derived class wrapped in std::shared_ptr&lt;TargetTrackerInterface&gt; </dd></dl>
+
+<p>Implemented in <a class="el" href="classSimpleTargetTracker.html#a3fa866d9f0876439080713f0efe9f81e">SimpleTargetTracker</a>.</p>
+
+</div>
+</div>
 <a id="ab36b62b72c81acf7440e769a2c133a22" name="ab36b62b72c81acf7440e769a2c133a22"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab36b62b72c81acf7440e769a2c133a22">&#9670;&#160;</a></span>getAngle()</h2>
 

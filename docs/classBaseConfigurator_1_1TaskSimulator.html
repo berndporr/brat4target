@@ -89,19 +89,160 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a53e976cc009595a36a9e31a4021d4563" id="r_a53e976cc009595a36a9e31a4021d4563"><td class="memItemLeft" align="right" valign="top"><a id="a53e976cc009595a36a9e31a4021d4563" name="a53e976cc009595a36a9e31a4021d4563"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>TaskSimulator</b> (std::shared_ptr&lt; b2World &gt; _world)</td></tr>
-<tr class="memdesc:a53e976cc009595a36a9e31a4021d4563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor receiving the world (=LIDAR scan) The simulator is initialised with the world (LIDAR scan). The LIDAR scan stays always the same while <a class="el" href="#a22fb9abbea894c311bc6c5c509cf62d8" title="Runs the task in box2d till it terminates. Optionally, one can add a file which logs the coordinates ...">run()</a> can be called multiple times with different tasks. <br /></td></tr>
-<tr class="memitem:a66f88738a8fb592d146adb919d4f6c34" id="r_a66f88738a8fb592d146adb919d4f6c34"><td class="memItemLeft" align="right" valign="top"><a id="a66f88738a8fb592d146adb919d4f6c34" name="a66f88738a8fb592d146adb919d4f6c34"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setTarget</b> (float r, float phi)</td></tr>
-<tr class="memdesc:a66f88738a8fb592d146adb919d4f6c34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setting the target locaton (radius and angle). This will then be turned into callbacks onTargetDetected by the simulator for the task being executed. <br /></td></tr>
-<tr class="memitem:a22fb9abbea894c311bc6c5c509cf62d8" id="r_a22fb9abbea894c311bc6c5c509cf62d8"><td class="memItemLeft" align="right" valign="top"><a id="a22fb9abbea894c311bc6c5c509cf62d8" name="a22fb9abbea894c311bc6c5c509cf62d8"></a>
-<a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a>&#160;</td><td class="memItemRight" valign="bottom"><b>run</b> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; task, const char *plan_file=nullptr)</td></tr>
-<tr class="memdesc:a22fb9abbea894c311bc6c5c509cf62d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the task in box2d till it terminates. Optionally, one can add a file which logs the coordinates of the robot till it terminates. <br /></td></tr>
+<tr class="memitem:ae6164b87522e8f76f7d1b0dffff00232" id="r_ae6164b87522e8f76f7d1b0dffff00232"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6164b87522e8f76f7d1b0dffff00232">TaskSimulator</a> (std::shared_ptr&lt; b2World &gt; _world, b2Transform _start=b2Transform_zero)</td></tr>
+<tr class="memdesc:ae6164b87522e8f76f7d1b0dffff00232"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor receiving the world (=LIDAR scan) The simulator is initialised with the world (LIDAR scan). The LIDAR scan stays always the same while <a class="el" href="#a4905fd6e7304d55e47df13254ab75bd3" title="Runs the task in box2d till it terminates. Optionally, one can add a file which logs the coordinates ...">run()</a> can be called multiple times with different tasks.  <br /></td></tr>
+<tr class="memitem:a66f88738a8fb592d146adb919d4f6c34" id="r_a66f88738a8fb592d146adb919d4f6c34"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66f88738a8fb592d146adb919d4f6c34">setTarget</a> (float r, float phi)</td></tr>
+<tr class="memdesc:a66f88738a8fb592d146adb919d4f6c34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setting the target locaton (radius and angle). This will then be turned into callbacks onTargetDetected by the simulator for the task being executed.  <br /></td></tr>
+<tr class="memitem:acdc4b376bb3feb9bae26a849c380cbd4" id="r_acdc4b376bb3feb9bae26a849c380cbd4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdc4b376bb3feb9bae26a849c380cbd4">setCameraAngle</a> (float phi)</td></tr>
+<tr class="memdesc:acdc4b376bb3feb9bae26a849c380cbd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the field of view of the camera.  <br /></td></tr>
+<tr class="memitem:a4905fd6e7304d55e47df13254ab75bd3" id="r_a4905fd6e7304d55e47df13254ab75bd3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4905fd6e7304d55e47df13254ab75bd3">run</a> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; task, std::string plan_file=&quot;&quot;)</td></tr>
+<tr class="memdesc:a4905fd6e7304d55e47df13254ab75bd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the task in box2d till it terminates. Optionally, one can add a file which logs the coordinates of the robot till it terminates.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Simulating one or a chain of tasks in a LIDAR scan. Simulates a task in the gaming engine box2d till it terminates. Then returns the termination message. It's not suggesting the next task but just reports why it has terminated. The configurator flavour needs to then decide what to do next. </p>
-</div><hr/>The documentation for this class was generated from the following files:<ul>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae6164b87522e8f76f7d1b0dffff00232" name="ae6164b87522e8f76f7d1b0dffff00232"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6164b87522e8f76f7d1b0dffff00232">&#9670;&#160;</a></span>TaskSimulator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">BaseConfigurator::TaskSimulator::TaskSimulator </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>_world</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">b2Transform</td>          <td class="paramname"><span class="paramname"><em>_start</em></span><span class="paramdefsep"> = </span><span class="paramdefval">b2Transform_zero</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructor receiving the world (=LIDAR scan) The simulator is initialised with the world (LIDAR scan). The LIDAR scan stays always the same while <a class="el" href="#a4905fd6e7304d55e47df13254ab75bd3" title="Runs the task in box2d till it terminates. Optionally, one can add a file which logs the coordinates ...">run()</a> can be called multiple times with different tasks. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">_world</td><td>The world to simulate in. </td></tr>
+    <tr><td class="paramname">_start</td><td>The position and orientation of the robot at the start. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a4905fd6e7304d55e47df13254ab75bd3" name="a4905fd6e7304d55e47df13254ab75bd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4905fd6e7304d55e47df13254ab75bd3">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a> BaseConfigurator::TaskSimulator::run </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>task</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>plan_file</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs the task in box2d till it terminates. Optionally, one can add a file which logs the coordinates of the robot till it terminates. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">task</td><td>The task which turns sensor events into motor events. </td></tr>
+    <tr><td class="paramname">plan_file</td><td>An optional filename for dumping the coordinates of the robot. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structAbstractTask_1_1TerminationMessage.html" title="Termination message emitted by the task. Message emitted when the task decides to terminate for the r...">AbstractTask::TerminationMessage</a> The reason why it has terminated. </dd></dl>
+
+</div>
+</div>
+<a id="acdc4b376bb3feb9bae26a849c380cbd4" name="acdc4b376bb3feb9bae26a849c380cbd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdc4b376bb3feb9bae26a849c380cbd4">&#9670;&#160;</a></span>setCameraAngle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BaseConfigurator::TaskSimulator::setCameraAngle </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>phi</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the field of view of the camera. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">phi</td><td>The angle in rad. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a66f88738a8fb592d146adb919d4f6c34" name="a66f88738a8fb592d146adb919d4f6c34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66f88738a8fb592d146adb919d4f6c34">&#9670;&#160;</a></span>setTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BaseConfigurator::TaskSimulator::setTarget </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>phi</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Setting the target locaton (radius and angle). This will then be turned into callbacks onTargetDetected by the simulator for the task being executed. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">r</td><td>Distance to target in m </td></tr>
+    <tr><td class="paramname">phi</td><td>Angle to target in rad </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
 <li>lib/<a class="el" href="configurator_8h_source.html">configurator.h</a></li>
 <li>lib/<b>configurator.cpp</b></li>
 </ul>

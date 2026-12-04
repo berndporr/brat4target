@@ -111,6 +111,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a4ae84db17c2d48d261a058e94d942db6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new gyro readings (robot's rotation).  <br /></td></tr>
 <tr class="memitem:ab2e0afdb7612af530f05f8bd8ec1fe65" id="r_ab2e0afdb7612af530f05f8bd8ec1fe65"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2e0afdb7612af530f05f8bd8ec1fe65">onLIDARworld</a> (std::shared_ptr&lt; b2World &gt; world, <a class="el" href="classRobot.html">Robot</a> robot) override</td></tr>
 <tr class="memdesc:ab2e0afdb7612af530f05f8bd8ec1fe65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
+<tr class="memitem:a3fa866d9f0876439080713f0efe9f81e" id="r_a3fa866d9f0876439080713f0efe9f81e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fa866d9f0876439080713f0efe9f81e">clone</a> () const override</td></tr>
+<tr class="memdesc:a3fa866d9f0876439080713f0efe9f81e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Override clone to invoke the copy constructor via std::make_shared.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classTargetTrackerInterface"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classTargetTrackerInterface')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a></td></tr>
 <tr class="memitem:ab36b62b72c81acf7440e769a2c133a22 inherit pub_methods_classTargetTrackerInterface" id="r_ab36b62b72c81acf7440e769a2c133a22"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTargetTrackerInterface.html#ab36b62b72c81acf7440e769a2c133a22">getAngle</a> () const</td></tr>
 <tr class="memdesc:ab36b62b72c81acf7440e769a2c133a22 inherit pub_methods_classTargetTrackerInterface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the estimated Angle of the target.  <br /></td></tr>
@@ -125,6 +127,36 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Target tracker using the gyro to correct the target angle This tracker gets its target angles from the event onTargetDetected but if that's not happening it's corrected by onGyroTurn. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a3fa866d9f0876439080713f0efe9f81e" name="a3fa866d9f0876439080713f0efe9f81e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fa866d9f0876439080713f0efe9f81e">&#9670;&#160;</a></span>clone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt; SimpleTargetTracker::clone </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Override clone to invoke the copy constructor via std::make_shared. </p>
+<dl class="section return"><dt>Returns</dt><dd>std::shared_ptr&lt;TargetTrackerInterface&gt; </dd></dl>
+
+<p>Implements <a class="el" href="classTargetTrackerInterface.html#a6bc92c805e103d3a14c689995b20fd46">TargetTrackerInterface</a>.</p>
+
+</div>
+</div>
 <a id="a4ae84db17c2d48d261a058e94d942db6" name="a4ae84db17c2d48d261a058e94d942db6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4ae84db17c2d48d261a058e94d942db6">&#9670;&#160;</a></span>onGyroTurn()</h2>
 

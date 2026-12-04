@@ -110,6 +110,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa6bf7796cd1ea65c070e2d09f941a1b7" id="r_aa6bf7796cd1ea65c070e2d09f941a1b7"><td class="memItemLeft" align="right" valign="top"><a id="aa6bf7796cd1ea65c070e2d09f941a1b7" name="aa6bf7796cd1ea65c070e2d09f941a1b7"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TerminationMessage</b> ()=default</td></tr>
 <tr class="memdesc:aa6bf7796cd1ea65c070e2d09f941a1b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor which constructs an invalid message. <br /></td></tr>
+<tr class="memitem:a44f633a4e734f9ed3cd7ad716d3c35d1" id="r_a44f633a4e734f9ed3cd7ad716d3c35d1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44f633a4e734f9ed3cd7ad716d3c35d1">TerminationMessage</a> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; _task)</td></tr>
+<tr class="memdesc:a44f633a4e734f9ed3cd7ad716d3c35d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new Termination Message.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -122,7 +124,41 @@ std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Termination message emitted by the task. Message emitted when the task decides to terminate for the reasons below. Contains also a pointer to itself so that the configurator can inspect the task and the next task can aquire values from the terminated task. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a44f633a4e734f9ed3cd7ad716d3c35d1" name="a44f633a4e734f9ed3cd7ad716d3c35d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44f633a4e734f9ed3cd7ad716d3c35d1">&#9670;&#160;</a></span>TerminationMessage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AbstractTask::TerminationMessage::TerminationMessage </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>_task</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a new Termination Message. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">_task</td><td>The task which just terminated and emitted the message. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>lib/<a class="el" href="task_8h_source.html">task.h</a></li>
 </ul>
 </div><!-- contents -->

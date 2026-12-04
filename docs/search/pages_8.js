@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['v4_0',['Bratmobile V4',['../index.html',1,'']]]
+  ['service_0',['Install powersave service',['../index.html#autotoc_md5',1,'']]],
+  ['software_1',['Software',['../index.html#autotoc_md3',1,'']]]
 ];
