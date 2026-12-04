@@ -42,6 +42,17 @@ class TargetTrackerInterface
      */
     inline std::optional<float> getAngle () const { return targetAngle; }
 
+    /**
+     * @brief Constructs a clone of the derived class.
+     * Needs to be implemented by the derived class in this way:
+     *     std::shared_ptr<TargetTrackerInterface> clone () const override
+     *     {
+     *       return std::make_shared<MyDrivedTargetTracker> (*this);
+     *     }
+     * @return The derived class wrapped in std::shared_ptr<TargetTrackerInterface> 
+     */
+    virtual std::shared_ptr<TargetTrackerInterface> clone() const = 0;
+
   protected:
    /**
     * @brief The current estimated target angle

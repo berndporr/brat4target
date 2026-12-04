@@ -71,7 +71,7 @@ void plan2avoid_obstacle_drive_to_target ()
         printf ("Motor event: %f,%f\n", l, r);
     });
     state->terminationMessage = simulator.run (task);
-    configurator.setMaxDepth(3);
+    configurator.setMaxDepth(8);
     configurator.simulate (state, simulator, "w", true);
 }
 

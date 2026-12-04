@@ -324,16 +324,16 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * This is done recursively by calling itself over and over again.
      * @param state The current state.
      * @param simulator The underlying simulator with the world and robot.
-     * @param depth How many times it has called itself.
+     * @param depth A string representing the depth with letters of the tasks.
      */
     void simulate (std::shared_ptr<State> state,
-                   BaseConfigurator::TaskSimulator simulator, std::string depth = "",
-                   bool debug = false)
+                   BaseConfigurator::TaskSimulator simulator,
+                   std::string depth = "", bool debug = false)
     {
         const std::string prefix = "/tmp/AvoidancePlanningConfigurator";
         bratlogger.log ("AvoidancePlanningConfigurator: sim. Depth = %s",
-                        depth.c_str());
-        if (depth.length() > maxDepth)
+                        depth.c_str ());
+        if ((int)(depth.length ()) > maxDepth)
         {
             bratlogger.log (
                 "AvoidancePlanningConfigurator: max depth reached.");
@@ -348,24 +348,21 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             state->single = std::make_shared<State> ();
             auto task = std::make_shared<TargetTask> (
                 state->terminationMessage.taskWhichSentMessage);
-            BaseConfigurator::TaskSimulator simulatorTarget = simulator;
             depth = depth + "t";
             std::string debugout;
             if (debug)
             {
-                debugout
-                    = std::format ("{}_{}.tsv", prefix, depth);
+                debugout = std::format ("{}_{}.tsv", prefix, depth);
             }
-            state->single->terminationMessage
-                = simulatorTarget.run (task, debugout);
-            simulate (state->single, simulatorTarget, depth, debug);
+            state->single->terminationMessage = simulator.run (task, debugout);
+            simulate (state->single, simulator, depth, debug);
             return;
         }
         case AbstractTask::TerminationMessage::ObstacleDetected:
         {
             bratlogger.log (
                 "AvoidancePlanningConfigurator: obstacle detected. depth=%s",
-                depth.c_str());
+                depth.c_str ());
             state->avoidLeft = std::make_shared<State> ();
             state->avoidRight = std::make_shared<State> ();
             auto taskLeft = std::make_shared<AvoidTask> (
@@ -381,14 +378,12 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             std::string debugoutLeft;
             if (debug)
             {
-                debugoutLeft
-                    = std::format ("{}_{}.tsv", prefix, depthLeft);
+                debugoutLeft = std::format ("{}_{}.tsv", prefix, depthLeft);
             }
             std::string debugoutRight;
             if (debug)
             {
-                debugoutRight
-                    = std::format ("{}_{}.tsv", prefix, depthRight);
+                debugoutRight = std::format ("{}_{}.tsv", prefix, depthRight);
             }
             state->avoidLeft->terminationMessage
                 = simulatorLeft.run (taskLeft, debugoutLeft);
@@ -402,21 +397,18 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         {
             bratlogger.log (
                 "AvoidancePlanningConfigurator: obstacle avoided. depth=%s",
-                depth.c_str());
+                depth.c_str ());
             state->single = std::make_shared<State> ();
             auto task = std::make_shared<TargetTask> (
                 state->terminationMessage.taskWhichSentMessage);
-            BaseConfigurator::TaskSimulator simulatorTarget = simulator;
             depth = depth + "t";
             std::string debugout;
             if (debug)
             {
-                debugout
-                    = std::format ("{}_{}.tsv", prefix, depth);
+                debugout = std::format ("{}_{}.tsv", prefix, depth);
             }
-            state->single->terminationMessage
-                = simulatorTarget.run (task, debugout);
-            simulate (state->single, simulatorTarget, depth, debug);
+            state->single->terminationMessage = simulator.run (task, debugout);
+            simulate (state->single, simulator, depth, debug);
             return;
         }
         case AbstractTask::TerminationMessage::TargetReached:

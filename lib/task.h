@@ -49,6 +49,16 @@ class SimpleTargetTracker : public TargetTrackerInterface
      */
     void onLIDARworld (std::shared_ptr<b2World> world, Robot robot) override {
     };
+
+    /**
+     * @brief Override clone to invoke the copy constructor via std::make_shared
+     * 
+     * @return std::shared_ptr<TargetTrackerInterface> 
+     */
+    std::shared_ptr<TargetTrackerInterface> clone () const override
+    {
+        return std::make_shared<SimpleTargetTracker> (*this);
+    }
 };
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -145,7 +155,8 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * 
          * @param _task The task which just terminated and emitted the message.
          */
-        TerminationMessage (std::shared_ptr<AbstractTask> _task) {
+        TerminationMessage (std::shared_ptr<AbstractTask> _task)
+        {
             taskWhichSentMessage = _task;
         }
     };
@@ -366,7 +377,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
             angularVelocity = at->angularVelocity;
             motorEvent = at->motorEvent;
             terminatedEvent = at->terminatedEvent;
-            targetTracker = at->targetTracker;
+            targetTracker = at->targetTracker->clone();
             targetDistance = at->targetDistance;
         }
     }
@@ -613,8 +624,10 @@ class TargetTask : public AbstractTask
         targetTracker->onGyroTurn (dphi);
         // loging how that was corrected
         logTargetAngle ();
-        if (!getTargetAngle()) {
-            bratlogger.log("BUG: We are in the TargetTask but we have no target angle.");
+        if (!getTargetAngle ())
+        {
+            bratlogger.log (
+                "BUG: We are in the TargetTask but we have no target angle.");
         }
         // We generate a new motor event based on the new target angle.
         targetAngle2MotorAngularVelocity ();
@@ -727,10 +740,7 @@ class AvoidTask : public AbstractTask
      * @brief Event: Called when the task is starting.
      * Sets the default speed based on const.h.
      */
-    virtual void onStart () override
-    {
-        bratlogger.log ("onStart: AvoidTask");
-    }
+    virtual void onStart () override { bratlogger.log ("onStart: AvoidTask"); }
 
     /**
      * @brief Event: Called with a fresh LIDAR scan as World and the robot in it for simulation.
