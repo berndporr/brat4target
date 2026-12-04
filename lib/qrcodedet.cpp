@@ -1,7 +1,7 @@
-#include "targetdet.h"
+#include "qrcodedet.h"
 #include "lib/debug.h"
 
-TargetDet::~TargetDet ()
+QRCodeDet::~QRCodeDet ()
 {
     if (detThread.joinable ())
         {
@@ -9,12 +9,12 @@ TargetDet::~TargetDet ()
         }
 }
 
-const std::vector<cv::Point2f> TargetDet::detectSync (const cv::Mat img)
+const std::vector<cv::Point2f> QRCodeDet::detectSync (const cv::Mat img)
 {
     std::vector<cv::Point2f> points;
     if (img.empty ())
         {
-            bratlogger.log("TargetDetSync: image empty.");
+            bratlogger.log("QRCodeDetSync: image empty.");
             return points;
         }
     bool r = false;
@@ -27,11 +27,11 @@ const std::vector<cv::Point2f> TargetDet::detectSync (const cv::Mat img)
     return points;
 }
 
-void TargetDet::detectAsync (const cv::Mat img)
+void QRCodeDet::detectAsync (const cv::Mat img)
 {
     if (img.empty ())
         {
-            bratlogger.log("TargetDetASync: image empty.");
+            bratlogger.log("QRCodeDetASync: image empty.");
             return;
         }
     if (isDetecting)

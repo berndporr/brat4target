@@ -16,9 +16,7 @@ var searchData=
   ['simulate_13',['simulate',['../classAvoidancePlanningConfigurator.html#a27b1ec0fc7b030be59e343ab5c1d06b4',1,'AvoidancePlanningConfigurator']]],
   ['single_14',['single',['../structAvoidancePlanningConfigurator_1_1State.html#ac48b5708bdd5492e7290a35fbd19f703',1,'AvoidancePlanningConfigurator::State']]],
   ['software_15',['Software',['../index.html#autotoc_md3',1,'']]],
-  ['speedavgfilter_16',['SpeedAvgFilter',['../classSpeedAvgFilter.html',1,'']]],
-  ['speedavgfilter_3c_2010_20_3e_17',['SpeedAvgFilter&lt; 10 &gt;',['../classSpeedAvgFilter.html',1,'']]],
-  ['start_18',['start',['../classLogger.html#a22389527084298297895f0ae6c363b9f',1,'Logger::start()'],['../classTargetLoc.html#aa941559f5f707c2498ee2b3c6f476080',1,'TargetLoc::start()']]],
-  ['state_19',['State',['../structAvoidancePlanningConfigurator_1_1State.html',1,'AvoidancePlanningConfigurator::State'],['../structAvoidancePlanningConfigurator_1_1State.html#a91a0e4bb100c1264bc251d0de1b716f9',1,'AvoidancePlanningConfigurator::State::State()']]],
-  ['stop_20',['stop',['../classTargetLoc.html#ada0beb5e1e286a2f348794ac455f0477',1,'TargetLoc']]]
+  ['start_16',['start',['../classLogger.html#a22389527084298297895f0ae6c363b9f',1,'Logger::start()'],['../classTargetLoc.html#aa941559f5f707c2498ee2b3c6f476080',1,'TargetLoc::start()']]],
+  ['state_17',['State',['../structAvoidancePlanningConfigurator_1_1State.html',1,'AvoidancePlanningConfigurator::State'],['../structAvoidancePlanningConfigurator_1_1State.html#a91a0e4bb100c1264bc251d0de1b716f9',1,'AvoidancePlanningConfigurator::State::State()']]],
+  ['stop_18',['stop',['../classTargetLoc.html#ada0beb5e1e286a2f348794ac455f0477',1,'TargetLoc']]]
 ];

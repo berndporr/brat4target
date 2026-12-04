@@ -6,8 +6,6 @@
 #include <box2d/b2_math.h>
 #include <box2d/b2_world.h>
 #include <box2d/box2d.h>
-#include <cstddef>
-#include <deque>
 #include <memory>
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp> //useful down the line! (graphTools)
@@ -19,33 +17,6 @@
 // Anything here is about creating an effective representation of the world
 // for box2d so that the mental simulations can run with minimal effort.
 //
-
-template <size_t WindowSize> class SpeedAvgFilter
-{
-  private:
-    std::deque<float> window;
-
-  public:
-    float process (float val)
-    {
-        window.push_back (val);
-        if (window.size () > WindowSize)
-        {
-            window.pop_front ();
-        }
-        else
-        {
-            return 0;
-        }
-        float sum = 0;
-        for (auto &v : window)
-        {
-            sum += v;
-        }
-        sum /= (float)(window.size ());
-        return sum;
-    }
-};
 
 /**
  * @brief Wrapper around cv::Point2f for customisation purposes
@@ -452,8 +423,6 @@ class WorldBuilder
     std::thread asyncThread;
     std::atomic<bool> isWorldBuilding;
     OnWorldReady onWorldReady;
-    SpeedAvgFilter<10> linearSpeedXfilter;
-    SpeedAvgFilter<10> linearSpeedYfilter;
 
   public:
     struct CompareCluster

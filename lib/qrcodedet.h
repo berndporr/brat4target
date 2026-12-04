@@ -8,12 +8,13 @@
 /**
  * @brief Sync or async QR code detector.
  * Class allows async QR code detection so that if it takes too long it
- * can run in a different thread.
+ * can run in a different thread. It's basically a wrapper around
+ * openCV's QR code detector but can run async.
  */
-class TargetDet
+class QRCodeDet
 {
   public:
-    ~TargetDet ();
+    ~QRCodeDet ();
     cv::QRCodeDetector qrDetector;
 
     /**

@@ -14,7 +14,7 @@ void TargetLoc::start (TargetLocSettings settings)
             updateImage (left);
         });
 
-    targetDet.registerDetCallback (
+    qrcodedet.registerDetCallback (
         [&] (const std::vector<cv::Point2f> &coords) {
             onTargetDetected (coords);
         });
@@ -38,7 +38,7 @@ void TargetLoc::updateImage (const cv::Mat &l)
     image_mutex.lock ();
     current = l;
     image_mutex.unlock ();
-    targetDet.detectAsync (l);
+    qrcodedet.detectAsync (l);
 }
 
 // here it's where it's getting interesting!

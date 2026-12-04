@@ -1,13 +1,16 @@
 #pragma once
 
 #include "libcam2opencv.h"
-#include "targetdet.h"
+#include "qrcodedet.h"
 #include <cmath>
 #include <libcamera/libcamera/camera_manager.h>
 #include <mutex>
 #include <opencv2/opencv.hpp>
 #include <vector>
 
+/**
+ * @brief Camera settings for targetloc
+ */
 struct TargetLocSettings
 {
     /** 
@@ -21,15 +24,14 @@ struct TargetLocSettings
     int height = 800;
 
     /**
-     * @brief Camera field of view. 
-     * Default: 62.2 degrees.
+     * @brief Camera field of view in rad.
      */
     float fieldOfView = 79 / 180.0 * M_PI;
 
     /**
      * @brief Factor mapping from QR code size to distance.
      * Distance is inferred from the height of the QR code.
-     * QR code height must be 8cm.
+     * QR code height must be 10cm (see the QR code PDF).
      */
     float QRcodeYsize2distance = 0.11;
 };
@@ -44,13 +46,23 @@ class TargetLoc
 
     /**
      * @brief Callback interface which reports a new target location.
+     * @param r Distance to target (inferred from the height of the QR code)
+     * @param phi Direction of the target in rad.
      */
     using DetectionEvent
         = std::function<void (const float r, const float phi)>;
+
+    /**
+     * @brief Registers a QR code detection callback.
+     * 
+     * @param de The DetectionEvent delivering distance- and target-angle.
+     */
     void registerDetectionEvent (DetectionEvent de) { detectionEvent = de; }
 
     /**
      * @brief Starts the camera
+     * 
+     * @param settings The camera settings which as resolution.
      */
     void start (TargetLocSettings settings = TargetLocSettings ());
 
@@ -72,6 +84,7 @@ class TargetLoc
 
     /**
      * @brief Debug getter of the countour around the detected QR code.
+     * Use only for debugging.
      */
     const std::vector<cv::Point> getQRcodeContour ()
     {
@@ -128,7 +141,7 @@ class TargetLoc
     // Size of ringbuffer
     const int ringBufferSize = 3;
 
-    TargetDet targetDet;
+    QRCodeDet qrcodedet;
 
     TargetLocSettings targetLocSettings;
 };

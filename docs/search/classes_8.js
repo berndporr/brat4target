@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['reactiveconfigurator_0',['ReactiveConfigurator',['../classReactiveConfigurator.html',1,'']]],
-  ['robot_1',['Robot',['../classRobot.html',1,'']]]
+  ['qrcodedet_0',['QRCodeDet',['../classQRCodeDet.html',1,'']]]
 ];
