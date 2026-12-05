@@ -51,7 +51,8 @@ void reactive_avoid_obstacle_drive_to_target ()
 
 void plan2avoid_obstacle_drive_to_target ()
 {
-    bratlogger.start ("/tmp", "test_configurator_planning");
+    std::string topic = "plan2avoid_obstacle_drive_to_target";
+    bratlogger.start ("/tmp", topic);
     printf ("->>> Planning configurator test:\n");
     CoordinateContainer coords
         = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
@@ -73,7 +74,7 @@ void plan2avoid_obstacle_drive_to_target ()
     state->terminationMessage = simulator.run (task);
     configurator.setMaxDepth (8);
     auto start = std::chrono::steady_clock::now ();
-    configurator.simulate (state, simulator, "w", true);
+    configurator.simulate (state, simulator, "w", "/tmp/"+topic);
     auto end = std::chrono::steady_clock::now();
     std::chrono::duration<double> elapsed = end - start;
     std::cout << std::format("\nBuilding the tree of states took {} sec.\n",elapsed.count());

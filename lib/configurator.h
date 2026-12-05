@@ -332,9 +332,8 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      */
     void simulate (std::shared_ptr<State> state,
                    BaseConfigurator::TaskSimulator simulator,
-                   std::string depth = "", bool debug = false)
+                   std::string depth = "", std::string debugPath = "")
     {
-        const std::string prefix = "/tmp/AvoidancePlanningConfigurator";
         bratlogger.log ("AvoidancePlanningConfigurator: sim. Depth = %s",
                         depth.c_str ());
         if ((int)(depth.length ()) > maxDepth)
@@ -354,12 +353,12 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 state->terminationMessage.taskWhichSentMessage);
             depth = depth + "t";
             std::string debugout;
-            if (debug)
+            if (!debugPath.empty())
             {
-                debugout = std::format ("{}_{}.tsv", prefix, depth);
+                debugout = std::format ("{}_{}.tsv", debugPath, depth);
             }
             state->single->terminationMessage = simulator.run (task, debugout);
-            simulate (state->single, simulator, depth, debug);
+            simulate (state->single, simulator, depth, debugPath);
             return;
         }
         case AbstractTask::TerminationMessage::ObstacleDetected:
@@ -380,21 +379,21 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             std::string depthLeft = depth + "l";
             std::string depthRight = depth + "r";
             std::string debugoutLeft;
-            if (debug)
+            if (!debugPath.empty())
             {
-                debugoutLeft = std::format ("{}_{}.tsv", prefix, depthLeft);
+                debugoutLeft = std::format ("{}_{}.tsv", debugPath, depthLeft);
             }
             std::string debugoutRight;
-            if (debug)
+            if (!debugPath.empty())
             {
-                debugoutRight = std::format ("{}_{}.tsv", prefix, depthRight);
+                debugoutRight = std::format ("{}_{}.tsv", debugPath, depthRight);
             }
             state->avoidLeft->terminationMessage
                 = simulatorLeft.run (taskLeft, debugoutLeft);
             state->avoidRight->terminationMessage
                 = simulatorRight.run (taskRight, debugoutRight);
-            simulate (state->avoidLeft, simulatorLeft, depthLeft, debug);
-            simulate (state->avoidRight, simulatorRight, depthRight, debug);
+            simulate (state->avoidLeft, simulatorLeft, depthLeft, debugPath);
+            simulate (state->avoidRight, simulatorRight, depthRight, debugPath);
             return;
         }
         case AbstractTask::TerminationMessage::ObstacleAvoided:
@@ -407,12 +406,12 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 state->terminationMessage.taskWhichSentMessage);
             depth = depth + "t";
             std::string debugout;
-            if (debug)
+            if (!debugPath.empty())
             {
-                debugout = std::format ("{}_{}.tsv", prefix, depth);
+                debugout = std::format ("{}_{}.tsv", debugPath, depth);
             }
             state->single->terminationMessage = simulator.run (task, debugout);
-            simulate (state->single, simulator, depth, debug);
+            simulate (state->single, simulator, depth, debugPath);
             return;
         }
         case AbstractTask::TerminationMessage::TargetReached:

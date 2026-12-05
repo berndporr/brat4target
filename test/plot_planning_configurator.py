@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 lidar = np.loadtxt('lidar_scans/close_obst_far_target.tsv')
 plt.plot(lidar[:,0],lidar[:,1],"x")
 
-All_files = glob('/tmp/AvoidancePlanningConfigurator*.tsv')
+All_files = glob('/tmp/plan2avoid_obstacle_drive_to_target_*.tsv')
 
 for file in All_files:
 
@@ -13,7 +13,7 @@ for file in All_files:
     d = np.loadtxt(file)
     x = d[:,0]
     y = d[:,1]
-    
+
     plt.plot(x,y, label=file)
     plt.tight_layout()
 
