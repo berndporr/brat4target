@@ -68,11 +68,15 @@ void plan2avoid_obstacle_drive_to_target ()
     auto state = std::make_shared<AvoidancePlanningConfigurator::State> ();
     auto task = std::make_shared<Waiting4TargetTask> ();
     task->registerMotorEvent ([&] (const float l, const float r) {
-        printf ("Motor event: %f,%f\n", l, r);
+        printf (".");
     });
     state->terminationMessage = simulator.run (task);
-    configurator.setMaxDepth(8);
+    configurator.setMaxDepth (8);
+    auto start = std::chrono::steady_clock::now ();
     configurator.simulate (state, simulator, "w", true);
+    auto end = std::chrono::steady_clock::now();
+    std::chrono::duration<double> elapsed = end - start;
+    std::cout << std::format("\nBuilding the tree of states took {} sec.\n",elapsed.count());
 }
 
 int main (int, char **)
