@@ -56,6 +56,9 @@ void plan2avoid_obstacle_drive_to_target ()
     printf ("->>> Planning configurator test:\n");
     CoordinateContainer coords
         = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
+    for(auto& c : coords) {
+        c.x -= 0.1;
+    }
     WorldClusterBuilder worldBuilder;
     std::shared_ptr<b2World> world
         = worldBuilder.buildWorld (coords, b2Transform_zero);

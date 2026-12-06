@@ -11,8 +11,9 @@ for file in All_files:
 
     print(file)
     d = np.loadtxt(file)
-    x = d[:,0]
-    y = d[:,1]
+    if d.ndim == 2:
+        x = d[:,0]
+        y = d[:,1]
 
     plt.plot(x,y, label=file)
     plt.tight_layout()

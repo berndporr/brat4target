@@ -133,7 +133,6 @@ class BaseConfigurator
         {
             world = _world;
             start = _start;
-            world->SetContactListener (&listener);
         }
 
         class Listener : public b2ContactListener
