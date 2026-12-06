@@ -55,19 +55,17 @@ void plan2avoid_obstacle_drive_to_target ()
     bratlogger.start ("/tmp", topic);
     printf ("->>> Planning configurator test:\n");
     CoordinateContainer coords
-        = loadLIDARdata ("lidar_scans/close_obst_far_target.tsv");
+        = loadLIDARdata ("lidar_scans/far_obst_culdesac_far_target_left.tsv");
     for(auto& c : coords) {
-        c.x -= 0.1;
+        c.y += .2;
     }
     WorldClusterBuilder worldBuilder;
     std::shared_ptr<b2World> world
         = worldBuilder.buildWorld (coords, b2Transform_zero);
-    worldBuilder.exportWorldToSVG (
-        "/tmp/test_configur_close_obst_far_target_bodies_seq.svg");
-    worldBuilder.bodies_dump (
-        "/tmp/test_configur_close_obst_far_target_bodies_seq.tsv");
+    worldBuilder.exportWorldToSVG ( std::format("/tmp/{}.svg",topic).c_str());
+    worldBuilder.bodies_dump ( std::format("/tmp/{}_bodies.svg",topic).c_str());
     BaseConfigurator::TaskSimulator simulator (world);
-    simulator.setTarget (target_distance, target_angle);
+    simulator.setTarget (1.36, 0.5);
     AvoidancePlanningConfigurator configurator;
     auto state = std::make_shared<AvoidancePlanningConfigurator::State> ();
     auto task = std::make_shared<Waiting4TargetTask> ();
@@ -75,7 +73,7 @@ void plan2avoid_obstacle_drive_to_target ()
         printf (".");
     });
     state->terminationMessage = simulator.run (task);
-    configurator.setMaxDepth (8);
+    configurator.setMaxDepth (7);
     auto start = std::chrono::steady_clock::now ();
     configurator.simulate (state, simulator, "w", "/tmp/"+topic);
     auto end = std::chrono::steady_clock::now();
