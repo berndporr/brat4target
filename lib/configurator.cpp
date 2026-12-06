@@ -36,7 +36,7 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
     FILE *robotPath = nullptr;
     Robot robot (world, start);
     float theta = start.q.GetAngle ();
-    AbstractTask::TerminationMessage simResult(task);
+    AbstractTask::TerminationMessage simResult (task);
     bool running = true;
     task->registerTerminated ([&] (AbstractTask::TerminationMessage tm) {
         running = false;
@@ -44,14 +44,16 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
         bratlogger.log (
             "BaseConfigurator::TaskSimulator::run Simulation terminating.");
     });
-    if (!(plan_file.empty()))
+    if (!(plan_file.empty ()))
     {
-        robotPath = fopen (plan_file.c_str(), "wt");
+        robotPath = fopen (plan_file.c_str (), "wt");
     }
     // needs to be called before it can be used. Sets for example the wheel speed.
     task->onStart ();
     bool out = false;
     int stepb2d = 0;
+    listener.nCollisions = 0;
+    world->SetContactListener (&listener);
     for (; running && (!out); stepb2d++)
     {
         task->onLIDARworld (world, robot);
@@ -76,6 +78,12 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
             1.0f / HZ, 3,
             8); //time step 100 ms which also is zetabot callback time, possibly put it higher in the future if fast
         theta += task->getangularVelocity () / HZ; //= omega *t
+        if (listener.nCollisions > 1)
+        {
+            running = false;
+            simResult.terminationReason
+                = AbstractTask::TerminationMessage::SimHardCollision;
+        }
     }
     bratlogger.log ("BaseConfigurator::TaskSimulator::run: Termination status:"
                     " step2d = %d, running = %d, out = %d",

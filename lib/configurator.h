@@ -4,6 +4,7 @@
 #include "lib/const.h"
 #include "robot.h"
 #include "task.h"
+#include <box2d/b2_contact.h>
 #include <box2d/b2_math.h>
 #include <box2d/b2_world.h>
 #include <dirent.h>
@@ -132,7 +133,47 @@ class BaseConfigurator
         {
             world = _world;
             start = _start;
+            world->SetContactListener (&listener);
         }
+
+        class Listener : public b2ContactListener
+        {
+
+          public:
+            Listener () = default;
+            void BeginContact (b2Contact *contact)
+            {
+                b2Fixture *fixtureA = contact->GetFixtureA ();
+                b2Fixture *fixtureB = contact->GetFixtureB ();
+                b2BodyUserData bodyData = fixtureA->GetBody ()->GetUserData ();
+                if (bodyData.pointer == ROBOT_FLAG)
+                {
+                    if (fixtureA->IsSensor ())
+                    {
+                        return;
+                    }
+                    if (fixtureB->IsSensor ())
+                    {
+                        return;
+                    }
+                    nCollisions++;
+                }
+                bodyData = fixtureB->GetBody ()->GetUserData ();
+                if (bodyData.pointer == ROBOT_FLAG)
+                {
+                    if (fixtureB->IsSensor ())
+                    {
+                        return;
+                    }
+                    if (fixtureA->IsSensor ())
+                    {
+                        return;
+                    }
+                    nCollisions++;
+                }
+            }
+            int nCollisions = 0;
+        };
 
         /**
          * @brief Setting the target locaton (radius and angle).
@@ -172,6 +213,7 @@ class BaseConfigurator
         std::shared_ptr<b2World> world;
         b2Transform start = b2Transform_zero;
         std::optional<b2Vec2> targetPos;
+        BaseConfigurator::TaskSimulator::Listener listener;
     };
 
     /**
@@ -245,6 +287,9 @@ class ReactiveConfigurator : public BaseConfigurator
         case AbstractTask::TerminationMessage::INVALID:
             bratlogger.log (
                 "ReactiveConfigurator: Message==INVALID (BUG?): stopping.");
+            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
+        case AbstractTask::TerminationMessage::SimHardCollision:
+            bratlogger.log ("ReactiveConfigurator: Crash: stopping.");
             return std::make_unique<EndTask> (tm.taskWhichSentMessage);
         }
         bratlogger.log (
@@ -353,7 +398,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 state->terminationMessage.taskWhichSentMessage);
             depth = depth + "t";
             std::string debugout;
-            if (!debugPath.empty())
+            if (!debugPath.empty ())
             {
                 debugout = std::format ("{}_{}.tsv", debugPath, depth);
             }
@@ -379,21 +424,23 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             std::string depthLeft = depth + "l";
             std::string depthRight = depth + "r";
             std::string debugoutLeft;
-            if (!debugPath.empty())
+            if (!debugPath.empty ())
             {
                 debugoutLeft = std::format ("{}_{}.tsv", debugPath, depthLeft);
             }
             std::string debugoutRight;
-            if (!debugPath.empty())
+            if (!debugPath.empty ())
             {
-                debugoutRight = std::format ("{}_{}.tsv", debugPath, depthRight);
+                debugoutRight
+                    = std::format ("{}_{}.tsv", debugPath, depthRight);
             }
             state->avoidLeft->terminationMessage
                 = simulatorLeft.run (taskLeft, debugoutLeft);
             state->avoidRight->terminationMessage
                 = simulatorRight.run (taskRight, debugoutRight);
             simulate (state->avoidLeft, simulatorLeft, depthLeft, debugPath);
-            simulate (state->avoidRight, simulatorRight, depthRight, debugPath);
+            simulate (state->avoidRight, simulatorRight, depthRight,
+                      debugPath);
             return;
         }
         case AbstractTask::TerminationMessage::ObstacleAvoided:
@@ -406,7 +453,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 state->terminationMessage.taskWhichSentMessage);
             depth = depth + "t";
             std::string debugout;
-            if (!debugPath.empty())
+            if (!debugPath.empty ())
             {
                 debugout = std::format ("{}_{}.tsv", debugPath, depth);
             }
@@ -419,6 +466,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             return;
         case AbstractTask::TerminationMessage::INVALID:
             // something went wrong
+            return;
+        case AbstractTask::TerminationMessage::SimHardCollision:
+            bratlogger.log (
+                "AvoidancePlanningConfigurator: Sim crashed into obstacle. ");
             return;
         }
         bratlogger.log (
@@ -476,6 +527,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         case AbstractTask::TerminationMessage::INVALID:
             bratlogger.log (
                 "ReactiveConfigurator: Message==INVALID (BUG?): stopping.");
+            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
+        case AbstractTask::TerminationMessage::SimHardCollision:
+            bratlogger.log (
+                "AvoidancePlanningConfigurator: Sim?? crashed into obstacle. ");
             return std::make_unique<EndTask> (tm.taskWhichSentMessage);
         }
         bratlogger.log (
