@@ -73,7 +73,7 @@ void plan2avoid_obstacle_drive_to_target ()
         printf (".");
     });
     state->terminationMessage = simulator.run (task);
-    configurator.setMaxDepth (7);
+    configurator.setMaxDepth (8);
     auto start = std::chrono::steady_clock::now ();
     configurator.simulate (state, simulator, "w", "/tmp/"+topic);
     auto end = std::chrono::steady_clock::now();
