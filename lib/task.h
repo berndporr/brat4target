@@ -122,7 +122,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
             ObstacleAvoided,
             TargetReached,
             TargetDetected,
-            SimHardCollision
+            HardCollision
         };
 
         /**

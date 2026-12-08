@@ -82,7 +82,7 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
         {
             running = false;
             simResult.terminationReason
-                = AbstractTask::TerminationMessage::SimHardCollision;
+                = AbstractTask::TerminationMessage::HardCollision;
         }
     }
     bratlogger.log ("BaseConfigurator::TaskSimulator::run: Termination status:"
