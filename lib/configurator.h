@@ -290,6 +290,10 @@ class ReactiveConfigurator : public BaseConfigurator
         case AbstractTask::TerminationMessage::HardCollision:
             bratlogger.log ("ReactiveConfigurator: Crash: stopping.");
             return std::make_unique<EndTask> (tm.taskWhichSentMessage);
+        case AbstractTask::TerminationMessage::MaxDurationExceeded:
+            bratlogger.log (
+                "ReactiveConfigurator: Endless behaviour: stopping.");
+            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
         }
         bratlogger.log (
             "ReactiveConfigurator: Message==??? (BUG?): stopping.");
@@ -470,6 +474,9 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             bratlogger.log (
                 "AvoidancePlanningConfigurator: Sim crashed into obstacle. ");
             return;
+        case AbstractTask::TerminationMessage::MaxDurationExceeded:
+            bratlogger.log ("ReactiveConfigurator: Endless behaviour.");
+            return;
         }
         bratlogger.log (
             "AvoidancePlanningConfigurator: Message==??? (BUG?): stopping.");
@@ -528,8 +535,12 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 "ReactiveConfigurator: Message==INVALID (BUG?): stopping.");
             return std::make_unique<EndTask> (tm.taskWhichSentMessage);
         case AbstractTask::TerminationMessage::HardCollision:
+            bratlogger.log ("AvoidancePlanningConfigurator: Sim?? crashed "
+                            "into obstacle. ");
+            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
+        case AbstractTask::TerminationMessage::MaxDurationExceeded:
             bratlogger.log (
-                "AvoidancePlanningConfigurator: Sim?? crashed into obstacle. ");
+                "ReactiveConfigurator: Endless behaviour: stopping.");
             return std::make_unique<EndTask> (tm.taskWhichSentMessage);
         }
         bratlogger.log (

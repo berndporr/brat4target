@@ -415,7 +415,6 @@ class WorldBuilder
     void stop () { wait4Async (); }
 
   protected:
-    float simulationStep = BOX2DRANGE;
     int bodies = 0;
     std::vector<BodyFeatures> world_objects;
     friend class Configurator;
@@ -539,8 +538,6 @@ class WorldBuilder
     b2Fixture *get_chassis (b2Body *);
 
     std::vector<BodyFeatures> &get_world_objects () { return world_objects; }
-
-    void setSimulationStep (float f) { simulationStep = f; }
 
     /**
      * Gets the LIDAR coordinates after clustering or other filtering.

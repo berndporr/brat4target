@@ -4,32 +4,34 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-constexpr float SAFE_ANGLE = M_PI_2;
-constexpr float MAX_TURN = M_PI;
+// Robot dimensions
 constexpr float ROBOT_HALFWIDTH = 0.1275; //local x axis
 constexpr float ROBOT_HALFLENGTH = 0.08;  //local y axis
 constexpr float ROBOT_BOX_OFFSET_X = 0.105 - ROBOT_HALFWIDTH;
 constexpr float ROBOT_BOX_OFFSET_Y = 0;
 constexpr float ROBOT_BOX_OFFSET_ANGLE = 0;
 constexpr float BETWEEN_WHEELS = .14;
-constexpr float MAX_OMEGA = 1.8; //radians
-constexpr float ANGLE_ERROR_TOLERANCE = 5 * M_PI / 180;
-constexpr float BOX2DRANGE = 5.0;
-constexpr float LIDAR_RANGE = 1.01;
+
+// the sampling rate in box2d
 constexpr float HZ = 10.0;
-constexpr float MAX_ANGLE_ERROR = M_PI;
-constexpr float MAX_DISTANCE_ERROR = 2 * BOX2DRANGE;
-constexpr float LIDAR_SAMPLING_RATE = 0.1;
-constexpr float DISTANCE_ERROR_TOLERANCE = .02; //0.02
-constexpr float RELAXED_DIST_ERROR_TOLERANCE = 0.06;
+
+// max simulation time in sec
+constexpr float MAX_SIM_TIME = 10;
+
+// Resolution of the angle in box2d
+constexpr float ANGLE_RESOLUTION = M_PI / (2 * HZ);
+
+// worldbuilder
 constexpr float D_POSE_MARGIN = 0.065;
 constexpr float D_DIMENSIONS_MARGIN = 0.03;
+constexpr float MIN_BODY_DIMENSION = 0.0005;
+constexpr float HALF_WINDOW_WIDTH = 0.15;
+
+// Convenience transform of no translation and rotation
 static const b2Transform b2Transform_zero
     = b2Transform (b2Vec2_zero, b2Rot (0));
-static const b2Transform b2Transform_inf
-    = b2Transform (b2Vec2 (10000, 10000), b2Rot (MAX_ANGLE_ERROR));
-constexpr float ANGLE_RESOLUTION = M_PI / (2 * HZ);
-constexpr float MIN_BODY_DIMENSION = 0.0005;
+
+// Conveniece factor
 constexpr float DEG_TO_RAD_K = 0.01745329252;
 
 // default linear speed in m/s
@@ -41,20 +43,13 @@ constexpr float REAL_SPEED_TO_CONT_SERVO_SPEED = 0.5 / 0.08;
 // we have no gravity
 static const b2Vec2 GRAVITY (0, 0);
 
-// Flags for the different bodies
+// Flag for the robot in the user defined body data
 constexpr uintptr_t ROBOT_FLAG = 0x1;
-constexpr uintptr_t DISTURBANCE_FLAG = 0x2;
-
-// Worldbuilder
-constexpr float HALF_WINDOW_WIDTH = 0.15;
 
 // Abstract task
 constexpr float NEARBY_MAX_OBSTACLE_DETECTION_ANGLE = M_PI / 2;
 static const float NEARBY_OBSTACLE_DETECTION_RADIUS
-    = std::max (ROBOT_HALFLENGTH, ROBOT_HALFWIDTH) * 2;
-
-// Distance 
-constexpr float TARGET_ARRIVED_DISTANCE = 0.35; // m
+    = std::max (ROBOT_HALFLENGTH, ROBOT_HALFWIDTH) * 3;
 
 // Avoidance task
 constexpr int MIN_LIDAR_AVOID_SAMPLES = 10;
@@ -62,3 +57,4 @@ constexpr float RELATIVE_AVOID_STEERING_GAIN = 0.8;
 
 // Targeting task
 constexpr float TARGET_STEERING_GAIN = 1.5;
+constexpr float TARGET_ARRIVED_DISTANCE = 0.35; // m
