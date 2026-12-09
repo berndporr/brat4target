@@ -18,6 +18,7 @@ void BaseConfigurator::TaskSimulator::checkTarget (
     // Calculate relative angle (-PI to +PI). 0 is dead ahead.
     float relativeTargetAngle = b2Atan2 (localDelta.y, localDelta.x);
     bratlogger.log ("SIM: Relative target angle: %f", relativeTargetAngle);
+    targetError.push_back(relativeTargetAngle);
     if (fabs (relativeTargetAngle) > cameraAngle)
     {
         bratlogger.log ("SIM: target out of sight: %f > %f",
@@ -52,6 +53,7 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
     task->onStart ();
     int stepb2d = 0;
     listener.nCollisions = 0;
+    targetError.clear();
     world->SetContactListener (&listener);
     for (; running; stepb2d++)
     {
