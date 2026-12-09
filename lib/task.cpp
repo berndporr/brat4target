@@ -167,3 +167,72 @@ void AvoidTask::onLIDARworld (std::shared_ptr<b2World> world,
         }
     }
 }
+std::string AbstractTask::TerminationMessage::toString (
+    AbstractTask::TerminationMessage::TerminationReason reason)
+{
+    using Reason = AbstractTask::TerminationMessage::TerminationReason;
+    switch (reason)
+    {
+    case Reason::INVALID:
+        return "INVALID";
+    case Reason::ObstacleDetected:
+        return "ObstacleDetected";
+    case Reason::ObstacleAvoided:
+        return "ObstacleAvoided";
+    case Reason::TargetReached:
+        return "TargetReached";
+    case Reason::TargetDetected:
+        return "TargetDetected";
+    case Reason::HardCollision:
+        return "HardCollision";
+    case Reason::MaxDurationExceeded:
+        return "MaxDurationExceeded";
+    default:
+        return "Unknown";
+    }
+}
+std::string AbstractTask::TerminationMessage::toColor (
+    AbstractTask::TerminationMessage::TerminationReason reason)
+{
+    using Reason = AbstractTask::TerminationMessage::TerminationReason;
+    switch (reason)
+    {
+    case Reason::TargetReached:
+        return "#80ffff"; // cyan
+    case Reason::TargetDetected:
+    case Reason::ObstacleAvoided:
+        return "#80ff80"; // green
+    case Reason::ObstacleDetected:
+        return "#ffff80"; // Soft yellow
+    case Reason::HardCollision:
+    case Reason::MaxDurationExceeded:
+    case Reason::INVALID:
+        return "#ff8080"; // red
+    default:
+        return "#f0f0f0"; // Neutral gray
+    }
+}
+void AbstractTask::emitTwoWheeledEvent ()
+{
+    if (!motorEvent)
+        return;
+    float r = 0;
+    float l = 0;
+    // max angular possible velocity at a given linear speed
+    const float maxAngularVel = getMaxAngularVelocity ();
+    if (fabs (linearSpeed) > 0)
+    {
+        // turning behaviour the robot from -1..+1
+        // -1 or +1 the robot rotates on its spot with max angular velocity
+        const float servoAngularVelocity = angularVelocity / maxAngularVel;
+        // speed in continous servo units from -1..+1
+        const float contServoSpeed
+            = linearSpeed * REAL_SPEED_TO_CONT_SERVO_SPEED;
+        l = contServoSpeed - contServoSpeed * servoAngularVelocity;
+        r = contServoSpeed + contServoSpeed * servoAngularVelocity;
+    }
+    bratlogger.log ("emitTwoWheeledEvent: l=%f, r=%f, linearSpeed=%f, "
+                    "angularVel=%f, maxAngVel=%f",
+                    l, r, linearSpeed, angularVelocity, maxAngularVel);
+    motorEvent (l, r);
+}
