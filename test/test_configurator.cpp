@@ -79,6 +79,7 @@ void plan2avoid_obstacle_drive_to_target ()
     auto end = std::chrono::steady_clock::now();
     std::chrono::duration<double> elapsed = end - start;
     std::cout << std::format("\nBuilding the tree of states took {} sec.\n",elapsed.count());
+    configurator.exportStateTreeToDot(state,"/tmp/tree"+topic+".dot");
 }
 
 int main (int, char **)

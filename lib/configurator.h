@@ -14,6 +14,19 @@
 #include <string>
 #include <sys/stat.h>
 
+#include <cstdint>
+#include <cstdlib>
+#include <format>
+#include <fstream>
+#include <memory>
+#include <string>
+#include <typeinfo>
+#include <unordered_set>
+
+#if defined(__GNUC__) || defined(__clang__)
+#include <cxxabi.h>
+#endif
+
 /**
  * @brief Decides which task is next after it has terminated.
  * The configurator hosts the current task and decides which
@@ -576,6 +589,137 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             return;
         }
         setCurrentTask (terminationMessage2task (tm));
+    }
+
+    // Demangles compiler-specific typeid().name() into a human-readable C++ class name
+    std::string demangle (const char *mangledName)
+    {
+#if defined(__GNUC__) || defined(__clang__)
+        int status = 0;
+        std::unique_ptr<char, void (*) (void *)> res (
+            abi::__cxa_demangle (mangledName, nullptr, nullptr, &status),
+            std::free);
+        return (status == 0 && res) ? res.get () : mangledName;
+#else
+        // MSVC's typeid().name() is already demangled (e.g., "class MoveForwardTask")
+        std::string name = mangledName;
+        if (name.starts_with ("class "))
+            name.erase (0, 6);
+        if (name.starts_with ("struct "))
+            name.erase (0, 7);
+        return name;
+#endif
+    }
+
+    std::string
+    toString (AbstractTask::TerminationMessage::TerminationReason reason)
+    {
+        using Reason = AbstractTask::TerminationMessage::TerminationReason;
+        switch (reason)
+        {
+        case Reason::INVALID:
+            return "INVALID";
+        case Reason::ObstacleDetected:
+            return "ObstacleDetected";
+        case Reason::ObstacleAvoided:
+            return "ObstacleAvoided";
+        case Reason::TargetReached:
+            return "TargetReached";
+        case Reason::TargetDetected:
+            return "TargetDetected";
+        case Reason::HardCollision:
+            return "HardCollision";
+        case Reason::MaxDurationExceeded:
+            return "MaxDurationExceeded";
+        default:
+            return "Unknown";
+        }
+    }
+
+    std::string
+    getNodeColor (AbstractTask::TerminationMessage::TerminationReason reason)
+    {
+        using Reason = AbstractTask::TerminationMessage::TerminationReason;
+        switch (reason)
+        {
+        case Reason::TargetReached:
+        case Reason::TargetDetected:
+        case Reason::ObstacleAvoided:
+            return "#d4edda"; // Soft green
+        case Reason::ObstacleDetected:
+            return "#fff3cd"; // Soft yellow
+        case Reason::HardCollision:
+        case Reason::MaxDurationExceeded:
+        case Reason::INVALID:
+            return "#f8d7da"; // Soft red
+        default:
+            return "#f8f9fa"; // Neutral gray
+        }
+    }
+
+    std::string formatLabel (const AbstractTask::TerminationMessage &msg)
+    {
+        std::string taskLabel
+            = msg.taskWhichSentMessage
+                  ? demangle (typeid (*msg.taskWhichSentMessage).name ())
+                  : "No Task";
+
+        return std::format ("{}\\n[{}]", taskLabel,
+                            toString (msg.terminationReason));
+    }
+
+    void writeStateDot (const std::shared_ptr<State> &node, std::ofstream &out,
+                        std::unordered_set<uintptr_t> &visited)
+    {
+        if (!node)
+            return;
+
+        uintptr_t addr = reinterpret_cast<uintptr_t> (node.get ());
+        if (visited.contains (addr))
+            return;
+        visited.insert (addr);
+
+        out << std::format (
+            "  \"{}\" [label=\"{}\", fillcolor=\"{}\"];\n", addr,
+            formatLabel (node->terminationMessage),
+            getNodeColor (node->terminationMessage.terminationReason));
+
+        auto writeEdge = [&] (const std::shared_ptr<State> &child,
+                              std::string_view edgeLabel,
+                              std::string_view color) {
+            if (!child)
+                return;
+            uintptr_t childAddr = reinterpret_cast<uintptr_t> (child.get ());
+            out << std::format ("  \"{}\" -> \"{}\" [label=\"{}\", "
+                                "color=\"{}\", fontcolor=\"{}\"];\n",
+                                addr, childAddr, edgeLabel, color, color);
+            writeStateDot (child, out, visited);
+        };
+
+        writeEdge (node->avoidLeft, "avoidLeft", "blue");
+        writeEdge (node->avoidRight, "avoidRight", "red");
+        writeEdge (node->single, "single", "darkgreen");
+    }
+
+    public:
+
+    void exportStateTreeToDot (const std::shared_ptr<State> &root,
+                               const std::string &filename)
+    {
+        std::ofstream out (filename);
+        if (!out.is_open ())
+            return;
+
+        out << "digraph StateTree {\n"
+            << "  rankdir=TB;\n"
+            << "  node [shape=box, style=\"rounded,filled\", "
+               "fontname=\"Arial\", fontsize=11];\n"
+            << "  edge [fontname=\"Arial\", fontsize=10];\n\n";
+
+        std::unordered_set<uintptr_t> visited;
+        writeStateDot (root, out, visited);
+
+        out << "}\n";
     }
 
   private:
