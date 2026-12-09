@@ -590,116 +590,14 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         setCurrentTask (terminationMessage2task (tm));
     }
 
-    std::string
-    toString (AbstractTask::TerminationMessage::TerminationReason reason)
-    {
-        using Reason = AbstractTask::TerminationMessage::TerminationReason;
-        switch (reason)
-        {
-        case Reason::INVALID:
-            return "INVALID";
-        case Reason::ObstacleDetected:
-            return "ObstacleDetected";
-        case Reason::ObstacleAvoided:
-            return "ObstacleAvoided";
-        case Reason::TargetReached:
-            return "TargetReached";
-        case Reason::TargetDetected:
-            return "TargetDetected";
-        case Reason::HardCollision:
-            return "HardCollision";
-        case Reason::MaxDurationExceeded:
-            return "MaxDurationExceeded";
-        default:
-            return "Unknown";
-        }
-    }
-
-    std::string
-    getNodeColor (AbstractTask::TerminationMessage::TerminationReason reason)
-    {
-        using Reason = AbstractTask::TerminationMessage::TerminationReason;
-        switch (reason)
-        {
-        case Reason::TargetReached:
-        case Reason::TargetDetected:
-        case Reason::ObstacleAvoided:
-            return "#d4edda"; // Soft green
-        case Reason::ObstacleDetected:
-            return "#fff3cd"; // Soft yellow
-        case Reason::HardCollision:
-        case Reason::MaxDurationExceeded:
-        case Reason::INVALID:
-            return "#f8d7da"; // Soft red
-        default:
-            return "#f8f9fa"; // Neutral gray
-        }
-    }
-
-    std::string formatLabel (std::shared_ptr<State> node)
-    {
-        auto ta
-            = node->terminationMessage.taskWhichSentMessage->getTargetAngle ();
-        const AbstractTask::Threats thr
-            = node->terminationMessage.taskWhichSentMessage->getThreats ();
-        return std::format (
-            "{}\ntarget@{}rd,threats:l={}/r={}",
-            toString (node->terminationMessage.terminationReason),
-            ta ? ta.value () : -99, thr.nLeft,thr.nRight);
-    }
+    std::string formatLabel (std::shared_ptr<State> node);
 
     void writeStateDot (const std::shared_ptr<State> &node, std::ofstream &out,
-                        std::unordered_set<uintptr_t> &visited)
-    {
-        if (!node)
-            return;
-
-        uintptr_t addr = reinterpret_cast<uintptr_t> (node.get ());
-        if (visited.contains (addr))
-            return;
-        visited.insert (addr);
-
-        out << std::format (
-            "  \"{}\" [label=\"{}\", fillcolor=\"{}\"];\n", addr,
-            formatLabel (node),
-            getNodeColor (node->terminationMessage.terminationReason));
-
-        auto writeEdge = [&] (const std::shared_ptr<State> &child,
-                              std::string_view edgeLabel,
-                              std::string_view color) {
-            if (!child)
-                return;
-            uintptr_t childAddr = reinterpret_cast<uintptr_t> (child.get ());
-            out << std::format ("  \"{}\" -> \"{}\" [label=\"{}\", "
-                                "color=\"{}\", fontcolor=\"{}\"];\n",
-                                addr, childAddr, edgeLabel, color, color);
-            writeStateDot (child, out, visited);
-        };
-
-        writeEdge (node->avoidLeft, "avoidLeft", "blue");
-        writeEdge (node->avoidRight, "avoidRight", "red");
-        writeEdge (node->single, "target", "darkgreen");
-    }
+                        std::unordered_set<uintptr_t> &visited);
 
   public:
     void exportStateTreeToDot (const std::shared_ptr<State> &root,
-                               const std::string &filename)
-    {
-        std::ofstream out (filename);
-        if (!out.is_open ())
-            return;
-
-        out << "digraph StateTree {\n"
-            << "  rankdir=TB;\n"
-            << "  node [shape=box, style=\"rounded,filled\", "
-               "fontname=\"Arial\", fontsize=11];\n"
-            << "  edge [fontname=\"Arial\", fontsize=10];\n\n";
-
-        std::unordered_set<uintptr_t> visited;
-        writeStateDot (root, out, visited);
-
-        out << "}\n";
-    }
+                               const std::string &filename);
 
   private:
     int maxTasks = 0xfffffff;

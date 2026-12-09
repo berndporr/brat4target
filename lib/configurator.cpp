@@ -100,3 +100,64 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
     robot.destruct ();
     return simResult;
 }
+void AvoidancePlanningConfigurator::exportStateTreeToDot (
+    const std::shared_ptr<State> &root, const std::string &filename)
+{
+    std::ofstream out (filename);
+    if (!out.is_open ())
+        return;
+
+    out << "digraph StateTree {\n"
+        << "  rankdir=TB;\n"
+        << "  node [shape=box, style=\"rounded,filled\", "
+           "fontname=\"Arial\", fontsize=11];\n"
+        << "  edge [fontname=\"Arial\", fontsize=10];\n\n";
+
+    std::unordered_set<uintptr_t> visited;
+    writeStateDot (root, out, visited);
+
+    out << "}\n";
+}
+void AvoidancePlanningConfigurator::writeStateDot (
+    const std::shared_ptr<State> &node, std::ofstream &out,
+    std::unordered_set<uintptr_t> &visited)
+{
+    if (!node)
+        return;
+
+    uintptr_t addr = reinterpret_cast<uintptr_t> (node.get ());
+    if (visited.contains (addr))
+        return;
+    visited.insert (addr);
+
+    out << std::format ("  \"{}\" [label=\"{}\", fillcolor=\"{}\"];\n", addr,
+                        formatLabel (node),
+                        AbstractTask::TerminationMessage::toColor (
+                            node->terminationMessage.terminationReason));
+
+    auto writeEdge = [&] (const std::shared_ptr<State> &child,
+                          std::string_view edgeLabel, std::string_view color) {
+        if (!child)
+            return;
+        uintptr_t childAddr = reinterpret_cast<uintptr_t> (child.get ());
+        out << std::format ("  \"{}\" -> \"{}\" [label=\"{}\", "
+                            "color=\"{}\", fontcolor=\"{}\"];\n",
+                            addr, childAddr, edgeLabel, color, color);
+        writeStateDot (child, out, visited);
+    };
+
+    writeEdge (node->avoidLeft, "avoidLeft", "blue");
+    writeEdge (node->avoidRight, "avoidRight", "red");
+    writeEdge (node->single, "target", "darkgreen");
+}
+std::string
+AvoidancePlanningConfigurator::formatLabel (std::shared_ptr<State> node)
+{
+    auto ta = node->terminationMessage.taskWhichSentMessage->getTargetAngle ();
+    const AbstractTask::Threats thr
+        = node->terminationMessage.taskWhichSentMessage->getThreats ();
+    return std::format ("{}\ntarget@{}rd,threats:l={}/r={}",
+                        AbstractTask::TerminationMessage::toString (
+                            node->terminationMessage.terminationReason),
+                        ta ? ta.value () : -99, thr.nLeft, thr.nRight);
+}

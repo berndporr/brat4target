@@ -127,6 +127,65 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
         };
 
         /**
+         * @brief Converts the message to a string.
+         * 
+         * @param reason The termination reason.
+         * @return std::string The reason as a string.
+         */
+        static std::string
+        toString (AbstractTask::TerminationMessage::TerminationReason reason)
+        {
+            using Reason = AbstractTask::TerminationMessage::TerminationReason;
+            switch (reason)
+            {
+            case Reason::INVALID:
+                return "INVALID";
+            case Reason::ObstacleDetected:
+                return "ObstacleDetected";
+            case Reason::ObstacleAvoided:
+                return "ObstacleAvoided";
+            case Reason::TargetReached:
+                return "TargetReached";
+            case Reason::TargetDetected:
+                return "TargetDetected";
+            case Reason::HardCollision:
+                return "HardCollision";
+            case Reason::MaxDurationExceeded:
+                return "MaxDurationExceeded";
+            default:
+                return "Unknown";
+            }
+        }
+
+        /**
+         * @brief Turns the message into a colour for documentation purposes.
+         * 
+         * @param reason The termination reasin.
+         * @return std::string The colour in standard HTML notation.
+         */
+        static std::string toColor (
+            AbstractTask::TerminationMessage::TerminationReason reason)
+        {
+            using Reason = AbstractTask::TerminationMessage::TerminationReason;
+            switch (reason)
+            {
+            case Reason::TargetReached:
+                return "#80ffff"; // cyan
+            case Reason::TargetDetected:
+            case Reason::ObstacleAvoided:
+                return "#80ff80"; // green
+            case Reason::ObstacleDetected:
+                return "#ffff80"; // Soft yellow
+            case Reason::HardCollision:
+            case Reason::MaxDurationExceeded:
+            case Reason::INVALID:
+                return "#ff8080"; // red
+            default:
+                return "#f0f0f0"; // Neutral gray
+            }
+        }
+
+        /**
          * @brief The termination reason why this has happened here.
          */
         TerminationReason terminationReason = INVALID;
@@ -379,7 +438,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
             angularVelocity = at->angularVelocity;
             motorEvent = at->motorEvent;
             terminatedEvent = at->terminatedEvent;
-            targetTracker = at->targetTracker->clone();
+            targetTracker = at->targetTracker->clone ();
             targetDistance = at->targetDistance;
         }
     }
