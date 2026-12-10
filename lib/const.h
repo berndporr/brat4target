@@ -49,7 +49,7 @@ constexpr uintptr_t ROBOT_FLAG = 0x1;
 // Abstract task
 constexpr float NEARBY_MAX_OBSTACLE_DETECTION_ANGLE = M_PI / 2;
 static const float NEARBY_OBSTACLE_DETECTION_RADIUS
-    = std::max (ROBOT_HALFLENGTH, ROBOT_HALFWIDTH) * 3;
+    = std::max (ROBOT_HALFLENGTH, ROBOT_HALFWIDTH) * 2;
 
 // Avoidance task
 constexpr int MIN_LIDAR_AVOID_SAMPLES = 10;
