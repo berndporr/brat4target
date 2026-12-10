@@ -4,9 +4,6 @@
 #include "worldbuilder.h"
 #include <memory>
 
-constexpr float target_angle = 0.44;
-constexpr float target_distance = 1;
-
 CoordinateContainer loadLIDARdata (const char *filename)
 {
     FILE *f = fopen (filename, "rt");
@@ -22,6 +19,9 @@ CoordinateContainer loadLIDARdata (const char *filename)
 
 void reactive_avoid_obstacle_drive_to_target ()
 {
+    const float target_angle = 0.44;
+    const float target_distance = 1;
+
     bratlogger.start ("/tmp", "test_configurator_reactive");
     printf ("->>> Reactive configurator test:\n");
     CoordinateContainer coords
@@ -51,35 +51,41 @@ void reactive_avoid_obstacle_drive_to_target ()
 
 void plan2avoid_obstacle_drive_to_target ()
 {
+    const float target_angle = 0.41;
+    const float target_distance = 1.3;
+
     std::string topic = "plan2avoid_obstacle_drive_to_target";
     bratlogger.start ("/tmp", topic);
     printf ("->>> Planning configurator test:\n");
     CoordinateContainer coords
         = loadLIDARdata ("lidar_scans/far_obst_culdesac_far_target_left.tsv");
-    for(auto& c : coords) {
+    for (auto &c : coords)
+    {
         c.y += .2;
     }
     WorldClusterBuilder worldBuilder;
     std::shared_ptr<b2World> world
         = worldBuilder.buildWorld (coords, b2Transform_zero);
-    worldBuilder.exportWorldToSVG ( std::format("/tmp/{}.svg",topic).c_str());
-    worldBuilder.bodies_dump ( std::format("/tmp/{}_bodies.svg",topic).c_str());
+    worldBuilder.exportWorldToSVG (
+        std::format ("/tmp/{}.svg", topic).c_str ());
+    worldBuilder.bodies_dump (
+        std::format ("/tmp/{}_bodies.svg", topic).c_str ());
     BaseConfigurator::TaskSimulator simulator (world);
-    simulator.setTarget (1.36, 0.5);
+    simulator.setTarget (target_distance, target_angle);
     AvoidancePlanningConfigurator configurator;
     auto state = std::make_shared<AvoidancePlanningConfigurator::State> ();
     auto task = std::make_shared<Waiting4TargetTask> ();
-    task->registerMotorEvent ([&] (const float l, const float r) {
-        printf (".");
-    });
+    task->registerMotorEvent (
+        [&] (const float l, const float r) { printf ("."); });
     state->terminationMessage = simulator.run (task);
-    configurator.setMaxDepth (8);
+    configurator.setMaxDepth (10);
     auto start = std::chrono::steady_clock::now ();
-    configurator.simulate (state, simulator, "w", "/tmp/"+topic);
-    auto end = std::chrono::steady_clock::now();
+    configurator.simulate (state, simulator, "w", "/tmp/" + topic);
+    auto end = std::chrono::steady_clock::now ();
     std::chrono::duration<double> elapsed = end - start;
-    std::cout << std::format("\nBuilding the tree of states took {} sec.\n",elapsed.count());
-    configurator.exportStateTreeToDot(state,"/tmp/tree"+topic+".dot");
+    std::cout << std::format ("\nBuilding the tree of states took {} sec.\n",
+                              elapsed.count ());
+    configurator.exportStateTreeToDot (state, "/tmp/tree_" + topic + ".dot");
 }
 
 int main (int, char **)
