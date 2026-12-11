@@ -15,4 +15,8 @@ python plot_simulation.py
 ./test_configurator
 plot_reactive_configurator.py
 plot_planning_configurator.py
+xdot /tmp/tree_far_obst_culdesac_far_target_left.dot
+xdot /tmp/tree_far_obst_far_target_left.dot
 ```
+
+The plot commands how the simulation traces. `xdot` plots the decision tree.
