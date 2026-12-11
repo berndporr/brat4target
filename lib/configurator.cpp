@@ -82,8 +82,9 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
             simResult.terminationReason
                 = AbstractTask::TerminationMessage::HardCollision;
         }
-        if (stepb2d > (HZ * MAX_SIM_TIME))
+        if (stepb2d > (int)(HZ * MAX_SIM_TIME))
         {
+            bratlogger.log("Max simulation time exceeded: %d > (%d * %f)", stepb2d, HZ, MAX_SIM_TIME);
             running = false;
             simResult.terminationReason
                 = AbstractTask::TerminationMessage::MaxDurationExceeded;

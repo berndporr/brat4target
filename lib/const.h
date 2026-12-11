@@ -16,7 +16,7 @@ constexpr float BETWEEN_WHEELS = .14;
 constexpr float HZ = 10.0;
 
 // max simulation time in sec
-constexpr float MAX_SIM_TIME = 10;
+constexpr float MAX_SIM_TIME = 60;
 
 // Resolution of the angle in box2d
 constexpr float ANGLE_RESOLUTION = M_PI / (2 * HZ);
