@@ -33,11 +33,11 @@ std::string Logger::get_elapsed_ms ()
 
     // 3. Cast the duration to milliseconds
     auto millis
-        = std::chrono::duration_cast<std::chrono::milliseconds> (elapsed)
+        = std::chrono::duration_cast<std::chrono::microseconds> (elapsed)
               .count ();
 
     // 4. Convert to string
-    return std::to_string (millis);
+    return std::to_string (millis / 1000.0);
 }
 
 void Logger::log (const char *format, ...)

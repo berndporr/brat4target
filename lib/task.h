@@ -132,7 +132,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @param reason The termination reason.
          * @return std::string The reason as a string.
          */
-        static std::string toString (
+        static const std::string toString (
             const AbstractTask::TerminationMessage::TerminationReason reason);
 
         /**
@@ -141,7 +141,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @param reason The termination reasin.
          * @return std::string The colour in standard HTML notation.
          */
-        static std::string toColor (
+        static const std::string toColor (
             const AbstractTask::TerminationMessage::TerminationReason reason);
 
         /**
@@ -158,8 +158,8 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @brief Constructor which fills both the reason and pointer to this class.
          */
         TerminationMessage (
-            TerminationReason _tr,
-            std::shared_ptr<AbstractTask> _taskWhichSentMessage)
+            const TerminationReason _tr,
+            const std::shared_ptr<AbstractTask> _taskWhichSentMessage)
             : terminationReason (_tr),
               taskWhichSentMessage (_taskWhichSentMessage)
         {
@@ -175,7 +175,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * 
          * @param _task The task which just terminated and emitted the message.
          */
-        TerminationMessage (std::shared_ptr<AbstractTask> _task)
+        TerminationMessage (const std::shared_ptr<AbstractTask> _task)
         {
             taskWhichSentMessage = _task;
         }
@@ -184,12 +184,15 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
     /**
      * @brief Termination event with the termination message.
      */
-    using TerminatedEvent = std::function<void (TerminationMessage)>;
+    using TerminatedEvent = std::function<void (const TerminationMessage)>;
 
     /**
      * @brief Register a callback of the termination event.
      */
-    void registerTerminated (TerminatedEvent te) { terminatedEvent = te; }
+    void registerTerminated (const TerminatedEvent te)
+    {
+        terminatedEvent = te;
+    }
 
     /**
      * @brief Current max angular velocity.
@@ -337,7 +340,8 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @param world The world we'd like to detect threats.
          * @param robot The robot in the world.
          **/
-        Threats detect (std::shared_ptr<b2World> world, const Robot &robot);
+        Threats detect (const std::shared_ptr<b2World> world,
+                        const Robot &robot);
 
       protected:
         // This is called by Box2D for every fixture found in the AABB
@@ -385,7 +389,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
      * @brief Returns the target angle as an optional as it might not know it (yet!).
      * @returns The angle of the target, if it exists.
      */
-    std::optional<float> getTargetAngle ()
+    std::optional<float> getTargetAngle () const
     {
         return targetTracker->getAngle ();
     };
@@ -394,13 +398,13 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
      * @brief Returns the target distance as an optional as it might not know it (yet!).
      * @returns The distance of the target, if it exists.
      */
-    std::optional<float> getTargetDistance () { return targetDistance; };
+    std::optional<float> getTargetDistance () const { return targetDistance; };
 
     /**
      * @brief Gets the treats left and right.
      * @returns The threats detected left and right.
      */
-    Threats getThreats () { return threats; }
+    Threats getThreats () const { return threats; }
 
     /**
      * @brief Replaces the default target tracker with a fancier one!
@@ -455,7 +459,8 @@ class Waiting4TargetTask : public AbstractTask
     /**
      * @brief Constructor receiving info from previous task.
      */
-    Waiting4TargetTask (std::shared_ptr<AbstractTask> at) : AbstractTask (at)
+    Waiting4TargetTask (const std::shared_ptr<AbstractTask> at)
+        : AbstractTask (at)
     {
     }
 
@@ -526,7 +531,7 @@ class EndTask : public AbstractTask
     /**
      * @brief Constructor receiving info from previous task.
      */
-    EndTask (std::shared_ptr<AbstractTask> at) : AbstractTask (at) {}
+    EndTask (const std::shared_ptr<AbstractTask> at) : AbstractTask (at) {}
     virtual void onStart () override
     {
         setLinearSpeed (0);
@@ -557,7 +562,7 @@ class TargetTask : public AbstractTask
     /**
      * @brief Constructor receiving info from previous task.
      */
-    TargetTask (std::shared_ptr<AbstractTask> at) : AbstractTask (at) {}
+    TargetTask (const std::shared_ptr<AbstractTask> at) : AbstractTask (at) {}
 
     /** 
      * @brief Steering gain turning the target angle into a steering angle.
@@ -688,7 +693,7 @@ class TargetTask : public AbstractTask
     class DistancePredictor
     {
       public:
-        using Clock = std::chrono::steady_clock;
+        using Clock = std::chrono::high_resolution_clock;
         using TimePoint = std::chrono::time_point<Clock>;
 
         DistancePredictor (const double _alpha = 0.85,
@@ -698,17 +703,15 @@ class TargetTask : public AbstractTask
         }
 
         // Feed a new distance measurement.
-        void update (float distance, TimePoint timestamp = Clock::now ());
+        void update (const float distance);
 
-        std::optional<float> predict (TimePoint timestamp
-                                      = Clock::now ()) const;
+        std::optional<float> predict () const;
 
         const float alpha;
         const float beta;
 
         std::optional<float> position;
-        float velocity = 0;
-        std::optional<float> dt = 0;
+        std::optional<float> velocity = 0;
         TimePoint lastTime;
     };
 

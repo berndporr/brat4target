@@ -9,9 +9,8 @@
 #include <box2d/box2d.h>
 #include <cmath>
 
-AbstractTask::Threats
-AbstractTask::CloseObjectDetector::detect (std::shared_ptr<b2World> world,
-                                           const Robot &_robot)
+AbstractTask::Threats AbstractTask::CloseObjectDetector::detect (
+    const std::shared_ptr<b2World> world, const Robot &_robot)
 {
     robot = _robot;
     robotPos = robot.getPosition ();
@@ -122,7 +121,8 @@ void AvoidTask::onLIDARworld (const std::shared_ptr<b2World> world,
         }
     }
 }
-std::string AbstractTask::TerminationMessage::toString (
+
+const std::string AbstractTask::TerminationMessage::toString (
     const AbstractTask::TerminationMessage::TerminationReason reason)
 {
     using Reason = AbstractTask::TerminationMessage::TerminationReason;
@@ -146,14 +146,14 @@ std::string AbstractTask::TerminationMessage::toString (
         return "Unknown";
     }
 }
-std::string AbstractTask::TerminationMessage::toColor (
+
+const std::string AbstractTask::TerminationMessage::toColor (
     const AbstractTask::TerminationMessage::TerminationReason reason)
 {
     using Reason = AbstractTask::TerminationMessage::TerminationReason;
     switch (reason)
     {
     case Reason::TargetReached:
-        return "#80ffff"; // cyan
     case Reason::TargetDetected:
     case Reason::ObstacleAvoided:
         return "#80ff80"; // green
@@ -167,6 +167,7 @@ std::string AbstractTask::TerminationMessage::toColor (
         return "#f0f0f0"; // Neutral gray
     }
 }
+
 void AbstractTask::emitTwoWheeledEvent ()
 {
     if (!motorEvent)
@@ -191,38 +192,47 @@ void AbstractTask::emitTwoWheeledEvent ()
                     l, r, linearSpeed, angularVelocity, maxAngularVel);
     motorEvent (l, r);
 }
-void TargetTask::DistancePredictor::update (float distance,
-                                            TimePoint timestamp)
+
+void TargetTask::DistancePredictor::update (const float distance)
 {
+    const TimePoint timestamp = Clock::now ();
+
+    // first call to update() we just set the position
     if (!position)
     {
         lastTime = timestamp;
         position = distance;
-        velocity = 0;
         return;
     }
 
-    dt = std::chrono::duration<float> (timestamp - lastTime).count ();
-    if (fabs (dt.value ()) < 1E-11)
-        return;
+    // 2nd call to update() we enable the velocity and set it to zero as our 1st guess
+    if (!velocity)
+        velocity = 0;
+
+    // time elapsed between update() calls
+    const float dt = std::chrono::duration<float> (timestamp - lastTime).count ();
+    if (dt < 0) return;
 
     // Prediction step
-    float predictedPosition = position.value () + velocity * dt.value ();
+    const float predictedPosition
+        = position.value () + velocity.value () * dt;
 
     // Residual (prediction error)
-    float residual = distance - predictedPosition;
+    const float residual = distance - predictedPosition;
 
     // Correction step
     position = predictedPosition + alpha * residual;
-    velocity = velocity + (beta / dt.value ()) * residual;
+    velocity = velocity.value () + (beta / dt) * residual;
 
     lastTime = timestamp;
 }
-std::optional<float>
-TargetTask::DistancePredictor::predict (TimePoint timestamp) const
+
+std::optional<float> TargetTask::DistancePredictor::predict () const
 {
-    if ((!position) || (!dt))
+    // We don't return anything till we have both a position and velocity estimate.
+    if ((!position) || (!velocity))
         return std::optional<float> ();
-    double dt = std::chrono::duration<float> (timestamp - lastTime).count ();
-    return position.value () + velocity * dt;
+    const float dt
+        = std::chrono::duration<float> (Clock::now () - lastTime).count ();
+    return position.value () + velocity.value () * dt;
 }
