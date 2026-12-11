@@ -33,7 +33,7 @@ class TargetTrackerInterface
      * @param world The box2d World generated from the LIDAR scan.
      * @param robot The location of the robot in the world.
      */
-    virtual void onLIDARworld (std::shared_ptr<b2World> world, Robot robot) = 0;
+    virtual void onLIDARworld (const std::shared_ptr<b2World> world, const Robot &robot) = 0;
 
     /**
      * @brief Get the estimated Angle of the target.

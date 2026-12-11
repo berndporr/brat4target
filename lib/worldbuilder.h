@@ -542,29 +542,36 @@ class WorldBuilder
     /**
      * Gets the LIDAR coordinates after clustering or other filtering.
      */
-    void object_dump (const char *filename);
+    void object_dump (const std::string filename);
 
     /**
      * Saves the bodies in the box2D world. Dataformat: x,y,area.
      */
-    void bodies_dump (const char *filename) { bodies_dump (world, filename); }
+    void bodies_dump (const std::string filename)
+    {
+        bodies_dump (world, filename);
+    }
 
     /**
      * Saves the bodies in the box2D world. Dataformat: x,y,area.
      */
     static void bodies_dump (std::shared_ptr<b2World> world,
-                             const char *filename);
+                             const std::string filename);
 
     /**
      * Saves SVG
      */
-    void exportWorldToSVG (const char *filename, float scale = 100.0f)
+    void exportWorldToSVG (const std::string filename, float scale = 100.0f)
     {
         exportWorldToSVG (world, filename, scale);
     }
 
+    /**
+     * Saves SVG
+     */
     static void exportWorldToSVG (std::shared_ptr<b2World> world,
-                                  const char *filename, float scale = 100.0f);
+                                  const std::string filename,
+                                  float scale = 100.0f);
 
   private:
     CoordinateContainer currentLIDARscan;

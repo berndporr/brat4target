@@ -35,19 +35,22 @@ class BaseConfigurator
     /**
      * @brief Event: new LIDAR scan.
      * Needs to react to the LIDAR world. Feeds this simply to the current task.
+     * @param world The LIDAR scan.
      */
-    virtual void onLIDARworld (std::shared_ptr<b2World> world)
+    virtual void onLIDARworld (const std::shared_ptr<b2World> world)
     {
         if (currentTask)
             currentTask->onLIDARworld (world, Robot (world));
     }
 
-    /**
-     * @brief Event: new target detected.
-     * Task needs to incorporate new target angle info from the camera.
-     * Feeds it to the current task.
-     */
-    virtual void onTargetDetected (float r, float phi, int targetIndex = 0)
+     /**
+      * @brief Event: new target detected.
+      * 
+      * @param r The distance of the target (approx).
+      * @param phi The angle of the target relative to the robot.
+      * @param targetIndex The target index of there are many (not used).
+      */
+    virtual void onTargetDetected (const float r, const float phi, const int targetIndex = 0)
     {
         if (currentTask)
         {
@@ -60,8 +63,9 @@ class BaseConfigurator
      * @brief Event: New robot rotation event detected.
      * Task needs to take into account the new gyro readings.
      * Feeds it into the current task.
+     * @param dphi The change in rad of the robot's rotation.
      */
-    virtual void onGyroTurn (float dphi)
+    virtual void onGyroTurn (const float dphi)
     {
         if (currentTask)
         {
@@ -72,8 +76,8 @@ class BaseConfigurator
 
     /**
      * @brief Registers the motor event callback.
-     * This in turn then is registered with the current task and sets the wheel speeds of the
-     * real robot.
+     * 
+     * @param me The motor event which sets the wheel speeds.
      */
     void registerMotorEvent (AbstractTask::MotorEvent me) { motorEvent = me; }
 
@@ -102,7 +106,7 @@ class BaseConfigurator
      * @param task New task which shall be runnung
      * @param targetTracker Sets a new target tracker. Will be passed on.
      */
-    void setCurrentTask (std::shared_ptr<AbstractTask> task)
+    void setCurrentTask (const std::shared_ptr<AbstractTask> task)
     {
         currentTask = task;
         currentTask->registerTerminated (
@@ -132,8 +136,8 @@ class BaseConfigurator
          * @param _world The world to simulate in.
          * @param _start The position and orientation of the robot at the start.
          */
-        TaskSimulator (std::shared_ptr<b2World> _world,
-                       b2Transform _start = b2Transform_zero)
+        TaskSimulator (const std::shared_ptr<b2World> _world,
+                       const b2Transform _start = b2Transform_zero)
         {
             world = _world;
             start = _start;
@@ -185,7 +189,7 @@ class BaseConfigurator
          * @param r Distance to target in m
          * @param phi Angle to target in rad
          */
-        void setTarget (float r, float phi)
+        void setTarget (const float r, const float phi)
         {
             b2Vec2 t;
             t.x = r * cos (phi);
@@ -198,7 +202,7 @@ class BaseConfigurator
          * 
          * @param phi The angle in rad.
          */
-        void setCameraAngle (float phi) { cameraAngle = phi; }
+        void setCameraAngle (const float phi) { cameraAngle = phi; }
 
         /**
          * @brief Runs the task in box2d till it terminates.
@@ -208,7 +212,7 @@ class BaseConfigurator
          * @return AbstractTask::TerminationMessage The reason why it has terminated.
          */
         AbstractTask::TerminationMessage
-        run (std::shared_ptr<AbstractTask> task, std::string plan_file = "");
+        run (const std::shared_ptr<AbstractTask> task, const std::string plan_file = "");
 
         float getMaxTargetError ()
         {
@@ -231,7 +235,7 @@ class BaseConfigurator
      * @brief On task terminated needs to be filled with life when inheriting this
      * base constructor. It needs to decide which task is next!
      */
-    virtual void onTaskTerminated (AbstractTask::TerminationMessage tm) = 0;
+    virtual void onTaskTerminated (const AbstractTask::TerminationMessage tm) = 0;
 
   private:
     AbstractTask::MotorEvent motorEvent;
@@ -256,7 +260,7 @@ class ReactiveConfigurator : public BaseConfigurator
      * creating an instance of the configurator.
      **/
     static std::unique_ptr<AbstractTask>
-    terminationMessage2task (AbstractTask::TerminationMessage tm)
+    terminationMessage2task (const AbstractTask::TerminationMessage tm)
     {
         bratlogger.log ("Reactive: onTaskTerminated");
         switch (tm.terminationReason)
@@ -316,7 +320,7 @@ class ReactiveConfigurator : public BaseConfigurator
      * @brief Max number of tasks in a sequence. 
      * If it's more than max tasks the configurator will stop the robot with a EndTask.
      */
-    void setMaxTasks (int mt) { maxTasks = mt; }
+    void setMaxTasks (const int mt) { maxTasks = mt; }
 
   protected:
     /**
@@ -324,7 +328,7 @@ class ReactiveConfigurator : public BaseConfigurator
      * Create a new task if the number of max tasks hasn't been reached.
      */
     virtual void
-    onTaskTerminated (AbstractTask::TerminationMessage tm) override
+    onTaskTerminated (const AbstractTask::TerminationMessage tm) override
     {
         if (nTasks > maxTasks)
         {
@@ -392,7 +396,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      */
     void simulate (std::shared_ptr<State> state,
                    BaseConfigurator::TaskSimulator simulator,
-                   std::string depth = "", std::string debugPath = "")
+                   std::string depth = "", const std::string debugPath = "")
     {
         bratlogger.log ("AvoidancePlanningConfigurator: sim. Depth = %s",
                         depth.c_str ());

@@ -18,7 +18,7 @@ void BaseConfigurator::TaskSimulator::checkTarget (
     // Calculate relative angle (-PI to +PI). 0 is dead ahead.
     float relativeTargetAngle = b2Atan2 (localDelta.y, localDelta.x);
     bratlogger.log ("SIM: Relative target angle: %f", relativeTargetAngle);
-    targetError.push_back(relativeTargetAngle);
+    targetError.push_back (relativeTargetAngle);
     if (fabs (relativeTargetAngle) > cameraAngle)
     {
         bratlogger.log ("SIM: target out of sight: %f > %f",
@@ -31,8 +31,8 @@ void BaseConfigurator::TaskSimulator::checkTarget (
 }
 
 AbstractTask::TerminationMessage
-BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
-                                      std::string plan_file)
+BaseConfigurator::TaskSimulator::run (const std::shared_ptr<AbstractTask> task,
+                                      const std::string plan_file)
 {
     FILE *robotPath = nullptr;
     Robot robot (world, start);
@@ -53,7 +53,7 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
     task->onStart ();
     int stepb2d = 0;
     listener.nCollisions = 0;
-    targetError.clear();
+    targetError.clear ();
     world->SetContactListener (&listener);
     for (; running; stepb2d++)
     {
@@ -84,7 +84,8 @@ BaseConfigurator::TaskSimulator::run (std::shared_ptr<AbstractTask> task,
         }
         if (stepb2d > (int)(HZ * MAX_SIM_TIME))
         {
-            bratlogger.log("Max simulation time exceeded: %d > (%d * %f)", stepb2d, HZ, MAX_SIM_TIME);
+            bratlogger.log ("Max simulation time exceeded: %d > (%d * %f)",
+                            stepb2d, HZ, MAX_SIM_TIME);
             running = false;
             simResult.terminationReason
                 = AbstractTask::TerminationMessage::MaxDurationExceeded;

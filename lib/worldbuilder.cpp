@@ -220,9 +220,14 @@ bounding_rotated_box (std::vector<cv::Point2f> nb)
     return result;
 }
 
-void WorldBuilder::object_dump (const char *filename)
+void WorldBuilder::object_dump (const std::string filename)
 {
-    FILE *f = fopen (filename, "wt");
+    FILE *f = fopen (filename.c_str (), "wt");
+    if (!f)
+    {
+        std::cerr << "Failed to open file for object_dump: " << filename << std::endl;
+        return;
+    }
     for (auto &bf : world_objects)
     {
         for (auto v : bf.vertices ())
@@ -234,9 +239,14 @@ void WorldBuilder::object_dump (const char *filename)
 }
 
 void WorldBuilder::bodies_dump (std::shared_ptr<b2World> world,
-                                const char *filename)
+                                const std::string filename)
 {
-    FILE *file = fopen (filename, "wt");
+    FILE *file = fopen (filename.c_str (), "wt");
+    if (!file)
+    {
+        std::cerr << "Failed to open file for bodies_dump: " << filename << std::endl;
+        return;
+    }
     for (b2Body *b = world->GetBodyList (); b != NULL; b = b->GetNext ())
     {
         const float a = getBodyBoundingBoxArea (b);
@@ -247,12 +257,12 @@ void WorldBuilder::bodies_dump (std::shared_ptr<b2World> world,
 }
 
 void WorldBuilder::exportWorldToSVG (std::shared_ptr<b2World> world,
-                                     const char *filename, float scale)
+                                     const std::string filename, float scale)
 {
     std::ofstream svg (filename, std::ios::out | std::ios::trunc);
     if (!svg.is_open ())
     {
-        std::cerr << "Failed to open file for writing SVG." << std::endl;
+        std::cerr << "Failed to open file for writing SVG: " << filename << std::endl;
         return;
     }
 

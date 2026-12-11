@@ -47,8 +47,8 @@ class SimpleTargetTracker : public TargetTrackerInterface
      * @param world The box2d World generated from the LIDAR scan.
      * @param robot The location of the robot in the world.
      */
-    void onLIDARworld (std::shared_ptr<b2World> world, Robot robot) override {
-    };
+    void onLIDARworld (const std::shared_ptr<b2World> world,
+                       const Robot &robot) override {};
 
     /**
      * @brief Override clone to invoke the copy constructor via std::make_shared
@@ -132,8 +132,8 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @param reason The termination reason.
          * @return std::string The reason as a string.
          */
-        static std::string
-        toString (AbstractTask::TerminationMessage::TerminationReason reason);
+        static std::string toString (
+            const AbstractTask::TerminationMessage::TerminationReason reason);
 
         /**
          * @brief Turns the message into a colour for documentation purposes.
@@ -141,8 +141,8 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @param reason The termination reasin.
          * @return std::string The colour in standard HTML notation.
          */
-        static std::string
-        toColor (AbstractTask::TerminationMessage::TerminationReason reason);
+        static std::string toColor (
+            const AbstractTask::TerminationMessage::TerminationReason reason);
 
         /**
          * @brief The termination reason why this has happened here.
@@ -249,7 +249,8 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
      * placed in the world and if simulated might have already been travelled.
      * For real world events the robot always sits at the centre of the world at 0,0.
      */
-    virtual void onLIDARworld (std::shared_ptr<b2World> world, Robot robot)
+    virtual void onLIDARworld (const std::shared_ptr<b2World> world,
+                               const Robot &robot)
         = 0;
 
     /**
@@ -336,7 +337,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
          * @param world The world we'd like to detect threats.
          * @param robot The robot in the world.
          **/
-        Threats detect (std::shared_ptr<b2World> world, Robot robot);
+        Threats detect (std::shared_ptr<b2World> world, const Robot &robot);
 
       protected:
         // This is called by Box2D for every fixture found in the AABB
@@ -366,7 +367,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
      * target is!
      * @param at The task which just has been terminated.
      */
-    AbstractTask (std::shared_ptr<AbstractTask> at)
+    AbstractTask (const std::shared_ptr<AbstractTask> at)
     {
         if (at)
         {
@@ -471,8 +472,8 @@ class Waiting4TargetTask : public AbstractTask
      * @brief Event: New LIDAR scan. Nothing to do here.
      * The robot is not moivng so no need to detect obstacles.
      */
-    virtual void onLIDARworld (std::shared_ptr<b2World> world,
-                               Robot robot) override
+    virtual void onLIDARworld (const std::shared_ptr<b2World> world,
+                               const Robot &robot) override
     {
     }
 
@@ -531,8 +532,8 @@ class EndTask : public AbstractTask
         setLinearSpeed (0);
         bratlogger.log ("onStart: EndTask");
     }
-    virtual void onLIDARworld (std::shared_ptr<b2World> world,
-                               Robot robot) override
+    virtual void onLIDARworld (const std::shared_ptr<b2World> world,
+                               const Robot &robot) override
     {
     }
     virtual void onTargetDetected (const float r, const float phi,
@@ -617,7 +618,8 @@ class TargetTask : public AbstractTask
      * @param world The box2d World generated from the LIDAR scan.
      * @param robot The location of the robot in the world.
      */
-    void onLIDARworld (std::shared_ptr<b2World> world, Robot robot) override
+    void onLIDARworld (const std::shared_ptr<b2World> world,
+                       const Robot &robot) override
     {
         targetTracker->onLIDARworld (world, robot);
 
@@ -738,7 +740,9 @@ class AvoidTask : public AbstractTask
      * @param ad Sets the avoidance direction either to the left or right.
      * This forces the robot to either veer to the left or right.
      */
-    AvoidTask (AvoidDirecton ad) : AbstractTask (), avoidDirection (ad) {}
+    AvoidTask (const AvoidDirecton ad) : AbstractTask (), avoidDirection (ad)
+    {
+    }
 
     /**
      * @brief Avoid task constructor absorbing all variables from its predecessor.
@@ -770,8 +774,8 @@ class AvoidTask : public AbstractTask
      * @param world The box2d World generated from the LIDAR scan.
      * @param robot The location of the robot in the world.
      */
-    virtual void onLIDARworld (std::shared_ptr<b2World> world,
-                               Robot robot) override;
+    virtual void onLIDARworld (const std::shared_ptr<b2World> world,
+                               const Robot &robot) override;
 
     /**
      * @brief gyroEvent allowing to update the target angle.
