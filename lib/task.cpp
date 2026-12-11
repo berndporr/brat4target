@@ -236,3 +236,38 @@ void AbstractTask::emitTwoWheeledEvent ()
                     l, r, linearSpeed, angularVelocity, maxAngularVel);
     motorEvent (l, r);
 }
+void TargetTask::DistancePredictor::update (float distance,
+                                            TimePoint timestamp)
+{
+    if (!position)
+    {
+        lastTime = timestamp;
+        position = distance;
+        velocity = 0;
+        return;
+    }
+
+    dt = std::chrono::duration<float> (timestamp - lastTime).count ();
+    if (fabs (dt.value ()) < 1E-11)
+        return;
+
+    // Prediction step
+    float predictedPosition = position.value () + velocity * dt.value ();
+
+    // Residual (prediction error)
+    float residual = distance - predictedPosition;
+
+    // Correction step
+    position = predictedPosition + alpha * residual;
+    velocity = velocity + (beta / dt.value ()) * residual;
+
+    lastTime = timestamp;
+}
+std::optional<float>
+TargetTask::DistancePredictor::predict (TimePoint timestamp) const
+{
+    if ((!position) || (!dt))
+        return std::optional<float> ();
+    double dt = std::chrono::duration<float> (timestamp - lastTime).count ();
+    return position.value () + velocity * dt;
+}

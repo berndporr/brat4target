@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <dirent.h>
 #include <opencv2/core/mat.hpp>
+#include <optional>
 #include <string>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -63,6 +64,18 @@ class Logger
     void logVariable (const char *variable, float val)
     {
         log ("%s\t%f%s", variable, val, variableindicator);
+    }
+
+    void logVariable (const char *variable, std::optional<float> val)
+    {
+        if (val)
+        {
+            log ("%s\t%f%s", variable, val.value(), variableindicator);
+        }
+        else
+        {
+          log ("%s not set!", variable);
+        }
     }
 
     const std::string get_fileName () const { return fileName; };

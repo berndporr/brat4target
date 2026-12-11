@@ -588,27 +588,6 @@ class TargetTask : public AbstractTask
         targetDistance = r;
         bratlogger.logVariable ("targetDistance", r);
         logTargetAngle ();
-        if (r < targetArrivedDistance)
-        {
-            nArrived--;
-            if (0 == nArrived)
-            {
-                bratlogger.log ("onTargetDetected in TargetTask: We have "
-                                "arrived. r=%f < %f",
-                                r, targetArrivedDistance);
-                if (terminatedEvent)
-                {
-                    TerminationMessage tm (TerminationMessage::TargetReached,
-                                           shared_from_this ());
-                    terminatedEvent (tm);
-                }
-                return;
-            }
-        }
-        else
-        {
-            nArrived = numArrivedBelowThres;
-        }
         targetAngle2MotorAngularVelocity ();
     }
 
@@ -642,10 +621,7 @@ class TargetTask : public AbstractTask
     {
         targetTracker->onLIDARworld (world, robot);
 
-        bratlogger.logVariable ("distancePred",
-                                distancePredictor.predict ()
-                                    ? distancePredictor.predict ().value ()
-                                    : 0);
+        bratlogger.logVariable ("distancePred", distancePredictor.predict ());
 
         // Do we need to terminate the task?
         CloseObjectDetector nearbyBody (nearbyObstacleDetectionRadius,
@@ -657,6 +633,26 @@ class TargetTask : public AbstractTask
         {
             if (terminatedEvent)
             {
+                auto d = distancePredictor.predict ();
+                if (d)
+                {
+                    if (d.value () < targetArrivedDistance)
+                    {
+
+                        bratlogger.log (
+                            "onTargetDetected in TargetTask: We have "
+                            "arrived. r=%f < %f",
+                            d.value (), targetArrivedDistance);
+                        if (terminatedEvent)
+                        {
+                            TerminationMessage tm (
+                                TerminationMessage::TargetReached,
+                                shared_from_this ());
+                            terminatedEvent (tm);
+                        }
+                        return;
+                    }
+                }
                 bratlogger.log (
                     "Task terminating because of obstacle: l=%d, r=%d",
                     threats.nLeft, threats.nRight);
@@ -685,74 +681,32 @@ class TargetTask : public AbstractTask
     }
 
     /**
-     * @brief Number of target detection evens of having arrived.
+     * Predictor for the distance of the target.
      */
-    int nArrived = 0;
-
-    /**
-     * @brief Number of targetdet events signalling arrival at the target.
-     * This is used to prevent spurios detecton in one of the camera frames.
-     */
-    const int numArrivedBelowThres = 2;
-
     class DistancePredictor
     {
       public:
         using Clock = std::chrono::steady_clock;
         using TimePoint = std::chrono::time_point<Clock>;
 
-        DistancePredictor (double _alpha = 0.85, double _beta = 0.05)
+        DistancePredictor (const double _alpha = 0.85,
+                           const double _beta = 0.05)
             : alpha (_alpha), beta (_beta)
         {
         }
 
         // Feed a new distance measurement.
-        void update (float distance, TimePoint timestamp = Clock::now ())
-        {
-            if (!position)
-            {
-                lastTime = timestamp;
-                position = distance;
-                velocity = 0;
-                return;
-            }
-
-            float dt
-                = std::chrono::duration<float> (timestamp - lastTime).count ();
-
-            if (dt <= 0.0)
-                return;
-
-            // Prediction step
-            float predictedPosition = position.value () + velocity * dt;
-
-            // Residual (prediction error)
-            float residual = distance - predictedPosition;
-
-            // Correction step
-            position = predictedPosition + alpha * residual;
-            velocity = velocity + (beta / dt) * residual;
-
-            lastTime = timestamp;
-        }
+        void update (float distance, TimePoint timestamp = Clock::now ());
 
         std::optional<float> predict (TimePoint timestamp
-                                      = Clock::now ()) const
-        {
-            if (!position || !velocity)
-                return std::optional<float> ();
-            double dt
-                = std::chrono::duration<float> (timestamp - lastTime).count ();
-            return position.value () + velocity * dt;
-        }
+                                      = Clock::now ()) const;
 
-      private:
-        double alpha;
-        double beta;
+        const float alpha;
+        const float beta;
 
         std::optional<float> position;
         float velocity = 0;
-
+        std::optional<float> dt = 0;
         TimePoint lastTime;
     };
 
