@@ -584,6 +584,7 @@ class TargetTask : public AbstractTask
                                    const int index = 0) override
     {
         targetTracker->onTargetDetected (phi);
+        distancePredictor.update (r);
         targetDistance = r;
         bratlogger.logVariable ("targetDistance", r);
         logTargetAngle ();
@@ -640,6 +641,12 @@ class TargetTask : public AbstractTask
     void onLIDARworld (std::shared_ptr<b2World> world, Robot robot) override
     {
         targetTracker->onLIDARworld (world, robot);
+
+        bratlogger.logVariable ("distancePred",
+                                distancePredictor.predict ()
+                                    ? distancePredictor.predict ().value ()
+                                    : 0);
+
         // Do we need to terminate the task?
         CloseObjectDetector nearbyBody (nearbyObstacleDetectionRadius,
                                         nearbyMaxObstacleDetectionAngle);
@@ -687,6 +694,69 @@ class TargetTask : public AbstractTask
      * This is used to prevent spurios detecton in one of the camera frames.
      */
     const int numArrivedBelowThres = 2;
+
+    class DistancePredictor
+    {
+      public:
+        using Clock = std::chrono::steady_clock;
+        using TimePoint = std::chrono::time_point<Clock>;
+
+        DistancePredictor (double _alpha = 0.85, double _beta = 0.05)
+            : alpha (_alpha), beta (_beta)
+        {
+        }
+
+        // Feed a new distance measurement.
+        void update (float distance, TimePoint timestamp = Clock::now ())
+        {
+            if (!position)
+            {
+                lastTime = timestamp;
+                position = distance;
+                velocity = 0;
+                return;
+            }
+
+            float dt
+                = std::chrono::duration<float> (timestamp - lastTime).count ();
+
+            if (dt <= 0.0)
+                return;
+
+            // Prediction step
+            float predictedPosition = position.value () + velocity * dt;
+
+            // Residual (prediction error)
+            float residual = distance - predictedPosition;
+
+            // Correction step
+            position = predictedPosition + alpha * residual;
+            velocity = velocity + (beta / dt) * residual;
+
+            lastTime = timestamp;
+        }
+
+        std::optional<float> predict (TimePoint timestamp
+                                      = Clock::now ()) const
+        {
+            if (!position || !velocity)
+                return std::optional<float> ();
+            double dt
+                = std::chrono::duration<float> (timestamp - lastTime).count ();
+            return position.value () + velocity * dt;
+        }
+
+      private:
+        double alpha;
+        double beta;
+
+        std::optional<float> position;
+        float velocity = 0;
+
+        TimePoint lastTime;
+    };
+
+    DistancePredictor distancePredictor;
 };
 
 /**
