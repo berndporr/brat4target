@@ -43,14 +43,15 @@ class BaseConfigurator
             currentTask->onLIDARworld (world, Robot (world));
     }
 
-     /**
+    /**
       * @brief Event: new target detected.
       * 
       * @param r The distance of the target (approx).
       * @param phi The angle of the target relative to the robot.
       * @param targetIndex The target index of there are many (not used).
       */
-    virtual void onTargetDetected (const float r, const float phi, const int targetIndex = 0)
+    virtual void onTargetDetected (const float r, const float phi,
+                                   const int targetIndex = 0)
     {
         if (currentTask)
         {
@@ -212,7 +213,8 @@ class BaseConfigurator
          * @return AbstractTask::TerminationMessage The reason why it has terminated.
          */
         AbstractTask::TerminationMessage
-        run (const std::shared_ptr<AbstractTask> task, const std::string plan_file = "");
+        run (const std::shared_ptr<AbstractTask> task,
+             const std::string plan_file = "");
 
         float getMaxTargetError ()
         {
@@ -235,7 +237,8 @@ class BaseConfigurator
      * @brief On task terminated needs to be filled with life when inheriting this
      * base constructor. It needs to decide which task is next!
      */
-    virtual void onTaskTerminated (const AbstractTask::TerminationMessage tm) = 0;
+    virtual void onTaskTerminated (const AbstractTask::TerminationMessage tm)
+        = 0;
 
   private:
     AbstractTask::MotorEvent motorEvent;
@@ -427,39 +430,92 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         }
         case AbstractTask::TerminationMessage::ObstacleDetected:
         {
+            const AbstractTask::Threats thr
+                = state->terminationMessage.taskWhichSentMessage
+                      ->getThreats ();
             bratlogger.log (
-                "AvoidancePlanningConfigurator: obstacle detected. depth=%s",
-                depth.c_str ());
-            state->avoidLeft = std::make_shared<State> ();
-            state->avoidRight = std::make_shared<State> ();
-            auto taskLeft = std::make_shared<AvoidTask> (
-                state->terminationMessage.taskWhichSentMessage,
-                AvoidTask::LEFT);
-            auto taskRight = std::make_shared<AvoidTask> (
-                state->terminationMessage.taskWhichSentMessage,
-                AvoidTask::RIGHT);
-            BaseConfigurator::TaskSimulator simulatorLeft = simulator;
-            BaseConfigurator::TaskSimulator simulatorRight = simulator;
-            std::string depthLeft = depth + "l";
-            std::string depthRight = depth + "r";
-            std::string debugoutLeft;
-            if (!debugPath.empty ())
+                "AvoidancePlanningConfigurator: Obstacle detected: l=%d, r=%d",
+                thr.nLeft, thr.nRight);
+            if (1)
             {
-                debugoutLeft = std::format ("{}_{}.tsv", debugPath, depthLeft);
+                if (thr.nLeft > thr.nRight)
+                {
+                    bratlogger.log ("ReactiveConfigurator: Avoidance to the "
+                                    "RIGHT b/c obstacle to the left.");
+                    state->avoidRight = std::make_shared<State> ();
+                    auto taskRight = std::make_shared<AvoidTask> (
+                        state->terminationMessage.taskWhichSentMessage,
+                        AvoidTask::RIGHT);
+                    BaseConfigurator::TaskSimulator simulatorRight = simulator;
+                    std::string depthRight = depth + "r";
+                    std::string debugoutRight;
+                    if (!debugPath.empty ())
+                    {
+                        debugoutRight
+                            = std::format ("{}_{}.tsv", debugPath, depthRight);
+                    }
+                    state->avoidRight->terminationMessage
+                        = simulatorRight.run (taskRight, debugoutRight);
+                    simulate (state->avoidRight, simulatorRight, depthRight,
+                              debugPath);
+                }
+                else
+                {
+                    bratlogger.log ("ReactiveConfigurator: Avoidance to the "
+                                    "LEFT b/c obstacle to the right.");
+                    state->avoidLeft = std::make_shared<State> ();
+                    auto taskLeft = std::make_shared<AvoidTask> (
+                        state->terminationMessage.taskWhichSentMessage,
+                        AvoidTask::LEFT);
+                    BaseConfigurator::TaskSimulator simulatorLeft = simulator;
+                    std::string debugoutLeft;
+                    std::string depthLeft = depth + "l";
+                    if (!debugPath.empty ())
+                    {
+                        debugoutLeft
+                            = std::format ("{}_{}.tsv", debugPath, depthLeft);
+                    }
+                    state->avoidLeft->terminationMessage
+                        = simulatorLeft.run (taskLeft, debugoutLeft);
+                    simulate (state->avoidLeft, simulatorLeft, depthLeft,
+                              debugPath);
+                }
             }
-            std::string debugoutRight;
-            if (!debugPath.empty ())
+            else
             {
-                debugoutRight
-                    = std::format ("{}_{}.tsv", debugPath, depthRight);
+                state->avoidLeft = std::make_shared<State> ();
+                state->avoidRight = std::make_shared<State> ();
+                auto taskLeft = std::make_shared<AvoidTask> (
+                    state->terminationMessage.taskWhichSentMessage,
+                    AvoidTask::LEFT);
+                auto taskRight = std::make_shared<AvoidTask> (
+                    state->terminationMessage.taskWhichSentMessage,
+                    AvoidTask::RIGHT);
+                BaseConfigurator::TaskSimulator simulatorLeft = simulator;
+                BaseConfigurator::TaskSimulator simulatorRight = simulator;
+                std::string depthLeft = depth + "l";
+                std::string depthRight = depth + "r";
+                std::string debugoutLeft;
+                if (!debugPath.empty ())
+                {
+                    debugoutLeft
+                        = std::format ("{}_{}.tsv", debugPath, depthLeft);
+                }
+                std::string debugoutRight;
+                if (!debugPath.empty ())
+                {
+                    debugoutRight
+                        = std::format ("{}_{}.tsv", debugPath, depthRight);
+                }
+                state->avoidLeft->terminationMessage
+                    = simulatorLeft.run (taskLeft, debugoutLeft);
+                state->avoidRight->terminationMessage
+                    = simulatorRight.run (taskRight, debugoutRight);
+                simulate (state->avoidLeft, simulatorLeft, depthLeft,
+                          debugPath);
+                simulate (state->avoidRight, simulatorRight, depthRight,
+                          debugPath);
             }
-            state->avoidLeft->terminationMessage
-                = simulatorLeft.run (taskLeft, debugoutLeft);
-            state->avoidRight->terminationMessage
-                = simulatorRight.run (taskRight, debugoutRight);
-            simulate (state->avoidLeft, simulatorLeft, depthLeft, debugPath);
-            simulate (state->avoidRight, simulatorRight, depthRight,
-                      debugPath);
             return;
         }
         case AbstractTask::TerminationMessage::ObstacleAvoided:
