@@ -148,10 +148,9 @@ void AvoidancePlanningConfigurator::writeStateDot (
         writeStateDot (child, out, visited);
     };
 
-    writeEdge (node->avoidLeft, "avoidLeft", "blue");
-    writeEdge (node->avoidRight, "avoidRight", "red");
-    writeEdge (node->single, "target", "darkgreen");
+    writeEdge (node->next, node->labelNext, "blue");
 }
+
 std::string
 AvoidancePlanningConfigurator::formatLabel (std::shared_ptr<State> node)
 {
