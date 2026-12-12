@@ -364,6 +364,11 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
     AbstractTask () = default;
 
     /**
+     * @brief Destroy the Abstract Task object
+     */
+    virtual ~AbstractTask() = default;
+
+    /**
      * @brief Constructor receiving data from previous task.
      * Creates a task based on a previous one receiving
      * all the previous internal values such as linear speed
@@ -528,10 +533,12 @@ class EndTask : public AbstractTask
      * @brief Default constructor with default values.
      */
     EndTask () : AbstractTask () {}
+
     /**
      * @brief Constructor receiving info from previous task.
      */
     EndTask (const std::shared_ptr<AbstractTask> at) : AbstractTask (at) {}
+
     virtual void onStart () override
     {
         setLinearSpeed (0);

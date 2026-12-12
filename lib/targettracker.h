@@ -12,6 +12,7 @@ class TargetTrackerInterface
 {
   public:
     TargetTrackerInterface () = default;
+    virtual ~TargetTrackerInterface() = default;
 
     /**
      * @brief Event: new target detected
