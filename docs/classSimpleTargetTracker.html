@@ -109,8 +109,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3fe9d8e0be466f5a4949d3e2bb1ad7a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new target detected.  <br /></td></tr>
 <tr class="memitem:a4ae84db17c2d48d261a058e94d942db6" id="r_a4ae84db17c2d48d261a058e94d942db6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ae84db17c2d48d261a058e94d942db6">onGyroTurn</a> (const float dphi) override</td></tr>
 <tr class="memdesc:a4ae84db17c2d48d261a058e94d942db6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new gyro readings (robot's rotation).  <br /></td></tr>
-<tr class="memitem:ab2e0afdb7612af530f05f8bd8ec1fe65" id="r_ab2e0afdb7612af530f05f8bd8ec1fe65"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2e0afdb7612af530f05f8bd8ec1fe65">onLIDARworld</a> (std::shared_ptr&lt; b2World &gt; world, <a class="el" href="classRobot.html">Robot</a> robot) override</td></tr>
-<tr class="memdesc:ab2e0afdb7612af530f05f8bd8ec1fe65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
+<tr class="memitem:a9b3de3175da4c45d60867f99fc218f87" id="r_a9b3de3175da4c45d60867f99fc218f87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b3de3175da4c45d60867f99fc218f87">onLIDARworld</a> (const std::shared_ptr&lt; b2World &gt; world, const <a class="el" href="classRobot.html">Robot</a> &amp;robot) override</td></tr>
+<tr class="memdesc:a9b3de3175da4c45d60867f99fc218f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
 <tr class="memitem:a3fa866d9f0876439080713f0efe9f81e" id="r_a3fa866d9f0876439080713f0efe9f81e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fa866d9f0876439080713f0efe9f81e">clone</a> () const override</td></tr>
 <tr class="memdesc:a3fa866d9f0876439080713f0efe9f81e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Override clone to invoke the copy constructor via std::make_shared.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classTargetTrackerInterface"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classTargetTrackerInterface')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a></td></tr>
@@ -192,8 +192,8 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 
 </div>
 </div>
-<a id="ab2e0afdb7612af530f05f8bd8ec1fe65" name="ab2e0afdb7612af530f05f8bd8ec1fe65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2e0afdb7612af530f05f8bd8ec1fe65">&#9670;&#160;</a></span>onLIDARworld()</h2>
+<a id="a9b3de3175da4c45d60867f99fc218f87" name="a9b3de3175da4c45d60867f99fc218f87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b3de3175da4c45d60867f99fc218f87">&#9670;&#160;</a></span>onLIDARworld()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -204,12 +204,12 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
         <tr>
           <td class="memname">void SimpleTargetTracker::onLIDARworld </td>
           <td>(</td>
-          <td class="paramtype">std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
+          <td class="paramtype">const std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classRobot.html">Robot</a></td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classRobot.html">Robot</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -228,7 +228,7 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classTargetTrackerInterface.html#af233d1e2aac97489e063a5ab7ee270eb">TargetTrackerInterface</a>.</p>
+<p>Implements <a class="el" href="classTargetTrackerInterface.html#a7a8927bd51574646332bfad435e2761c">TargetTrackerInterface</a>.</p>
 
 </div>
 </div>

@@ -104,36 +104,142 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aafe84289ab4a8f6a363805b8a5487678" id="r_aafe84289ab4a8f6a363805b8a5487678"><td class="memItemLeft" align="right" valign="top"><a id="aafe84289ab4a8f6a363805b8a5487678" name="aafe84289ab4a8f6a363805b8a5487678"></a>
-virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onLIDARworld</b> (std::shared_ptr&lt; b2World &gt; world)</td></tr>
-<tr class="memdesc:aafe84289ab4a8f6a363805b8a5487678"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan. Needs to react to the LIDAR world. Feeds this simply to the current task. <br /></td></tr>
-<tr class="memitem:aaf8ded32a744db9927d30aa550b3664d" id="r_aaf8ded32a744db9927d30aa550b3664d"><td class="memItemLeft" align="right" valign="top"><a id="aaf8ded32a744db9927d30aa550b3664d" name="aaf8ded32a744db9927d30aa550b3664d"></a>
-virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onTargetDetected</b> (float r, float phi, int targetIndex=0)</td></tr>
-<tr class="memdesc:aaf8ded32a744db9927d30aa550b3664d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new target detected. Task needs to incorporate new target angle info from the camera. Feeds it to the current task. <br /></td></tr>
-<tr class="memitem:af150aad94750bed2d0cb33598ccab3fe" id="r_af150aad94750bed2d0cb33598ccab3fe"><td class="memItemLeft" align="right" valign="top"><a id="af150aad94750bed2d0cb33598ccab3fe" name="af150aad94750bed2d0cb33598ccab3fe"></a>
-virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onGyroTurn</b> (float dphi)</td></tr>
-<tr class="memdesc:af150aad94750bed2d0cb33598ccab3fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: New robot rotation event detected. Task needs to take into account the new gyro readings. Feeds it into the current task. <br /></td></tr>
-<tr class="memitem:ae271a77d9da6a9730147413f637d5ef2" id="r_ae271a77d9da6a9730147413f637d5ef2"><td class="memItemLeft" align="right" valign="top"><a id="ae271a77d9da6a9730147413f637d5ef2" name="ae271a77d9da6a9730147413f637d5ef2"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>registerMotorEvent</b> (<a class="el" href="classAbstractTask.html#a6081edc70419f663deac5c97b3ae38e6">AbstractTask::MotorEvent</a> me)</td></tr>
-<tr class="memdesc:ae271a77d9da6a9730147413f637d5ef2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the motor event callback. This in turn then is registered with the current task and sets the wheel speeds of the real robot. <br /></td></tr>
+<tr class="memitem:a89f7a0faf0ba6d8f989e65a524f639e0" id="r_a89f7a0faf0ba6d8f989e65a524f639e0"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89f7a0faf0ba6d8f989e65a524f639e0">onLIDARworld</a> (const std::shared_ptr&lt; b2World &gt; world)</td></tr>
+<tr class="memdesc:a89f7a0faf0ba6d8f989e65a524f639e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan. Needs to react to the LIDAR world. Feeds this simply to the current task.  <br /></td></tr>
+<tr class="memitem:a1434360dc9bd5626cea3bc10a6249f8f" id="r_a1434360dc9bd5626cea3bc10a6249f8f"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1434360dc9bd5626cea3bc10a6249f8f">onTargetDetected</a> (const float r, const float phi, const int targetIndex=0)</td></tr>
+<tr class="memdesc:a1434360dc9bd5626cea3bc10a6249f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new target detected.  <br /></td></tr>
+<tr class="memitem:aa22c67ccf185b452de467179fc44e129" id="r_aa22c67ccf185b452de467179fc44e129"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa22c67ccf185b452de467179fc44e129">onGyroTurn</a> (const float dphi)</td></tr>
+<tr class="memdesc:aa22c67ccf185b452de467179fc44e129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: New robot rotation event detected. Task needs to take into account the new gyro readings. Feeds it into the current task.  <br /></td></tr>
+<tr class="memitem:ae271a77d9da6a9730147413f637d5ef2" id="r_ae271a77d9da6a9730147413f637d5ef2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae271a77d9da6a9730147413f637d5ef2">registerMotorEvent</a> (<a class="el" href="classAbstractTask.html#a6081edc70419f663deac5c97b3ae38e6">AbstractTask::MotorEvent</a> me)</td></tr>
+<tr class="memdesc:ae271a77d9da6a9730147413f637d5ef2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the motor event callback.  <br /></td></tr>
 <tr class="memitem:a935a2a45ffa4e1d6be6a8a86ea4bea16" id="r_a935a2a45ffa4e1d6be6a8a86ea4bea16"><td class="memItemLeft" align="right" valign="top"><a id="a935a2a45ffa4e1d6be6a8a86ea4bea16" name="a935a2a45ffa4e1d6be6a8a86ea4bea16"></a>
 std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getCurrentTask</b> ()</td></tr>
 <tr class="memdesc:a935a2a45ffa4e1d6be6a8a86ea4bea16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the current task as a shared pointer. <br /></td></tr>
 <tr class="memitem:af38f6e00737873cf8af48f9d9d2ae544" id="r_af38f6e00737873cf8af48f9d9d2ae544"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af38f6e00737873cf8af48f9d9d2ae544">setInitialTask</a> (std::unique_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; initialTask)</td></tr>
 <tr class="memdesc:af38f6e00737873cf8af48f9d9d2ae544"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the initial task of the configurator. This sets the initital task from which the configurator then creates the follow up tasks either reactive or as a plan.  <br /></td></tr>
-<tr class="memitem:a7179517d9208bbc480110fdcc2aa5402" id="r_a7179517d9208bbc480110fdcc2aa5402"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7179517d9208bbc480110fdcc2aa5402">onTaskTerminated</a> (<a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a> tm)=0</td></tr>
-<tr class="memdesc:a7179517d9208bbc480110fdcc2aa5402"><td class="mdescLeft">&#160;</td><td class="mdescRight">On task terminated needs to be filled with life when inheriting this base constructor. It needs to decide which task is next!  <br /></td></tr>
+<tr class="memitem:a0cf3959062bd25aadf78726892524f91" id="r_a0cf3959062bd25aadf78726892524f91"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cf3959062bd25aadf78726892524f91">onTaskTerminated</a> (const <a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a> tm)=0</td></tr>
+<tr class="memdesc:a0cf3959062bd25aadf78726892524f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">On task terminated needs to be filled with life when inheriting this base constructor. It needs to decide which task is next!  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a509171993d3bfa57644f95e37cb61a5e" id="r_a509171993d3bfa57644f95e37cb61a5e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a509171993d3bfa57644f95e37cb61a5e">setCurrentTask</a> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; task)</td></tr>
-<tr class="memdesc:a509171993d3bfa57644f95e37cb61a5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the current task, registers the termination callback, the motor callback and calls the task's "onStart()" telling it's now running.  <br /></td></tr>
+<tr class="memitem:a0062b09a43bb165e423ddfe505003316" id="r_a0062b09a43bb165e423ddfe505003316"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0062b09a43bb165e423ddfe505003316">setCurrentTask</a> (const std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; task)</td></tr>
+<tr class="memdesc:a0062b09a43bb165e423ddfe505003316"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the current task, registers the termination callback, the motor callback and calls the task's "onStart()" telling it's now running.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Decides which task is next after it has terminated. The configurator hosts the current task and decides which task to create next after the task has terminated. The base configurator has all the common functionality transmitting the sensor events to the task but has a pure virual function for the task termination message which needs to be implemented by its children. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a7179517d9208bbc480110fdcc2aa5402" name="a7179517d9208bbc480110fdcc2aa5402"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7179517d9208bbc480110fdcc2aa5402">&#9670;&#160;</a></span>onTaskTerminated()</h2>
+<a id="aa22c67ccf185b452de467179fc44e129" name="aa22c67ccf185b452de467179fc44e129"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa22c67ccf185b452de467179fc44e129">&#9670;&#160;</a></span>onGyroTurn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void BaseConfigurator::onGyroTurn </td>
+          <td>(</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>dphi</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Event: New robot rotation event detected. Task needs to take into account the new gyro readings. Feeds it into the current task. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dphi</td><td>The change in rad of the robot's rotation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a89f7a0faf0ba6d8f989e65a524f639e0" name="a89f7a0faf0ba6d8f989e65a524f639e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89f7a0faf0ba6d8f989e65a524f639e0">&#9670;&#160;</a></span>onLIDARworld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void BaseConfigurator::onLIDARworld </td>
+          <td>(</td>
+          <td class="paramtype">const std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Event: new LIDAR scan. Needs to react to the LIDAR world. Feeds this simply to the current task. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>The LIDAR scan. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1434360dc9bd5626cea3bc10a6249f8f" name="a1434360dc9bd5626cea3bc10a6249f8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1434360dc9bd5626cea3bc10a6249f8f">&#9670;&#160;</a></span>onTargetDetected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void BaseConfigurator::onTargetDetected </td>
+          <td>(</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>phi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>targetIndex</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Event: new target detected. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">r</td><td>The distance of the target (approx). </td></tr>
+    <tr><td class="paramname">phi</td><td>The angle of the target relative to the robot. </td></tr>
+    <tr><td class="paramname">targetIndex</td><td>The target index of there are many (not used). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0cf3959062bd25aadf78726892524f91" name="a0cf3959062bd25aadf78726892524f91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cf3959062bd25aadf78726892524f91">&#9670;&#160;</a></span>onTaskTerminated()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -144,7 +250,7 @@ Protected Member Functions</h2></td></tr>
         <tr>
           <td class="memname">virtual void BaseConfigurator::onTaskTerminated </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a></td>          <td class="paramname"><span class="paramname"><em>tm</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a></td>          <td class="paramname"><span class="paramname"><em>tm</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -157,12 +263,45 @@ Protected Member Functions</h2></td></tr>
 
 <p>On task terminated needs to be filled with life when inheriting this base constructor. It needs to decide which task is next! </p>
 
-<p>Implemented in <a class="el" href="classAvoidancePlanningConfigurator.html#ac2e03c36a0e1f9204bf0a3bf0b848c5a">AvoidancePlanningConfigurator</a>, and <a class="el" href="classReactiveConfigurator.html#a99ca82c2ac754b06d6715cdf50d6e2ff">ReactiveConfigurator</a>.</p>
+<p>Implemented in <a class="el" href="classAvoidancePlanningConfigurator.html#ac2e03c36a0e1f9204bf0a3bf0b848c5a">AvoidancePlanningConfigurator</a>, and <a class="el" href="classReactiveConfigurator.html#a073e3fdcbddf70c387c10960780b06d4">ReactiveConfigurator</a>.</p>
 
 </div>
 </div>
-<a id="a509171993d3bfa57644f95e37cb61a5e" name="a509171993d3bfa57644f95e37cb61a5e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a509171993d3bfa57644f95e37cb61a5e">&#9670;&#160;</a></span>setCurrentTask()</h2>
+<a id="ae271a77d9da6a9730147413f637d5ef2" name="ae271a77d9da6a9730147413f637d5ef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae271a77d9da6a9730147413f637d5ef2">&#9670;&#160;</a></span>registerMotorEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BaseConfigurator::registerMotorEvent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classAbstractTask.html#a6081edc70419f663deac5c97b3ae38e6">AbstractTask::MotorEvent</a></td>          <td class="paramname"><span class="paramname"><em>me</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers the motor event callback. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">me</td><td>The motor event which sets the wheel speeds. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0062b09a43bb165e423ddfe505003316" name="a0062b09a43bb165e423ddfe505003316"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0062b09a43bb165e423ddfe505003316">&#9670;&#160;</a></span>setCurrentTask()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -173,7 +312,7 @@ Protected Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void BaseConfigurator::setCurrentTask </td>
           <td>(</td>
-          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>task</em></span></td><td>)</td>
+          <td class="paramtype">const std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>task</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

@@ -151,11 +151,9 @@ b2Body *&#160;</td><td class="memItemRight" valign="bottom"><b>get_robot</b> ()<
 b2Fixture *&#160;</td><td class="memItemRight" valign="bottom"><b>get_chassis</b> (b2Body *)</td></tr>
 <tr class="memitem:a70be4eee124e853d731e8dcf10109e6a" id="r_a70be4eee124e853d731e8dcf10109e6a"><td class="memItemLeft" align="right" valign="top"><a id="a70be4eee124e853d731e8dcf10109e6a" name="a70be4eee124e853d731e8dcf10109e6a"></a>
 std::vector&lt; <a class="el" href="structBodyFeatures.html">BodyFeatures</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>get_world_objects</b> ()</td></tr>
-<tr class="memitem:a2463388843ad98025ca3eaa32c91f1e3" id="r_a2463388843ad98025ca3eaa32c91f1e3"><td class="memItemLeft" align="right" valign="top"><a id="a2463388843ad98025ca3eaa32c91f1e3" name="a2463388843ad98025ca3eaa32c91f1e3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setSimulationStep</b> (float f)</td></tr>
-<tr class="memitem:acf26c0f19ed0e0ab6e7a5833fa098792" id="r_acf26c0f19ed0e0ab6e7a5833fa098792"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf26c0f19ed0e0ab6e7a5833fa098792">object_dump</a> (const char *filename)</td></tr>
-<tr class="memitem:aa609552ced299a2f7646d707aebff063" id="r_aa609552ced299a2f7646d707aebff063"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa609552ced299a2f7646d707aebff063">bodies_dump</a> (const char *filename)</td></tr>
-<tr class="memitem:a3f2fd225fb0b36e588b9ad784342b09f" id="r_a3f2fd225fb0b36e588b9ad784342b09f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f2fd225fb0b36e588b9ad784342b09f">exportWorldToSVG</a> (const char *filename, float scale=100.0f)</td></tr>
+<tr class="memitem:a465695af9f9d35b853eb72a8a338aa66" id="r_a465695af9f9d35b853eb72a8a338aa66"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a465695af9f9d35b853eb72a8a338aa66">object_dump</a> (const std::string filename)</td></tr>
+<tr class="memitem:aa6b8410b6fbd129c6683561e5b4ae104" id="r_aa6b8410b6fbd129c6683561e5b4ae104"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6b8410b6fbd129c6683561e5b4ae104">bodies_dump</a> (const std::string filename)</td></tr>
+<tr class="memitem:afd5c4aa19d51aa3cc9b33f967db3f566" id="r_afd5c4aa19d51aa3cc9b33f967db3f566"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd5c4aa19d51aa3cc9b33f967db3f566">exportWorldToSVG</a> (const std::string filename, float scale=100.0f)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -163,14 +161,11 @@ Static Public Member Functions</h2></td></tr>
 static std::pair&lt; <a class="el" href="worldbuilder_8h.html#a15cb8a93bbcef95d669c3c39ed27ca90">CoordinateContainer</a>, bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>salientPoints</b> (b2Transform, const <a class="el" href="worldbuilder_8h.html#a15cb8a93bbcef95d669c3c39ed27ca90">CoordinateContainer</a> &amp;, std::pair&lt; <a class="el" href="structPointf.html">Pointf</a>, <a class="el" href="structPointf.html">Pointf</a> &gt;)</td></tr>
 <tr class="memitem:af01e7997e105161d54fb9bdd115a3610" id="r_af01e7997e105161d54fb9bdd115a3610"><td class="memItemLeft" align="right" valign="top"><a id="af01e7997e105161d54fb9bdd115a3610" name="af01e7997e105161d54fb9bdd115a3610"></a>
 static std::pair&lt; <a class="el" href="structPointf.html">Pointf</a>, <a class="el" href="structPointf.html">Pointf</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>bounds</b> (b2Transform t, float boxLength, float halfWindowWidth)</td></tr>
-<tr class="memitem:a2b88265b372fa507a1bb025dba39e51b" id="r_a2b88265b372fa507a1bb025dba39e51b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b88265b372fa507a1bb025dba39e51b">bodies_dump</a> (std::shared_ptr&lt; b2World &gt; world, const char *filename)</td></tr>
-<tr class="memitem:a71f935d4ec045d886f2230b69f9750c5" id="r_a71f935d4ec045d886f2230b69f9750c5"><td class="memItemLeft" align="right" valign="top"><a id="a71f935d4ec045d886f2230b69f9750c5" name="a71f935d4ec045d886f2230b69f9750c5"></a>
-static void&#160;</td><td class="memItemRight" valign="bottom"><b>exportWorldToSVG</b> (std::shared_ptr&lt; b2World &gt; world, const char *filename, float scale=100.0f)</td></tr>
+<tr class="memitem:a936b1a01f12af9e038219fb2385937cb" id="r_a936b1a01f12af9e038219fb2385937cb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a936b1a01f12af9e038219fb2385937cb">bodies_dump</a> (std::shared_ptr&lt; b2World &gt; world, const std::string filename)</td></tr>
+<tr class="memitem:a2f903e4bcc181d48fa64c010e489a45c" id="r_a2f903e4bcc181d48fa64c010e489a45c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f903e4bcc181d48fa64c010e489a45c">exportWorldToSVG</a> (std::shared_ptr&lt; b2World &gt; world, const std::string filename, float scale=100.0f)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="memitem:a316f7f39dfc0a5807e2d78e22dfe1085" id="r_a316f7f39dfc0a5807e2d78e22dfe1085"><td class="memItemLeft" align="right" valign="top"><a id="a316f7f39dfc0a5807e2d78e22dfe1085" name="a316f7f39dfc0a5807e2d78e22dfe1085"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>simulationStep</b> = BOX2DRANGE</td></tr>
 <tr class="memitem:a364c600cdb8f1888e71e5466da455018" id="r_a364c600cdb8f1888e71e5466da455018"><td class="memItemLeft" align="right" valign="top"><a id="a364c600cdb8f1888e71e5466da455018" name="a364c600cdb8f1888e71e5466da455018"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>bodies</b> = 0</td></tr>
 <tr class="memitem:ab88fa0adc3182da0e1f63ca93b764272" id="r_ab88fa0adc3182da0e1f63ca93b764272"><td class="memItemLeft" align="right" valign="top"><a id="ab88fa0adc3182da0e1f63ca93b764272" name="ab88fa0adc3182da0e1f63ca93b764272"></a>
@@ -192,8 +187,8 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Turns raw LIDAR scans into a box2d world point by point. This is the base World builder which does just a brute force conversion with a lot of tiny box2D bodies. This conversion might take an unpredictable time so this can be done async. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aa609552ced299a2f7646d707aebff063" name="aa609552ced299a2f7646d707aebff063"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa609552ced299a2f7646d707aebff063">&#9670;&#160;</a></span>bodies_dump() <span class="overload">[1/2]</span></h2>
+<a id="aa6b8410b6fbd129c6683561e5b4ae104" name="aa6b8410b6fbd129c6683561e5b4ae104"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6b8410b6fbd129c6683561e5b4ae104">&#9670;&#160;</a></span>bodies_dump() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -204,7 +199,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
         <tr>
           <td class="memname">void WorldBuilder::bodies_dump </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
+          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -218,8 +213,8 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
 
 </div>
 </div>
-<a id="a2b88265b372fa507a1bb025dba39e51b" name="a2b88265b372fa507a1bb025dba39e51b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b88265b372fa507a1bb025dba39e51b">&#9670;&#160;</a></span>bodies_dump() <span class="overload">[2/2]</span></h2>
+<a id="a936b1a01f12af9e038219fb2385937cb" name="a936b1a01f12af9e038219fb2385937cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a936b1a01f12af9e038219fb2385937cb">&#9670;&#160;</a></span>bodies_dump() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -235,7 +230,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>&#160;)</td>
+          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -284,8 +279,8 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
 
 </div>
 </div>
-<a id="a3f2fd225fb0b36e588b9ad784342b09f" name="a3f2fd225fb0b36e588b9ad784342b09f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3f2fd225fb0b36e588b9ad784342b09f">&#9670;&#160;</a></span>exportWorldToSVG()</h2>
+<a id="afd5c4aa19d51aa3cc9b33f967db3f566" name="afd5c4aa19d51aa3cc9b33f967db3f566"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd5c4aa19d51aa3cc9b33f967db3f566">&#9670;&#160;</a></span>exportWorldToSVG() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -296,7 +291,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
         <tr>
           <td class="memname">void WorldBuilder::exportWorldToSVG </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -307,6 +302,41 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Saves SVG </p>
+
+</div>
+</div>
+<a id="a2f903e4bcc181d48fa64c010e489a45c" name="a2f903e4bcc181d48fa64c010e489a45c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f903e4bcc181d48fa64c010e489a45c">&#9670;&#160;</a></span>exportWorldToSVG() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void WorldBuilder::exportWorldToSVG </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>filename</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>scale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">100.0f</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -411,8 +441,8 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
 
 </div>
 </div>
-<a id="acf26c0f19ed0e0ab6e7a5833fa098792" name="acf26c0f19ed0e0ab6e7a5833fa098792"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf26c0f19ed0e0ab6e7a5833fa098792">&#9670;&#160;</a></span>object_dump()</h2>
+<a id="a465695af9f9d35b853eb72a8a338aa66" name="a465695af9f9d35b853eb72a8a338aa66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a465695af9f9d35b853eb72a8a338aa66">&#9670;&#160;</a></span>object_dump()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -420,7 +450,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>Configurator</b></td
         <tr>
           <td class="memname">void WorldBuilder::object_dump </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
+          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

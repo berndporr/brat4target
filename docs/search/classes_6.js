@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['logger_0',['Logger',['../classLogger.html',1,'']]]
+  ['listener_0',['Listener',['../classBaseConfigurator_1_1TaskSimulator_1_1Listener.html',1,'BaseConfigurator::TaskSimulator']]],
+  ['logger_1',['Logger',['../classLogger.html',1,'']]]
 ];

@@ -102,12 +102,12 @@ Collaboration diagram for ICO_tracker:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a0ddfb1a2431f4b09eb63b854944e5508" id="r_a0ddfb1a2431f4b09eb63b854944e5508"><td class="memItemLeft" align="right" valign="top"><a id="a0ddfb1a2431f4b09eb63b854944e5508" name="a0ddfb1a2431f4b09eb63b854944e5508"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>ICO_tracker</b> (const int _numNeurons, const float _learningRate)</td></tr>
-<tr class="memitem:ad6668da077c38f3de8f1c16c4533a796" id="r_ad6668da077c38f3de8f1c16c4533a796"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6668da077c38f3de8f1c16c4533a796">onTargetDetected</a> (float phi)</td></tr>
-<tr class="memdesc:ad6668da077c38f3de8f1c16c4533a796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new target detected.  <br /></td></tr>
-<tr class="memitem:a05ab3810d5cc3924115bb4e8b595aebd" id="r_a05ab3810d5cc3924115bb4e8b595aebd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05ab3810d5cc3924115bb4e8b595aebd">onGyroTurn</a> (float dphi)</td></tr>
-<tr class="memdesc:a05ab3810d5cc3924115bb4e8b595aebd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new gyro readings (robot's rotation).  <br /></td></tr>
-<tr class="memitem:a2b9746b8981c889164c9a1b17a2d275c" id="r_a2b9746b8981c889164c9a1b17a2d275c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b9746b8981c889164c9a1b17a2d275c">onLIDARworld</a> (std::shared_ptr&lt; b2World &gt; world, <a class="el" href="classRobot.html">Robot</a> robot)</td></tr>
-<tr class="memdesc:a2b9746b8981c889164c9a1b17a2d275c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
+<tr class="memitem:a6c403b651e667b773815a757a112eb80" id="r_a6c403b651e667b773815a757a112eb80"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c403b651e667b773815a757a112eb80">onTargetDetected</a> (float phi) override</td></tr>
+<tr class="memdesc:a6c403b651e667b773815a757a112eb80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new target detected.  <br /></td></tr>
+<tr class="memitem:a225af9568171ff3edde1a862de79ab67" id="r_a225af9568171ff3edde1a862de79ab67"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a225af9568171ff3edde1a862de79ab67">onGyroTurn</a> (float dphi) override</td></tr>
+<tr class="memdesc:a225af9568171ff3edde1a862de79ab67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new gyro readings (robot's rotation).  <br /></td></tr>
+<tr class="memitem:affd1076a203d7e1bec8e6c944d6ae8cc" id="r_affd1076a203d7e1bec8e6c944d6ae8cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affd1076a203d7e1bec8e6c944d6ae8cc">onLIDARworld</a> (const std::shared_ptr&lt; b2World &gt; world, const <a class="el" href="classRobot.html">Robot</a> &amp;robot) override</td></tr>
+<tr class="memdesc:affd1076a203d7e1bec8e6c944d6ae8cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classTargetTrackerInterface"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classTargetTrackerInterface')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a></td></tr>
 <tr class="memitem:ab36b62b72c81acf7440e769a2c133a22 inherit pub_methods_classTargetTrackerInterface" id="r_ab36b62b72c81acf7440e769a2c133a22"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTargetTrackerInterface.html#ab36b62b72c81acf7440e769a2c133a22">getAngle</a> () const</td></tr>
 <tr class="memdesc:ab36b62b72c81acf7440e769a2c133a22 inherit pub_methods_classTargetTrackerInterface"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the estimated Angle of the target.  <br /></td></tr>
@@ -122,8 +122,8 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 <tr class="memdesc:aee01ebef65367815d4c49b3750dabffb inherit pro_attribs_classTargetTrackerInterface"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current estimated target angle Needs to be updated by the derived classes. <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a05ab3810d5cc3924115bb4e8b595aebd" name="a05ab3810d5cc3924115bb4e8b595aebd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05ab3810d5cc3924115bb4e8b595aebd">&#9670;&#160;</a></span>onGyroTurn()</h2>
+<a id="a225af9568171ff3edde1a862de79ab67" name="a225af9568171ff3edde1a862de79ab67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a225af9568171ff3edde1a862de79ab67">&#9670;&#160;</a></span>onGyroTurn()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -140,7 +140,7 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -157,8 +157,8 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 
 </div>
 </div>
-<a id="a2b9746b8981c889164c9a1b17a2d275c" name="a2b9746b8981c889164c9a1b17a2d275c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b9746b8981c889164c9a1b17a2d275c">&#9670;&#160;</a></span>onLIDARworld()</h2>
+<a id="affd1076a203d7e1bec8e6c944d6ae8cc" name="affd1076a203d7e1bec8e6c944d6ae8cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affd1076a203d7e1bec8e6c944d6ae8cc">&#9670;&#160;</a></span>onLIDARworld()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -169,17 +169,17 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
         <tr>
           <td class="memname">void ICO_tracker::onLIDARworld </td>
           <td>(</td>
-          <td class="paramtype">std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
+          <td class="paramtype">const std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classRobot.html">Robot</a></td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classRobot.html">Robot</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -193,12 +193,12 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classTargetTrackerInterface.html#af233d1e2aac97489e063a5ab7ee270eb">TargetTrackerInterface</a>.</p>
+<p>Implements <a class="el" href="classTargetTrackerInterface.html#a7a8927bd51574646332bfad435e2761c">TargetTrackerInterface</a>.</p>
 
 </div>
 </div>
-<a id="ad6668da077c38f3de8f1c16c4533a796" name="ad6668da077c38f3de8f1c16c4533a796"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad6668da077c38f3de8f1c16c4533a796">&#9670;&#160;</a></span>onTargetDetected()</h2>
+<a id="a6c403b651e667b773815a757a112eb80" name="a6c403b651e667b773815a757a112eb80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c403b651e667b773815a757a112eb80">&#9670;&#160;</a></span>onTargetDetected()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -215,7 +215,7 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

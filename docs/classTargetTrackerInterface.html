@@ -102,8 +102,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a282ce32968652355c291bd25ae00ccc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new target detected.  <br /></td></tr>
 <tr class="memitem:aa9c4daa6f38e153f1a41f93f296b348d" id="r_aa9c4daa6f38e153f1a41f93f296b348d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9c4daa6f38e153f1a41f93f296b348d">onGyroTurn</a> (const float dphi)=0</td></tr>
 <tr class="memdesc:aa9c4daa6f38e153f1a41f93f296b348d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new gyro readings (robot's rotation).  <br /></td></tr>
-<tr class="memitem:af233d1e2aac97489e063a5ab7ee270eb" id="r_af233d1e2aac97489e063a5ab7ee270eb"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af233d1e2aac97489e063a5ab7ee270eb">onLIDARworld</a> (std::shared_ptr&lt; b2World &gt; world, <a class="el" href="classRobot.html">Robot</a> robot)=0</td></tr>
-<tr class="memdesc:af233d1e2aac97489e063a5ab7ee270eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
+<tr class="memitem:a7a8927bd51574646332bfad435e2761c" id="r_a7a8927bd51574646332bfad435e2761c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a8927bd51574646332bfad435e2761c">onLIDARworld</a> (const std::shared_ptr&lt; b2World &gt; world, const <a class="el" href="classRobot.html">Robot</a> &amp;robot)=0</td></tr>
+<tr class="memdesc:a7a8927bd51574646332bfad435e2761c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new LIDAR scan.  <br /></td></tr>
 <tr class="memitem:ab36b62b72c81acf7440e769a2c133a22" id="r_ab36b62b72c81acf7440e769a2c133a22"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab36b62b72c81acf7440e769a2c133a22">getAngle</a> () const</td></tr>
 <tr class="memdesc:ab36b62b72c81acf7440e769a2c133a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the estimated Angle of the target.  <br /></td></tr>
 <tr class="memitem:a6bc92c805e103d3a14c689995b20fd46" id="r_a6bc92c805e103d3a14c689995b20fd46"><td class="memItemLeft" align="right" valign="top">virtual std::shared_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bc92c805e103d3a14c689995b20fd46">clone</a> () const =0</td></tr>
@@ -207,12 +207,12 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classICO__tracker.html#a05ab3810d5cc3924115bb4e8b595aebd">ICO_tracker</a>, and <a class="el" href="classSimpleTargetTracker.html#a4ae84db17c2d48d261a058e94d942db6">SimpleTargetTracker</a>.</p>
+<p>Implemented in <a class="el" href="classICO__tracker.html#a225af9568171ff3edde1a862de79ab67">ICO_tracker</a>, and <a class="el" href="classSimpleTargetTracker.html#a4ae84db17c2d48d261a058e94d942db6">SimpleTargetTracker</a>.</p>
 
 </div>
 </div>
-<a id="af233d1e2aac97489e063a5ab7ee270eb" name="af233d1e2aac97489e063a5ab7ee270eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af233d1e2aac97489e063a5ab7ee270eb">&#9670;&#160;</a></span>onLIDARworld()</h2>
+<a id="a7a8927bd51574646332bfad435e2761c" name="a7a8927bd51574646332bfad435e2761c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a8927bd51574646332bfad435e2761c">&#9670;&#160;</a></span>onLIDARworld()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -223,12 +223,12 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
         <tr>
           <td class="memname">virtual void TargetTrackerInterface::onLIDARworld </td>
           <td>(</td>
-          <td class="paramtype">std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
+          <td class="paramtype">const std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classRobot.html">Robot</a></td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classRobot.html">Robot</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -247,7 +247,7 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classICO__tracker.html#a2b9746b8981c889164c9a1b17a2d275c">ICO_tracker</a>, and <a class="el" href="classSimpleTargetTracker.html#ab2e0afdb7612af530f05f8bd8ec1fe65">SimpleTargetTracker</a>.</p>
+<p>Implemented in <a class="el" href="classICO__tracker.html#affd1076a203d7e1bec8e6c944d6ae8cc">ICO_tracker</a>, and <a class="el" href="classSimpleTargetTracker.html#a9b3de3175da4c45d60867f99fc218f87">SimpleTargetTracker</a>.</p>
 
 </div>
 </div>
@@ -282,7 +282,7 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
   </dd>
 </dl>
 
-<p>Implemented in <a class="el" href="classICO__tracker.html#ad6668da077c38f3de8f1c16c4533a796">ICO_tracker</a>, and <a class="el" href="classSimpleTargetTracker.html#a3fe9d8e0be466f5a4949d3e2bb1ad7a8">SimpleTargetTracker</a>.</p>
+<p>Implemented in <a class="el" href="classICO__tracker.html#a6c403b651e667b773815a757a112eb80">ICO_tracker</a>, and <a class="el" href="classSimpleTargetTracker.html#a3fe9d8e0be466f5a4949d3e2bb1ad7a8">SimpleTargetTracker</a>.</p>
 
 </div>
 </div>

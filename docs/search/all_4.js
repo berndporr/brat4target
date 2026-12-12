@@ -1,6 +1,6 @@
 var searchData=
 [
   ['emittwowheeledevent_0',['emitTwoWheeledEvent',['../classAbstractTask.html#ab123d6608125faa26fe62db69bd24393',1,'AbstractTask']]],
-  ['endtask_1',['EndTask',['../classEndTask.html',1,'EndTask'],['../classEndTask.html#a4dcc2b10e4111a3b7bbd0cc1f7a19802',1,'EndTask::EndTask()'],['../classEndTask.html#af0dc80bb7d367e05f4d0383e242a8051',1,'EndTask::EndTask(std::shared_ptr&lt; AbstractTask &gt; at)']]],
-  ['exportworldtosvg_2',['exportWorldToSVG',['../classWorldBuilder.html#a3f2fd225fb0b36e588b9ad784342b09f',1,'WorldBuilder']]]
+  ['endtask_1',['EndTask',['../classEndTask.html',1,'EndTask'],['../classEndTask.html#a4dcc2b10e4111a3b7bbd0cc1f7a19802',1,'EndTask::EndTask()'],['../classEndTask.html#a4a4d5ba03a9ef7754e7917e5ac7b529c',1,'EndTask::EndTask(const std::shared_ptr&lt; AbstractTask &gt; at)']]],
+  ['exportworldtosvg_2',['exportWorldToSVG',['../classWorldBuilder.html#afd5c4aa19d51aa3cc9b33f967db3f566',1,'WorldBuilder::exportWorldToSVG(const std::string filename, float scale=100.0f)'],['../classWorldBuilder.html#a2f903e4bcc181d48fa64c010e489a45c',1,'WorldBuilder::exportWorldToSVG(std::shared_ptr&lt; b2World &gt; world, const std::string filename, float scale=100.0f)']]]
 ];

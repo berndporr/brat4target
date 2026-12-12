@@ -1,5 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,138,42"/>
-<area shape="rect" id="Node000001" href="$classAbstractTask_1_1CloseObjectDetector.html" title="Detects objects which the robot will crash into. This is used to terminate a task and signal an obsta..." alt="" coords="186,5,376,50"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="153,25,188,27,182,28,153,30"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,145,42"/>
+<area shape="rect" id="Node000001" href="$classBaseConfigurator_1_1TaskSimulator_1_1Listener.html" title=" " alt="" coords="193,5,426,50"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="160,25,195,27,189,28,161,30"/>
 </map>

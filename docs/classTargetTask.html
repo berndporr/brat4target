@@ -115,23 +115,23 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a84f4027cc4a157e027d7087ab5c6ec77" id="r_a84f4027cc4a157e027d7087ab5c6ec77"><td class="memItemLeft" align="right" valign="top"><a id="a84f4027cc4a157e027d7087ab5c6ec77" name="a84f4027cc4a157e027d7087ab5c6ec77"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TargetTask</b> ()=default</td></tr>
 <tr class="memdesc:a84f4027cc4a157e027d7087ab5c6ec77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor with default values. <br /></td></tr>
-<tr class="memitem:a7143702fc7e779739ab099bfa76f518a" id="r_a7143702fc7e779739ab099bfa76f518a"><td class="memItemLeft" align="right" valign="top"><a id="a7143702fc7e779739ab099bfa76f518a" name="a7143702fc7e779739ab099bfa76f518a"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>TargetTask</b> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; at)</td></tr>
-<tr class="memdesc:a7143702fc7e779739ab099bfa76f518a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor receiving info from previous task. <br /></td></tr>
+<tr class="memitem:a7fa6e5dc4109c6e54673442cf6d5a1d1" id="r_a7fa6e5dc4109c6e54673442cf6d5a1d1"><td class="memItemLeft" align="right" valign="top"><a id="a7fa6e5dc4109c6e54673442cf6d5a1d1" name="a7fa6e5dc4109c6e54673442cf6d5a1d1"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>TargetTask</b> (const std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; at)</td></tr>
+<tr class="memdesc:a7fa6e5dc4109c6e54673442cf6d5a1d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor receiving info from previous task. <br /></td></tr>
 <tr class="memitem:acd123deec46372c29600c112973f530b" id="r_acd123deec46372c29600c112973f530b"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd123deec46372c29600c112973f530b">onStart</a> () override</td></tr>
 <tr class="memdesc:acd123deec46372c29600c112973f530b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: called when the task is starting. We set the linear speed to the default speed defined in <a class="el" href="const_8h_source.html">const.h</a>.  <br /></td></tr>
 <tr class="memitem:accbd0daf95d8891aaaa4131203924d48" id="r_accbd0daf95d8891aaaa4131203924d48"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accbd0daf95d8891aaaa4131203924d48">onTargetDetected</a> (const float r, const float phi, const int index=0) override</td></tr>
 <tr class="memdesc:accbd0daf95d8891aaaa4131203924d48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event checks if we have arrived or need to continue targeting.  <br /></td></tr>
 <tr class="memitem:a308794c9decd3bd98464d9bfdf723dea" id="r_a308794c9decd3bd98464d9bfdf723dea"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a308794c9decd3bd98464d9bfdf723dea">onGyroTurn</a> (const float dphi) override</td></tr>
 <tr class="memdesc:a308794c9decd3bd98464d9bfdf723dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: new robot rotation info. Task needs to take into account the new gyro readings.  <br /></td></tr>
-<tr class="memitem:af171236eed06d6b49bb153e5a1aeed86" id="r_af171236eed06d6b49bb153e5a1aeed86"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af171236eed06d6b49bb153e5a1aeed86">onLIDARworld</a> (std::shared_ptr&lt; b2World &gt; world, <a class="el" href="classRobot.html">Robot</a> robot) override</td></tr>
-<tr class="memdesc:af171236eed06d6b49bb153e5a1aeed86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: New LIDAR scan. We need to check if we are crashing into an obstacle and to terminate the task!  <br /></td></tr>
+<tr class="memitem:ada2e7163a71d966393c8cdf9db6af05c" id="r_ada2e7163a71d966393c8cdf9db6af05c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada2e7163a71d966393c8cdf9db6af05c">onLIDARworld</a> (const std::shared_ptr&lt; b2World &gt; world, const <a class="el" href="classRobot.html">Robot</a> &amp;robot) override</td></tr>
+<tr class="memdesc:ada2e7163a71d966393c8cdf9db6af05c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event: New LIDAR scan. We need to check if we are crashing into an obstacle and to terminate the task!  <br /></td></tr>
 <tr class="inherit_header pub_methods_classAbstractTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classAbstractTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classAbstractTask.html">AbstractTask</a></td></tr>
 <tr class="memitem:a883be435e172e22d8d54525d4770940e inherit pub_methods_classAbstractTask" id="r_a883be435e172e22d8d54525d4770940e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#a883be435e172e22d8d54525d4770940e">registerMotorEvent</a> (<a class="el" href="classAbstractTask.html#a6081edc70419f663deac5c97b3ae38e6">MotorEvent</a> me)</td></tr>
 <tr class="memdesc:a883be435e172e22d8d54525d4770940e inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the motor callback with the physical robot.  <br /></td></tr>
-<tr class="memitem:a0a0bbe4db0f7d9752b90edbc23e05313 inherit pub_methods_classAbstractTask" id="r_a0a0bbe4db0f7d9752b90edbc23e05313"><td class="memItemLeft" align="right" valign="top">
-void&#160;</td><td class="memItemRight" valign="bottom"><b>registerTerminated</b> (<a class="el" href="classAbstractTask.html#aa4201923b367a0cafdb58591f83e65c4">TerminatedEvent</a> te)</td></tr>
-<tr class="memdesc:a0a0bbe4db0f7d9752b90edbc23e05313 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a callback of the termination event. <br /></td></tr>
+<tr class="memitem:afc166b6400cde2fc4a7cade624ef9e9b inherit pub_methods_classAbstractTask" id="r_afc166b6400cde2fc4a7cade624ef9e9b"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>registerTerminated</b> (const <a class="el" href="classAbstractTask.html#a890e41428266ed7511d5525fbfb2d005">TerminatedEvent</a> te)</td></tr>
+<tr class="memdesc:afc166b6400cde2fc4a7cade624ef9e9b inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a callback of the termination event. <br /></td></tr>
 <tr class="memitem:a492cf70c210abd9504fcd1b31499192d inherit pub_methods_classAbstractTask" id="r_a492cf70c210abd9504fcd1b31499192d"><td class="memItemLeft" align="right" valign="top">
 float&#160;</td><td class="memItemRight" valign="bottom"><b>getMaxAngularVelocity</b> () const</td></tr>
 <tr class="memdesc:a492cf70c210abd9504fcd1b31499192d inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current max angular velocity. Gets the max anglular velocity of the robot which depends on its wheel speed. At max angular velocity the robot just rotates around its axis. <br /></td></tr>
@@ -148,14 +148,17 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>getMaxAngularVelocit
 <tr class="memitem:a411b1b5beabae23f37f56cba1305a367 inherit pub_methods_classAbstractTask" id="r_a411b1b5beabae23f37f56cba1305a367"><td class="memItemLeft" align="right" valign="top">
 &#160;</td><td class="memItemRight" valign="bottom"><b>AbstractTask</b> ()=default</td></tr>
 <tr class="memdesc:a411b1b5beabae23f37f56cba1305a367 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. Is used to create the 1st task in a chain of tasks. This won't inherit anything from previous tasks so uses default values. <br /></td></tr>
-<tr class="memitem:a2bde71adba77f51941ede81eb462786b inherit pub_methods_classAbstractTask" id="r_a2bde71adba77f51941ede81eb462786b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#a2bde71adba77f51941ede81eb462786b">AbstractTask</a> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; at)</td></tr>
-<tr class="memdesc:a2bde71adba77f51941ede81eb462786b inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor receiving data from previous task. Creates a task based on a previous one receiving all the previous internal values such as linear speed or angular velocity. And most importantly where the target is!  <br /></td></tr>
-<tr class="memitem:afebc78ed730e0eaf2835fa82bcc2ba8a inherit pub_methods_classAbstractTask" id="r_afebc78ed730e0eaf2835fa82bcc2ba8a"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#afebc78ed730e0eaf2835fa82bcc2ba8a">getTargetAngle</a> ()</td></tr>
-<tr class="memdesc:afebc78ed730e0eaf2835fa82bcc2ba8a inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the target angle as an optional as it might not know it (yet!).  <br /></td></tr>
-<tr class="memitem:ae1e621524516584ebf735ce54e0e95f6 inherit pub_methods_classAbstractTask" id="r_ae1e621524516584ebf735ce54e0e95f6"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#ae1e621524516584ebf735ce54e0e95f6">getTargetDistance</a> ()</td></tr>
-<tr class="memdesc:ae1e621524516584ebf735ce54e0e95f6 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the target distance as an optional as it might not know it (yet!).  <br /></td></tr>
-<tr class="memitem:a3ccfb52b92dc140df0fb1e66f1a84df0 inherit pub_methods_classAbstractTask" id="r_a3ccfb52b92dc140df0fb1e66f1a84df0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structAbstractTask_1_1Threats.html">Threats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#a3ccfb52b92dc140df0fb1e66f1a84df0">getThreats</a> ()</td></tr>
-<tr class="memdesc:a3ccfb52b92dc140df0fb1e66f1a84df0 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the treats left and right.  <br /></td></tr>
+<tr class="memitem:a19d64eac973cb3521d861369737dd383 inherit pub_methods_classAbstractTask" id="r_a19d64eac973cb3521d861369737dd383"><td class="memItemLeft" align="right" valign="top">
+virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AbstractTask</b> ()=default</td></tr>
+<tr class="memdesc:a19d64eac973cb3521d861369737dd383 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the Abstract Task object. <br /></td></tr>
+<tr class="memitem:aa59fd0de83ad176f8e80e4eb24f1cc76 inherit pub_methods_classAbstractTask" id="r_aa59fd0de83ad176f8e80e4eb24f1cc76"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#aa59fd0de83ad176f8e80e4eb24f1cc76">AbstractTask</a> (const std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; at)</td></tr>
+<tr class="memdesc:aa59fd0de83ad176f8e80e4eb24f1cc76 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor receiving data from previous task. Creates a task based on a previous one receiving all the previous internal values such as linear speed or angular velocity. And most importantly where the target is!  <br /></td></tr>
+<tr class="memitem:a8a086d86a2389f992c395df2cbd77dd0 inherit pub_methods_classAbstractTask" id="r_a8a086d86a2389f992c395df2cbd77dd0"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#a8a086d86a2389f992c395df2cbd77dd0">getTargetAngle</a> () const</td></tr>
+<tr class="memdesc:a8a086d86a2389f992c395df2cbd77dd0 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the target angle as an optional as it might not know it (yet!).  <br /></td></tr>
+<tr class="memitem:a6f2cb47843a7da1cfaef17249340252d inherit pub_methods_classAbstractTask" id="r_a6f2cb47843a7da1cfaef17249340252d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#a6f2cb47843a7da1cfaef17249340252d">getTargetDistance</a> () const</td></tr>
+<tr class="memdesc:a6f2cb47843a7da1cfaef17249340252d inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the target distance as an optional as it might not know it (yet!).  <br /></td></tr>
+<tr class="memitem:a2d11edcf662678a3f2b5e67d56c52939 inherit pub_methods_classAbstractTask" id="r_a2d11edcf662678a3f2b5e67d56c52939"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structAbstractTask_1_1Threats.html">Threats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#a2d11edcf662678a3f2b5e67d56c52939">getThreats</a> () const</td></tr>
+<tr class="memdesc:a2d11edcf662678a3f2b5e67d56c52939 inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the treats left and right.  <br /></td></tr>
 <tr class="memitem:ab91208d8cb058112d0844bcc0ef503fd inherit pub_methods_classAbstractTask" id="r_ab91208d8cb058112d0844bcc0ef503fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAbstractTask.html#ab91208d8cb058112d0844bcc0ef503fd">setTargetTracker</a> (std::unique_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt; tt)</td></tr>
 <tr class="memdesc:ab91208d8cb058112d0844bcc0ef503fd inherit pub_methods_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the default target tracker with a fancier one!  <br /></td></tr>
 </table><table class="memberdecls">
@@ -181,9 +184,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a6081edc70419f663deac5c97b3ae38e6 inherit pub_types_classAbstractTask" id="r_a6081edc70419f663deac5c97b3ae38e6"><td class="memItemLeft" align="right" valign="top">
 using&#160;</td><td class="memItemRight" valign="bottom"><b>MotorEvent</b> = std::function&lt;void (const float l, const float r)&gt;</td></tr>
 <tr class="memdesc:a6081edc70419f663deac5c97b3ae38e6 inherit pub_types_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motor event callback which drives the wheels of the robot. Values of l and r are between -1 and +1. Not physical speed but servo speed. <br /></td></tr>
-<tr class="memitem:aa4201923b367a0cafdb58591f83e65c4 inherit pub_types_classAbstractTask" id="r_aa4201923b367a0cafdb58591f83e65c4"><td class="memItemLeft" align="right" valign="top">
-using&#160;</td><td class="memItemRight" valign="bottom"><b>TerminatedEvent</b> = std::function&lt;void (<a class="el" href="structAbstractTask_1_1TerminationMessage.html">TerminationMessage</a>)&gt;</td></tr>
-<tr class="memdesc:aa4201923b367a0cafdb58591f83e65c4 inherit pub_types_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Termination event with the termination message. <br /></td></tr>
+<tr class="memitem:a890e41428266ed7511d5525fbfb2d005 inherit pub_types_classAbstractTask" id="r_a890e41428266ed7511d5525fbfb2d005"><td class="memItemLeft" align="right" valign="top">
+using&#160;</td><td class="memItemRight" valign="bottom"><b>TerminatedEvent</b> = std::function&lt;void (const <a class="el" href="structAbstractTask_1_1TerminationMessage.html">TerminationMessage</a>)&gt;</td></tr>
+<tr class="memdesc:a890e41428266ed7511d5525fbfb2d005 inherit pub_types_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Termination event with the termination message. <br /></td></tr>
 <tr class="inherit_header pro_methods_classAbstractTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classAbstractTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classAbstractTask.html">AbstractTask</a></td></tr>
 <tr class="memitem:ab123d6608125faa26fe62db69bd24393 inherit pro_methods_classAbstractTask" id="r_ab123d6608125faa26fe62db69bd24393"><td class="memItemLeft" align="right" valign="top">
 void&#160;</td><td class="memItemRight" valign="bottom"><b>emitTwoWheeledEvent</b> ()</td></tr>
@@ -198,7 +201,7 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>angularVelocity</b> 
 <tr class="memitem:a5bea01ddb444a502cd7e118f5de614d4 inherit pro_attribs_classAbstractTask" id="r_a5bea01ddb444a502cd7e118f5de614d4"><td class="memItemLeft" align="right" valign="top">
 <a class="el" href="classAbstractTask.html#a6081edc70419f663deac5c97b3ae38e6">MotorEvent</a>&#160;</td><td class="memItemRight" valign="bottom"><b>motorEvent</b></td></tr>
 <tr class="memitem:a6bf96b608a844a3596981b951d5931ad inherit pro_attribs_classAbstractTask" id="r_a6bf96b608a844a3596981b951d5931ad"><td class="memItemLeft" align="right" valign="top">
-<a class="el" href="classAbstractTask.html#aa4201923b367a0cafdb58591f83e65c4">TerminatedEvent</a>&#160;</td><td class="memItemRight" valign="bottom"><b>terminatedEvent</b></td></tr>
+<a class="el" href="classAbstractTask.html#a890e41428266ed7511d5525fbfb2d005">TerminatedEvent</a>&#160;</td><td class="memItemRight" valign="bottom"><b>terminatedEvent</b></td></tr>
 <tr class="memitem:a4cf1a02d869ef24f083b2e106d262aa5 inherit pro_attribs_classAbstractTask" id="r_a4cf1a02d869ef24f083b2e106d262aa5"><td class="memItemLeft" align="right" valign="top">
 std::shared_ptr&lt; <a class="el" href="classTargetTrackerInterface.html">TargetTrackerInterface</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>targetTracker</b> = std::make_shared&lt;<a class="el" href="classSimpleTargetTracker.html">SimpleTargetTracker</a>&gt; ()</td></tr>
 <tr class="memitem:a6de276cc5ee1e3ceb0979b56a0316725 inherit pro_attribs_classAbstractTask" id="r_a6de276cc5ee1e3ceb0979b56a0316725"><td class="memItemLeft" align="right" valign="top">
@@ -238,8 +241,8 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 
 </div>
 </div>
-<a id="af171236eed06d6b49bb153e5a1aeed86" name="af171236eed06d6b49bb153e5a1aeed86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af171236eed06d6b49bb153e5a1aeed86">&#9670;&#160;</a></span>onLIDARworld()</h2>
+<a id="ada2e7163a71d966393c8cdf9db6af05c" name="ada2e7163a71d966393c8cdf9db6af05c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada2e7163a71d966393c8cdf9db6af05c">&#9670;&#160;</a></span>onLIDARworld()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -250,12 +253,12 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
         <tr>
           <td class="memname">void TargetTask::onLIDARworld </td>
           <td>(</td>
-          <td class="paramtype">std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
+          <td class="paramtype">const std::shared_ptr&lt; b2World &gt;</td>          <td class="paramname"><span class="paramname"><em>world</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classRobot.html">Robot</a></td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classRobot.html">Robot</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>robot</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -274,7 +277,7 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classAbstractTask.html#a8ce63367f8f2be9d1b4398b2ac764bd8">AbstractTask</a>.</p>
+<p>Implements <a class="el" href="classAbstractTask.html#a459097a48b5d22acf78bd4f40782ef3d">AbstractTask</a>.</p>
 
 </div>
 </div>

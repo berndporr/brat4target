@@ -1,3 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classBaseConfigurator_1_1TaskSimulator.html" title="Simulating one or a chain of tasks in a LIDAR scan. Simulates a task in the gaming engine box2d till ..." alt="" coords="5,5,239,33"/>
+<area shape="rect" id="Node000000" href="$classBaseConfigurator.html" title="Decides which task is next after it has terminated. The configurator hosts the current task and decid..." alt="" coords="5,32,139,60"/>
+<area shape="rect" id="Node000001" href="$classAvoidancePlanningConfigurator.html" title=" " alt="" coords="187,5,411,33"/>
+<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="153,34,189,32,183,33,154,39"/>
+<area shape="rect" id="Node000002" href="$classReactiveConfigurator.html" title="The simplest configurator: a reactive one. The reactive configurator won&#39;t use the simulation engine ..." alt="" coords="220,57,378,85"/>
+<area shape="poly" id="edge4_Node000000_Node000002" title=" " alt="" coords="154,52,222,62,217,63,154,58"/>
 </map>

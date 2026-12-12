@@ -14,8 +14,8 @@ var searchData=
   ['getposition_11',['getPosition',['../classRobot.html#a228d785da30bc62a0d3aee74b628b0b4',1,'Robot']]],
   ['getqrcodecontour_12',['getQRcodeContour',['../classTargetLoc.html#af956bb5a37345bf5105353e5560d4f2e',1,'TargetLoc']]],
   ['getsystemarchitecture_13',['getSystemArchitecture',['../classLogger.html#aa66fd52b7001ccd441a0a586ef134846',1,'Logger']]],
-  ['gettargetangle_14',['getTargetAngle',['../classAbstractTask.html#afebc78ed730e0eaf2835fa82bcc2ba8a',1,'AbstractTask']]],
-  ['gettargetdistance_15',['getTargetDistance',['../classAbstractTask.html#ae1e621524516584ebf735ce54e0e95f6',1,'AbstractTask']]],
-  ['getthreats_16',['getThreats',['../classAbstractTask.html#a3ccfb52b92dc140df0fb1e66f1a84df0',1,'AbstractTask']]],
+  ['gettargetangle_14',['getTargetAngle',['../classAbstractTask.html#a8a086d86a2389f992c395df2cbd77dd0',1,'AbstractTask']]],
+  ['gettargetdistance_15',['getTargetDistance',['../classAbstractTask.html#a6f2cb47843a7da1cfaef17249340252d',1,'AbstractTask']]],
+  ['getthreats_16',['getThreats',['../classAbstractTask.html#a2d11edcf662678a3f2b5e67d56c52939',1,'AbstractTask']]],
   ['gettransform_17',['getTransform',['../classRobot.html#a90619d167d34899080d651f2053d84a1',1,'Robot']]]
 ];
