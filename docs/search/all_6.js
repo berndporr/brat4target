@@ -16,6 +16,7 @@ var searchData=
   ['getsystemarchitecture_13',['getSystemArchitecture',['../classLogger.html#aa66fd52b7001ccd441a0a586ef134846',1,'Logger']]],
   ['gettargetangle_14',['getTargetAngle',['../classAbstractTask.html#a8a086d86a2389f992c395df2cbd77dd0',1,'AbstractTask']]],
   ['gettargetdistance_15',['getTargetDistance',['../classAbstractTask.html#a6f2cb47843a7da1cfaef17249340252d',1,'AbstractTask']]],
-  ['getthreats_16',['getThreats',['../classAbstractTask.html#a2d11edcf662678a3f2b5e67d56c52939',1,'AbstractTask']]],
-  ['gettransform_17',['getTransform',['../classRobot.html#a90619d167d34899080d651f2053d84a1',1,'Robot']]]
+  ['gettaskname_16',['getTaskName',['../classAbstractTask.html#a62a554c4d3022c60f1666c7f92842ddc',1,'AbstractTask::getTaskName()'],['../classWaiting4TargetTask.html#a988c3e824209ecc473ca4e37f6b1ee53',1,'Waiting4TargetTask::getTaskName()'],['../classEndTask.html#a13772b4c7792e704d530458fb2c3529f',1,'EndTask::getTaskName()'],['../classTargetTask.html#a7f1989de66b3ec99acae12818eb88998',1,'TargetTask::getTaskName()'],['../classAvoidTask.html#ad68d99479b08258dfe9539fc214df2c7',1,'AvoidTask::getTaskName()']]],
+  ['getthreats_17',['getThreats',['../classAbstractTask.html#a2d11edcf662678a3f2b5e67d56c52939',1,'AbstractTask']]],
+  ['gettransform_18',['getTransform',['../classRobot.html#a90619d167d34899080d651f2053d84a1',1,'Robot']]]
 ];

@@ -112,6 +112,8 @@ Collaboration diagram for TargetTask:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a7f1989de66b3ec99acae12818eb88998" id="r_a7f1989de66b3ec99acae12818eb88998"><td class="memItemLeft" align="right" valign="top">virtual const std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f1989de66b3ec99acae12818eb88998">getTaskName</a> () const override</td></tr>
+<tr class="memdesc:a7f1989de66b3ec99acae12818eb88998"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the name of the task in a human readable format.  <br /></td></tr>
 <tr class="memitem:a84f4027cc4a157e027d7087ab5c6ec77" id="r_a84f4027cc4a157e027d7087ab5c6ec77"><td class="memItemLeft" align="right" valign="top"><a id="a84f4027cc4a157e027d7087ab5c6ec77" name="a84f4027cc4a157e027d7087ab5c6ec77"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TargetTask</b> ()=default</td></tr>
 <tr class="memdesc:a84f4027cc4a157e027d7087ab5c6ec77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor with default values. <br /></td></tr>
@@ -168,12 +170,6 @@ Public Attributes</h2></td></tr>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>targetSteeringGain</b> = TARGET_STEERING_GAIN</td></tr>
 <tr class="memdesc:a105f07af6ad60edc64f61dd62e66c007"><td class="mdescLeft">&#160;</td><td class="mdescRight">Steering gain turning the target angle into a steering angle. Default is defined in <a class="el" href="const_8h_source.html">const.h</a>. <br /></td></tr>
 <tr class="inherit_header pub_attribs_classAbstractTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_classAbstractTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="classAbstractTask.html">AbstractTask</a></td></tr>
-<tr class="memitem:a7af984b52b8146b5aa3261a490a0f4c5 inherit pub_attribs_classAbstractTask" id="r_a7af984b52b8146b5aa3261a490a0f4c5"><td class="memItemLeft" align="right" valign="top">
-float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyObstacleDetectionRadius</b> = NEARBY_OBSTACLE_DETECTION_RADIUS</td></tr>
-<tr class="memdesc:a7af984b52b8146b5aa3261a490a0f4c5 inherit pub_attribs_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance from which obstacles are detected in the LIDAR input (=world). Default value defined in <a class="el" href="const_8h_source.html">const.h</a> in meter. <br /></td></tr>
-<tr class="memitem:acf922f58151bed95a4b1bafe7d7d650d inherit pub_attribs_classAbstractTask" id="r_acf922f58151bed95a4b1bafe7d7d650d"><td class="memItemLeft" align="right" valign="top">
-float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyMaxObstacleDetectionAngle</b> = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE</td></tr>
-<tr class="memdesc:acf922f58151bed95a4b1bafe7d7d650d inherit pub_attribs_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Viewing angle at which obstacles are detected. Default value defined in const. h in rad. <br /></td></tr>
 <tr class="memitem:a7ff25656f05cd4f26ab9b1343e4446e0 inherit pub_attribs_classAbstractTask" id="r_a7ff25656f05cd4f26ab9b1343e4446e0"><td class="memItemLeft" align="right" valign="top">
 float&#160;</td><td class="memItemRight" valign="bottom"><b>targetArrivedDistance</b> = TARGET_ARRIVED_DISTANCE</td></tr>
 <tr class="memdesc:a7ff25656f05cd4f26ab9b1343e4446e0 inherit pub_attribs_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance to target which warrants arrival triggers the arrival event. <br /></td></tr>
@@ -212,6 +208,36 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Task which is driving towards a target. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a7f1989de66b3ec99acae12818eb88998" name="a7f1989de66b3ec99acae12818eb88998"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f1989de66b3ec99acae12818eb88998">&#9670;&#160;</a></span>getTaskName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const std::string TargetTask::getTaskName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the name of the task in a human readable format. </p>
+<dl class="section return"><dt>Returns</dt><dd>const std::string The name of the task. </dd></dl>
+
+<p>Implements <a class="el" href="classAbstractTask.html#a62a554c4d3022c60f1666c7f92842ddc">AbstractTask</a>.</p>
+
+</div>
+</div>
 <a id="a308794c9decd3bd98464d9bfdf723dea" name="a308794c9decd3bd98464d9bfdf723dea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a308794c9decd3bd98464d9bfdf723dea">&#9670;&#160;</a></span>onGyroTurn()</h2>
 

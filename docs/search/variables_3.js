@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['minlidaravoidsamples_0',['minLidarAvoidSamples',['../classAvoidTask.html#a6f66be2b2e90d1d0ab4010678cabe08d',1,'AvoidTask']]]
+  ['nearbymaxobstacledetectionangle_0',['nearbyMaxObstacleDetectionAngle',['../classAvoidTask.html#a477bf84762a781f02f317b8c9360618a',1,'AvoidTask']]],
+  ['nearbyobstacledetectionradius_1',['nearbyObstacleDetectionRadius',['../classAvoidTask.html#a0d3a9f1020a5e90a5246a0bccba50387',1,'AvoidTask']]]
 ];

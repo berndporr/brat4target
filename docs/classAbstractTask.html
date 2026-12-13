@@ -138,6 +138,8 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>TerminatedEvent</b> 
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a62a554c4d3022c60f1666c7f92842ddc" id="r_a62a554c4d3022c60f1666c7f92842ddc"><td class="memItemLeft" align="right" valign="top">virtual const std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62a554c4d3022c60f1666c7f92842ddc">getTaskName</a> () const =0</td></tr>
+<tr class="memdesc:a62a554c4d3022c60f1666c7f92842ddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the name of the task in a human readable format.  <br /></td></tr>
 <tr class="memitem:a883be435e172e22d8d54525d4770940e" id="r_a883be435e172e22d8d54525d4770940e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a883be435e172e22d8d54525d4770940e">registerMotorEvent</a> (<a class="el" href="#a6081edc70419f663deac5c97b3ae38e6">MotorEvent</a> me)</td></tr>
 <tr class="memdesc:a883be435e172e22d8d54525d4770940e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the motor callback with the physical robot.  <br /></td></tr>
 <tr class="memitem:afc166b6400cde2fc4a7cade624ef9e9b" id="r_afc166b6400cde2fc4a7cade624ef9e9b"><td class="memItemLeft" align="right" valign="top"><a id="afc166b6400cde2fc4a7cade624ef9e9b" name="afc166b6400cde2fc4a7cade624ef9e9b"></a>
@@ -183,12 +185,6 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~AbstractTask</b> 
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a7af984b52b8146b5aa3261a490a0f4c5" id="r_a7af984b52b8146b5aa3261a490a0f4c5"><td class="memItemLeft" align="right" valign="top"><a id="a7af984b52b8146b5aa3261a490a0f4c5" name="a7af984b52b8146b5aa3261a490a0f4c5"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyObstacleDetectionRadius</b> = NEARBY_OBSTACLE_DETECTION_RADIUS</td></tr>
-<tr class="memdesc:a7af984b52b8146b5aa3261a490a0f4c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance from which obstacles are detected in the LIDAR input (=world). Default value defined in <a class="el" href="const_8h_source.html">const.h</a> in meter. <br /></td></tr>
-<tr class="memitem:acf922f58151bed95a4b1bafe7d7d650d" id="r_acf922f58151bed95a4b1bafe7d7d650d"><td class="memItemLeft" align="right" valign="top"><a id="acf922f58151bed95a4b1bafe7d7d650d" name="acf922f58151bed95a4b1bafe7d7d650d"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyMaxObstacleDetectionAngle</b> = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE</td></tr>
-<tr class="memdesc:acf922f58151bed95a4b1bafe7d7d650d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Viewing angle at which obstacles are detected. Default value defined in const. h in rad. <br /></td></tr>
 <tr class="memitem:a7ff25656f05cd4f26ab9b1343e4446e0" id="r_a7ff25656f05cd4f26ab9b1343e4446e0"><td class="memItemLeft" align="right" valign="top"><a id="a7ff25656f05cd4f26ab9b1343e4446e0" name="a7ff25656f05cd4f26ab9b1343e4446e0"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>targetArrivedDistance</b> = TARGET_ARRIVED_DISTANCE</td></tr>
 <tr class="memdesc:a7ff25656f05cd4f26ab9b1343e4446e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance to target which warrants arrival triggers the arrival event. <br /></td></tr>
@@ -364,6 +360,36 @@ std::optional&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom">
 
 <p>Returns the target distance as an optional as it might not know it (yet!). </p>
 <dl class="section return"><dt>Returns</dt><dd>The distance of the target, if it exists. </dd></dl>
+
+</div>
+</div>
+<a id="a62a554c4d3022c60f1666c7f92842ddc" name="a62a554c4d3022c60f1666c7f92842ddc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62a554c4d3022c60f1666c7f92842ddc">&#9670;&#160;</a></span>getTaskName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const std::string AbstractTask::getTaskName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the name of the task in a human readable format. </p>
+<dl class="section return"><dt>Returns</dt><dd>const std::string The name of the task. </dd></dl>
+
+<p>Implemented in <a class="el" href="classAvoidTask.html#ad68d99479b08258dfe9539fc214df2c7">AvoidTask</a>, <a class="el" href="classEndTask.html#a13772b4c7792e704d530458fb2c3529f">EndTask</a>, <a class="el" href="classTargetTask.html#a7f1989de66b3ec99acae12818eb88998">TargetTask</a>, and <a class="el" href="classWaiting4TargetTask.html#a988c3e824209ecc473ca4e37f6b1ee53">Waiting4TargetTask</a>.</p>
 
 </div>
 </div>

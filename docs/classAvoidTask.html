@@ -117,7 +117,7 @@ Public Types</h2></td></tr>
 <tr class="memitem:ae57929951829d833ccf61e9223326937" id="r_ae57929951829d833ccf61e9223326937"><td class="memItemLeft" align="right" valign="top"><a id="ae57929951829d833ccf61e9223326937" name="ae57929951829d833ccf61e9223326937"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a> { <b>LEFT</b>
 , <b>RIGHT</b>
  }</td></tr>
-<tr class="memdesc:ae57929951829d833ccf61e9223326937"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direction of the avoidance behaviour: to the left or right. <br /></td></tr>
+<tr class="memdesc:ae57929951829d833ccf61e9223326937"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direction of the avoidance behaviour: to the left or right. This also implies where the obstacles are. For avoiding to the left it avoids till there is nothing on the right (given distance and angle) and vice versa. <br /></td></tr>
 <tr class="inherit_header pub_types_classAbstractTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classAbstractTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Types inherited from <a class="el" href="classAbstractTask.html">AbstractTask</a></td></tr>
 <tr class="memitem:a6081edc70419f663deac5c97b3ae38e6 inherit pub_types_classAbstractTask" id="r_a6081edc70419f663deac5c97b3ae38e6"><td class="memItemLeft" align="right" valign="top">
 using&#160;</td><td class="memItemRight" valign="bottom"><b>MotorEvent</b> = std::function&lt;void (const float l, const float r)&gt;</td></tr>
@@ -128,10 +128,12 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>TerminatedEvent</b> 
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a79fd0d02f91bf95f2b5be09ba4ac2dd2" id="r_a79fd0d02f91bf95f2b5be09ba4ac2dd2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79fd0d02f91bf95f2b5be09ba4ac2dd2">AvoidTask</a> (const <a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a> ad)</td></tr>
-<tr class="memdesc:a79fd0d02f91bf95f2b5be09ba4ac2dd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avoid task constructor with the direction (left or right).  <br /></td></tr>
-<tr class="memitem:a30ebf5269f63af8e12f8537a4b9e7e9a" id="r_a30ebf5269f63af8e12f8537a4b9e7e9a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30ebf5269f63af8e12f8537a4b9e7e9a">AvoidTask</a> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; a, <a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a> ad)</td></tr>
-<tr class="memdesc:a30ebf5269f63af8e12f8537a4b9e7e9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avoid task constructor absorbing all variables from its predecessor. This takes the previous task and copis over all parameters.  <br /></td></tr>
+<tr class="memitem:ad68d99479b08258dfe9539fc214df2c7" id="r_ad68d99479b08258dfe9539fc214df2c7"><td class="memItemLeft" align="right" valign="top">virtual const std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad68d99479b08258dfe9539fc214df2c7">getTaskName</a> () const override</td></tr>
+<tr class="memdesc:ad68d99479b08258dfe9539fc214df2c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the name of the task in a human readable format.  <br /></td></tr>
+<tr class="memitem:aff92fd8ba04b3a9ceeeb31a332ead3a0" id="r_aff92fd8ba04b3a9ceeeb31a332ead3a0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff92fd8ba04b3a9ceeeb31a332ead3a0">AvoidTask</a> (const <a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a> ad, const float _nearbyObstacleDetectionRadius=NEARBY_OBSTACLE_DETECTION_RADIUS, const float _nearbyMaxObstacleDetectionAngle=NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)</td></tr>
+<tr class="memdesc:aff92fd8ba04b3a9ceeeb31a332ead3a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avoid task constructor with the direction (left or right).  <br /></td></tr>
+<tr class="memitem:a7561caf9588f17e335f9297398937c46" id="r_a7561caf9588f17e335f9297398937c46"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7561caf9588f17e335f9297398937c46">AvoidTask</a> (std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; a, <a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a> ad, const float _nearbyObstacleDetectionRadius=NEARBY_OBSTACLE_DETECTION_RADIUS, const float _nearbyMaxObstacleDetectionAngle=NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)</td></tr>
+<tr class="memdesc:a7561caf9588f17e335f9297398937c46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avoid task constructor absorbing all variables from its predecessor. This takes the previous task and copis over all parameters.  <br /></td></tr>
 <tr class="memitem:a36eed6f1f41896d8ec7960bb02a6255d" id="r_a36eed6f1f41896d8ec7960bb02a6255d"><td class="memItemLeft" align="right" valign="top"><a id="a36eed6f1f41896d8ec7960bb02a6255d" name="a36eed6f1f41896d8ec7960bb02a6255d"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>AvoidTask</b> ()=delete</td></tr>
 <tr class="memdesc:a36eed6f1f41896d8ec7960bb02a6255d"><td class="mdescLeft">&#160;</td><td class="mdescRight">No default constructor as we need to set the direction at least. Doesn't make sense with a default constructor so deleting it. <br /></td></tr>
@@ -184,13 +186,13 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a6f66be2b2e90d1d0ab4010678cabe08d" id="r_a6f66be2b2e90d1d0ab4010678cabe08d"><td class="memItemLeft" align="right" valign="top"><a id="a6f66be2b2e90d1d0ab4010678cabe08d" name="a6f66be2b2e90d1d0ab4010678cabe08d"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>minLidarAvoidSamples</b> = MIN_LIDAR_AVOID_SAMPLES</td></tr>
 <tr class="memdesc:a6f66be2b2e90d1d0ab4010678cabe08d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of LIDAR/World callbacks till we decide we are really out of the woods. <br /></td></tr>
+<tr class="memitem:a0d3a9f1020a5e90a5246a0bccba50387" id="r_a0d3a9f1020a5e90a5246a0bccba50387"><td class="memItemLeft" align="right" valign="top"><a id="a0d3a9f1020a5e90a5246a0bccba50387" name="a0d3a9f1020a5e90a5246a0bccba50387"></a>
+const float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyObstacleDetectionRadius</b></td></tr>
+<tr class="memdesc:a0d3a9f1020a5e90a5246a0bccba50387"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance from which obstacles are detected in the LIDAR input (=world). Default value defined in <a class="el" href="const_8h_source.html">const.h</a> in meter. <br /></td></tr>
+<tr class="memitem:a477bf84762a781f02f317b8c9360618a" id="r_a477bf84762a781f02f317b8c9360618a"><td class="memItemLeft" align="right" valign="top"><a id="a477bf84762a781f02f317b8c9360618a" name="a477bf84762a781f02f317b8c9360618a"></a>
+const float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyMaxObstacleDetectionAngle</b></td></tr>
+<tr class="memdesc:a477bf84762a781f02f317b8c9360618a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Viewing angle at which obstacles are detected. Default value defined in const. h in rad. <br /></td></tr>
 <tr class="inherit_header pub_attribs_classAbstractTask"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_classAbstractTask')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="classAbstractTask.html">AbstractTask</a></td></tr>
-<tr class="memitem:a7af984b52b8146b5aa3261a490a0f4c5 inherit pub_attribs_classAbstractTask" id="r_a7af984b52b8146b5aa3261a490a0f4c5"><td class="memItemLeft" align="right" valign="top">
-float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyObstacleDetectionRadius</b> = NEARBY_OBSTACLE_DETECTION_RADIUS</td></tr>
-<tr class="memdesc:a7af984b52b8146b5aa3261a490a0f4c5 inherit pub_attribs_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance from which obstacles are detected in the LIDAR input (=world). Default value defined in <a class="el" href="const_8h_source.html">const.h</a> in meter. <br /></td></tr>
-<tr class="memitem:acf922f58151bed95a4b1bafe7d7d650d inherit pub_attribs_classAbstractTask" id="r_acf922f58151bed95a4b1bafe7d7d650d"><td class="memItemLeft" align="right" valign="top">
-float&#160;</td><td class="memItemRight" valign="bottom"><b>nearbyMaxObstacleDetectionAngle</b> = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE</td></tr>
-<tr class="memdesc:acf922f58151bed95a4b1bafe7d7d650d inherit pub_attribs_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Viewing angle at which obstacles are detected. Default value defined in const. h in rad. <br /></td></tr>
 <tr class="memitem:a7ff25656f05cd4f26ab9b1343e4446e0 inherit pub_attribs_classAbstractTask" id="r_a7ff25656f05cd4f26ab9b1343e4446e0"><td class="memItemLeft" align="right" valign="top">
 float&#160;</td><td class="memItemRight" valign="bottom"><b>targetArrivedDistance</b> = TARGET_ARRIVED_DISTANCE</td></tr>
 <tr class="memdesc:a7ff25656f05cd4f26ab9b1343e4446e0 inherit pub_attribs_classAbstractTask"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance to target which warrants arrival triggers the arrival event. <br /></td></tr>
@@ -229,8 +231,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>logTargetAngle</b> ()
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Task which is driving away from an obstacle either to the left or right. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a79fd0d02f91bf95f2b5be09ba4ac2dd2" name="a79fd0d02f91bf95f2b5be09ba4ac2dd2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a79fd0d02f91bf95f2b5be09ba4ac2dd2">&#9670;&#160;</a></span>AvoidTask() <span class="overload">[1/2]</span></h2>
+<a id="aff92fd8ba04b3a9ceeeb31a332ead3a0" name="aff92fd8ba04b3a9ceeeb31a332ead3a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff92fd8ba04b3a9ceeeb31a332ead3a0">&#9670;&#160;</a></span>AvoidTask() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -241,8 +243,17 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>logTargetAngle</b> ()
         <tr>
           <td class="memname">AvoidTask::AvoidTask </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a></td>          <td class="paramname"><span class="paramname"><em>ad</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a></td>          <td class="paramname"><span class="paramname"><em>ad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>_nearbyObstacleDetectionRadius</em></span><span class="paramdefsep"> = </span><span class="paramdefval">NEARBY_OBSTACLE_DETECTION_RADIUS</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>_nearbyMaxObstacleDetectionAngle</em></span><span class="paramdefsep"> = </span><span class="paramdefval">NEARBY_MAX_OBSTACLE_DETECTION_ANGLE</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -255,15 +266,17 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>logTargetAngle</b> ()
 <p>Avoid task constructor with the direction (left or right). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ad</td><td>Sets the avoidance direction either to the left or right. This forces the robot to either veer to the left or right. </td></tr>
+    <tr><td class="paramname">ad</td><td>Sets the avoidance direction either to the left or right. </td></tr>
+    <tr><td class="paramname">_nearbyObstacleDetectionRadius</td><td>The detection radius for obstacle detection. </td></tr>
+    <tr><td class="paramname">_nearbyMaxObstacleDetectionAngle</td><td>The max detection angle +/- in rad. This forces the robot to either veer to the left or right. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a30ebf5269f63af8e12f8537a4b9e7e9a" name="a30ebf5269f63af8e12f8537a4b9e7e9a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a30ebf5269f63af8e12f8537a4b9e7e9a">&#9670;&#160;</a></span>AvoidTask() <span class="overload">[2/2]</span></h2>
+<a id="a7561caf9588f17e335f9297398937c46" name="a7561caf9588f17e335f9297398937c46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7561caf9588f17e335f9297398937c46">&#9670;&#160;</a></span>AvoidTask() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -279,7 +292,17 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>logTargetAngle</b> ()
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a></td>          <td class="paramname"><span class="paramname"><em>ad</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#ae57929951829d833ccf61e9223326937">AvoidDirecton</a></td>          <td class="paramname"><span class="paramname"><em>ad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>_nearbyObstacleDetectionRadius</em></span><span class="paramdefsep"> = </span><span class="paramdefval">NEARBY_OBSTACLE_DETECTION_RADIUS</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>_nearbyMaxObstacleDetectionAngle</em></span><span class="paramdefsep"> = </span><span class="paramdefval">NEARBY_MAX_OBSTACLE_DETECTION_ANGLE</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -293,7 +316,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>logTargetAngle</b> ()
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">a</td><td>Sets the parameters of this task from the previous task. </td></tr>
-    <tr><td class="paramname">ad</td><td>The direction the robit should be driving: left or right. </td></tr>
+    <tr><td class="paramname">_nearbyObstacleDetectionRadius</td><td>The detection radius for obstacle detection. </td></tr>
+    <tr><td class="paramname">_nearbyMaxObstacleDetectionAngle</td><td>The max detection angle +/- in rad. </td></tr>
+    <tr><td class="paramname">ad</td><td>The direction the robot should be avoiding the obstacle: left or right. </td></tr>
   </table>
   </dd>
 </dl>
@@ -301,6 +326,36 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>logTargetAngle</b> ()
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ad68d99479b08258dfe9539fc214df2c7" name="ad68d99479b08258dfe9539fc214df2c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad68d99479b08258dfe9539fc214df2c7">&#9670;&#160;</a></span>getTaskName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const std::string AvoidTask::getTaskName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the name of the task in a human readable format. </p>
+<dl class="section return"><dt>Returns</dt><dd>const std::string The name of the task. </dd></dl>
+
+<p>Implements <a class="el" href="classAbstractTask.html#a62a554c4d3022c60f1666c7f92842ddc">AbstractTask</a>.</p>
+
+</div>
+</div>
 <a id="a271e844dfc3ca65476904a55944584f3" name="a271e844dfc3ca65476904a55944584f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a271e844dfc3ca65476904a55944584f3">&#9670;&#160;</a></span>onGyroTurn()</h2>
 

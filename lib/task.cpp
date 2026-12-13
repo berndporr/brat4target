@@ -91,16 +91,22 @@ void AvoidTask::onLIDARworld (const std::shared_ptr<b2World> world,
 
     threats = braitenbergAvoider.detect (world, robot);
 
-    if (threats.hasThreats ())
+    float escapeAngularVel
+        = RELATIVE_AVOID_STEERING_GAIN * getMaxAngularVelocity ();
+
+    bool hasThreats = false;
+    if (RIGHT == avoidDirection)
     {
-        float escapeAngularVel
-            = RELATIVE_AVOID_STEERING_GAIN * getMaxAngularVelocity ();
+        escapeAngularVel = -escapeAngularVel;
+        hasThreats = threats.nLeft > 0;
+    }
+    else if (LEFT == avoidDirection)
+    {
+        hasThreats = threats.nRight > 0;
+    }
 
-        if (RIGHT == avoidDirection)
-        {
-            escapeAngularVel = -escapeAngularVel;
-        }
-
+    if (hasThreats)
+    {
         bratlogger.log ("====> avoid, dir=%d, detrad=%f, ang vel = %f\n",
                         avoidDirection, nearbyObstacleDetectionRadius,
                         escapeAngularVel);
@@ -210,12 +216,13 @@ void TargetTask::DistancePredictor::update (const float distance)
         velocity = 0;
 
     // time elapsed between update() calls
-    const float dt = std::chrono::duration<float> (timestamp - lastTime).count ();
-    if (dt < 0) return;
+    const float dt
+        = std::chrono::duration<float> (timestamp - lastTime).count ();
+    if (dt < 0)
+        return;
 
     // Prediction step
-    const float predictedPosition
-        = position.value () + velocity.value () * dt;
+    const float predictedPosition = position.value () + velocity.value () * dt;
 
     // Residual (prediction error)
     const float residual = distance - predictedPosition;

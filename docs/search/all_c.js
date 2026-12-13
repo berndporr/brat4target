@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['nearbymaxobstacledetectionangle_0',['nearbyMaxObstacleDetectionAngle',['../classAbstractTask.html#acf922f58151bed95a4b1bafe7d7d650d',1,'AbstractTask']]],
-  ['nearbyobstacledetectionradius_1',['nearbyObstacleDetectionRadius',['../classAbstractTask.html#a7af984b52b8146b5aa3261a490a0f4c5',1,'AbstractTask']]]
+  ['nearbymaxobstacledetectionangle_0',['nearbyMaxObstacleDetectionAngle',['../classAvoidTask.html#a477bf84762a781f02f317b8c9360618a',1,'AvoidTask']]],
+  ['nearbyobstacledetectionradius_1',['nearbyObstacleDetectionRadius',['../classAvoidTask.html#a0d3a9f1020a5e90a5246a0bccba50387',1,'AvoidTask']]]
 ];

@@ -92,6 +92,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a52afa60704b98d0b206fd8bc978d2b0e" id="r_a52afa60704b98d0b206fd8bc978d2b0e"><td class="memItemLeft" align="right" valign="top"><a id="a52afa60704b98d0b206fd8bc978d2b0e" name="a52afa60704b98d0b206fd8bc978d2b0e"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>stop</b> ()</td></tr>
 <tr class="memitem:af960fc277810e8127ecdc98d6893d23a" id="r_af960fc277810e8127ecdc98d6893d23a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af960fc277810e8127ecdc98d6893d23a">log</a> (const char *format,...)</td></tr>
+<tr class="memdesc:af960fc277810e8127ecdc98d6893d23a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Printf style logging.  <br /></td></tr>
+<tr class="memitem:af4c172e5cf319baa0a46b026fb965a46" id="r_af4c172e5cf319baa0a46b026fb965a46"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4c172e5cf319baa0a46b026fb965a46">log</a> (const std::string s)</td></tr>
+<tr class="memdesc:af4c172e5cf319baa0a46b026fb965a46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logging of a std::string.  <br /></td></tr>
 <tr class="memitem:aa0c04380a237e9a52b070f99a0a42521" id="r_aa0c04380a237e9a52b070f99a0a42521"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0c04380a237e9a52b070f99a0a42521">logVariable</a> (const char *variable, int val)</td></tr>
 <tr class="memdesc:aa0c04380a237e9a52b070f99a0a42521"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logging an integer variable.  <br /></td></tr>
 <tr class="memitem:a4984cd0cc48465f60a95abbf59598f93" id="r_a4984cd0cc48465f60a95abbf59598f93"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4984cd0cc48465f60a95abbf59598f93">logVariable</a> (const char *variable, float val)</td></tr>
@@ -152,7 +155,7 @@ const char *&#160;</td><td class="memItemRight" valign="bottom"><b>variableindic
 </div>
 </div>
 <a id="af960fc277810e8127ecdc98d6893d23a" name="af960fc277810e8127ecdc98d6893d23a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af960fc277810e8127ecdc98d6893d23a">&#9670;&#160;</a></span>log()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af960fc277810e8127ecdc98d6893d23a">&#9670;&#160;</a></span>log() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -169,10 +172,45 @@ const char *&#160;</td><td class="memItemRight" valign="bottom"><b>variableindic
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Printf style logging. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">format</td><td>printf style e.g. "hello%s" </td></tr>
     <tr><td class="paramname">...</td><td>other parameters </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af4c172e5cf319baa0a46b026fb965a46" name="af4c172e5cf319baa0a46b026fb965a46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4c172e5cf319baa0a46b026fb965a46">&#9670;&#160;</a></span>log() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Logger::log </td>
+          <td>(</td>
+          <td class="paramtype">const std::string</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Logging of a std::string. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>String to be logged. </td></tr>
   </table>
   </dd>
 </dl>
