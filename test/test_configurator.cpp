@@ -42,9 +42,8 @@ void reactive_avoid_obstacle_drive_to_target ()
     simulator.setTarget (target_distance, target_angle);
     std::shared_ptr<AbstractTask> task
         = std::make_shared<Waiting4TargetTask> ();
-    task->registerMotorEvent ([&] (const float, const float) {
-        printf (".");
-    });
+    task->registerMotorEvent (
+        [&] (const float, const float) { printf ("."); });
     for (int i = 0; i < 4; i++)
     {
         char tmp[256];
@@ -52,7 +51,7 @@ void reactive_avoid_obstacle_drive_to_target ()
         auto msg = simulator.run (task, tmp);
         task = ReactiveConfigurator::terminationMessage2task (msg);
     }
-    printf("\n");
+    printf ("\n");
 }
 
 void plan2avoid_obstacle_drive_to_target (std::string topic)
@@ -74,20 +73,19 @@ void plan2avoid_obstacle_drive_to_target (std::string topic)
     BaseConfigurator::TaskSimulator simulator (world);
     simulator.setTarget (target_distance, target_angle);
     AvoidancePlanningConfigurator configurator;
-    auto state = std::make_shared<AvoidancePlanningConfigurator::State> ();
-    auto task = std::make_shared<Waiting4TargetTask> ();
+    auto task = std::make_unique<Waiting4TargetTask> ();
     task->registerMotorEvent (
         [&] (const float, const float) { printf ("."); });
-    state->terminationMessage = simulator.run (task);
     configurator.setMaxDepth (10);
     auto start = std::chrono::steady_clock::now ();
-    configurator.simulate (state, simulator, "w", "/tmp/tree_" + topic);
+    auto states = configurator.simulate (std::move (task), simulator, "w",
+                                         "/tmp/tree_" + topic);
     auto end = std::chrono::steady_clock::now ();
     std::chrono::duration<double> elapsed = end - start;
     std::cout << std::format ("\nBuilding the tree of states took {} sec.\n",
                               elapsed.count ());
-    configurator.exportStateTreeToDot (state, "/tmp/tree_" + topic + ".dot");
-    printf("\n");
+    configurator.exportStateTreeToDot (states, "/tmp/tree_" + topic + ".dot");
+    printf ("\n");
 }
 
 int main (int, char **)

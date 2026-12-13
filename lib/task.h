@@ -75,6 +75,13 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
 {
   public:
     /**
+   * @brief Gets the name of the task in a human readable format
+   * 
+   * @return const std::string The name of the task.
+   */
+    virtual const std::string getTaskName () const = 0;
+
+    /**
      * @brief Distance from which obstacles are detected in the LIDAR input (=world).
      * Default value defined in const.h in meter.
      */
@@ -366,7 +373,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
     /**
      * @brief Destroy the Abstract Task object
      */
-    virtual ~AbstractTask() = default;
+    virtual ~AbstractTask () = default;
 
     /**
      * @brief Constructor receiving data from previous task.
@@ -456,6 +463,11 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
 class Waiting4TargetTask : public AbstractTask
 {
   public:
+    virtual const std::string getTaskName () const override
+    {
+        return "Waiting4TargetTask";
+    }
+
     /**
      * @brief Default constructor with default values.
      */
@@ -529,6 +541,11 @@ class Waiting4TargetTask : public AbstractTask
 class EndTask : public AbstractTask
 {
   public:
+    virtual const std::string getTaskName () const override
+    {
+        return "EndTask";
+    }
+
     /**
      * @brief Default constructor with default values.
      */
@@ -561,6 +578,11 @@ class EndTask : public AbstractTask
 class TargetTask : public AbstractTask
 {
   public:
+    virtual const std::string getTaskName () const override
+    {
+        return "TargetTask";
+    }
+
     /**
      * @brief Default constructor with default values.
      */
@@ -731,6 +753,11 @@ class TargetTask : public AbstractTask
 class AvoidTask : public AbstractTask
 {
   public:
+    virtual const std::string getTaskName () const override
+    {
+        return "AvoidTask";
+    }
+
     /**
      * @brief Number of LIDAR/World callbacks till we decide we are really out of the woods.
      */
