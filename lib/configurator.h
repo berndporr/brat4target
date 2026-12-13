@@ -8,6 +8,7 @@
 #include <box2d/b2_math.h>
 #include <box2d/b2_world.h>
 #include <cstdint>
+#include <cstdio>
 #include <dirent.h>
 #include <format>
 #include <fstream>
@@ -404,6 +405,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                 = simulator.run (std::move (task), debugout);
             bool terminate;
             states.push_back (state);
+            fprintf (
+                stderr, "Task: %s\n",
+                state.terminationMessage.taskWhichSentMessage->getTaskName ()
+                    .c_str ());
             task = terminationMessage2task (state.terminationMessage,
                                             terminate);
             if (terminate)
@@ -497,6 +502,25 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      */
     void setMaxDepth (int _max) { maxDepth = _max; }
 
+  protected:
+    /**
+     * @brief Event: the current task has signalled that it's terminated.
+     * Create a new task if the number of max tasks hasn't been reached.
+     */
+    virtual void
+    onTaskTerminated (AbstractTask::TerminationMessage tm) override
+    {
+        if (nTasks > maxTasks)
+        {
+            setCurrentTask (std::make_shared<EndTask> ());
+            bratlogger.log ("Reached max tasks. Stopping!");
+            return;
+        }
+        bool b;
+        setCurrentTask (terminationMessage2task (tm, b));
+    }
+
+  public:
     void exportStateTreeToDot (std::vector<State> &root,
                                const std::string &filename)
     {
@@ -516,39 +540,24 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         out << "}\n";
     }
 
-  protected:
-    /**
-     * @brief Event: the current task has signalled that it's terminated.
-     * Create a new task if the number of max tasks hasn't been reached.
-     */
-    virtual void
-    onTaskTerminated (AbstractTask::TerminationMessage tm) override
-    {
-        if (nTasks > maxTasks)
-        {
-            setCurrentTask (std::make_shared<EndTask> ());
-            bratlogger.log ("Reached max tasks. Stopping!");
-            return;
-        }
-        bool b;
-        setCurrentTask (terminationMessage2task (tm, b));
-    }
-
     void writeStateDot (std::vector<State> &root, std::ofstream &out,
                         std::unordered_set<uintptr_t> &visited)
     {
-        for (int i = 0; i < (root.size () - 1); i++)
+        for (int i = 0; i < root.size (); i++)
         {
             out << std::format (
                 "  \"{}\" [label=\"{}\", fillcolor=\"{}\"];\n", i,
                 formatLabel (root[i]),
                 AbstractTask::TerminationMessage::toColor (
                     root[i].terminationMessage.terminationReason));
-            auto edgeLabel
-                = root[i]
-                      .terminationMessage.taskWhichSentMessage->getTaskName ();
-            out << std::format ("  \"{}\" -> \"{}\" [label=\"{}\"];\n", i,
-                                i + 1, edgeLabel);
+            if (i < (root.size () - 1))
+            {
+                auto edgeLabel = root[i + 1]
+                                     .terminationMessage.taskWhichSentMessage
+                                     ->getTaskName ();
+                out << std::format ("  \"{}\" -> \"{}\" [label=\"{}\"];\n", i,
+                                    i + 1, edgeLabel);
+            }
         }
     }
 
