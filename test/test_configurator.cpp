@@ -78,7 +78,7 @@ void plan2avoid_obstacle_drive_to_target (std::string topic)
         [&] (const float, const float) { printf ("."); });
     configurator.setMaxDepth (10);
     auto start = std::chrono::steady_clock::now ();
-    auto states = configurator.simulate (std::move (task), simulator, "w",
+    auto states = configurator.simulate (std::move (task), simulator,
                                          "/tmp/tree_" + topic);
     auto end = std::chrono::steady_clock::now ();
     std::chrono::duration<double> elapsed = end - start;

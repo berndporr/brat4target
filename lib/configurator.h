@@ -7,7 +7,6 @@
 #include <box2d/b2_contact.h>
 #include <box2d/b2_math.h>
 #include <box2d/b2_world.h>
-#include <cstdint>
 #include <cstdio>
 #include <dirent.h>
 #include <format>
@@ -16,7 +15,6 @@
 #include <optional>
 #include <string>
 #include <sys/stat.h>
-#include <unordered_set>
 #include <vector>
 
 /**
@@ -385,11 +383,9 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      */
     std::vector<State> simulate (std::unique_ptr<AbstractTask> initialTask,
                                  BaseConfigurator::TaskSimulator simulator,
-                                 std::string depth = "",
                                  const std::string debugPath = "")
     {
-        bratlogger.log ("AvoidancePlanningConfigurator: sim. Depth = %s",
-                        depth.c_str ());
+        bratlogger.log ("AvoidancePlanningConfigurator: sim.");
         std::vector<State> states;
         std::unique_ptr<AbstractTask> task;
         task = std::move (initialTask);
@@ -399,7 +395,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
             std::string debugout;
             if (!debugPath.empty ())
             {
-                debugout = std::format ("{}_{}.tsv", debugPath, depth);
+                debugout = std::format ("{}_{}.tsv", debugPath, i);
             }
             state.terminationMessage
                 = simulator.run (std::move (task), debugout);
@@ -521,7 +517,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     }
 
   public:
-    void exportStateTreeToDot (std::vector<State> &root,
+    void exportStateTreeToDot (const std::vector<State> &root,
                                const std::string &filename)
     {
         std::ofstream out (filename);
@@ -534,14 +530,12 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
                "fontname=\"Arial\", fontsize=11];\n"
             << "  edge [fontname=\"Arial\", fontsize=10];\n\n";
 
-        std::unordered_set<uintptr_t> visited;
-        writeStateDot (root, out, visited);
+        writeStateDot (root, out);
 
         out << "}\n";
     }
 
-    void writeStateDot (std::vector<State> &root, std::ofstream &out,
-                        std::unordered_set<uintptr_t> &visited)
+    void writeStateDot (const std::vector<State> &root, std::ofstream &out)
     {
         for (int i = 0; i < root.size (); i++)
         {
@@ -561,7 +555,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
         }
     }
 
-    std::string formatLabel (State &node)
+    std::string formatLabel (const State &node)
     {
         auto ta
             = node.terminationMessage.taskWhichSentMessage->getTargetAngle ();
