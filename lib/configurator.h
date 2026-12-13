@@ -349,14 +349,9 @@ class ReactiveConfigurator : public BaseConfigurator
 class AvoidancePlanningConfigurator : public BaseConfigurator
 {
   public:
-    /**
+  /**
    * @brief Cognitive map
-   * A binary tree of tasks which have terminated.
-   * A state contains a termination reason of the task, the task
-   * and has potentially follow up states which in turn 
-   * again contain terminated tasks.
-   * The follow up state can be a single node when driving
-   * to the target or left / right avoidance states.
+   * A sequence of tasks which have terminated. It's all included in the termination message.
    */
     struct State
     {
@@ -383,35 +378,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      */
     std::vector<State> simulate (std::unique_ptr<AbstractTask> initialTask,
                                  BaseConfigurator::TaskSimulator simulator,
-                                 const std::string debugPath = "")
-    {
-        bratlogger.log ("AvoidancePlanningConfigurator: sim.");
-        std::vector<State> states;
-        std::unique_ptr<AbstractTask> task;
-        task = std::move (initialTask);
-        for (int i = 0; i < maxDepth; i++)
-        {
-            State state;
-            std::string debugout;
-            if (!debugPath.empty ())
-            {
-                debugout = std::format ("{}_{}.tsv", debugPath, i);
-            }
-            state.terminationMessage
-                = simulator.run (std::move (task), debugout);
-            bool terminate;
-            states.push_back (state);
-            fprintf (
-                stderr, "Task: %s\n",
-                state.terminationMessage.taskWhichSentMessage->getTaskName ()
-                    .c_str ());
-            task = terminationMessage2task (state.terminationMessage,
-                                            terminate);
-            if (terminate)
-                break;
-        }
-        return states;
-    }
+                                 const std::string debugPath = "");
 
     /**
      * @brief Turns termination reason into a task.
@@ -422,68 +389,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      **/
     static std::unique_ptr<AbstractTask>
     terminationMessage2task (AbstractTask::TerminationMessage tm,
-                             bool &terminate)
-    {
-        terminate = false;
-        bratlogger.log ("Reactive: onTaskTerminated");
-        switch (tm.terminationReason)
-        {
-        case AbstractTask::TerminationMessage::TargetDetected:
-            bratlogger.log (
-                "ReactiveConfigurator: Target detected. We are targeting.");
-            return std::make_unique<TargetTask> (tm.taskWhichSentMessage);
-        case AbstractTask::TerminationMessage::ObstacleDetected:
-        {
-            const AbstractTask::Threats thr
-                = tm.taskWhichSentMessage->getThreats ();
-            bratlogger.log (
-                "ReactiveConfigurator: Obstacle detected: l=%d, r=%d",
-                thr.nLeft, thr.nRight);
-            if (thr.nLeft > thr.nRight)
-            {
-                bratlogger.log ("ReactiveConfigurator: Avoidance to the "
-                                "RIGHT b/c obstacle to the left.");
-                return std::make_unique<AvoidTask> (
-                    tm.taskWhichSentMessage, AvoidTask::AvoidDirecton::RIGHT);
-            }
-            else
-            {
-                bratlogger.log ("ReactiveConfigurator: Avoidance to the "
-                                "LEFT b/c obstacle to the right.");
-                return std::make_unique<AvoidTask> (
-                    tm.taskWhichSentMessage, AvoidTask::AvoidDirecton::LEFT);
-            }
-        }
-        break;
-        case AbstractTask::TerminationMessage::ObstacleAvoided:
-            bratlogger.log ("ReactiveConfigurator: Obstacle avoided. Now "
-                            "targeting again.");
-            return std::make_unique<TargetTask> (tm.taskWhichSentMessage);
-        case AbstractTask::TerminationMessage::TargetReached:
-            bratlogger.log ("ReactiveConfigurator: TargetReached: stopping.");
-            terminate = true;
-            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
-        case AbstractTask::TerminationMessage::INVALID:
-            bratlogger.log (
-                "ReactiveConfigurator: Message==INVALID (BUG?): stopping.");
-            terminate = true;
-            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
-        case AbstractTask::TerminationMessage::HardCollision:
-            bratlogger.log ("AvoidancePlanningConfigurator: Sim?? crashed "
-                            "into obstacle. ");
-            terminate = true;
-            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
-        case AbstractTask::TerminationMessage::MaxDurationExceeded:
-            bratlogger.log (
-                "ReactiveConfigurator: Endless behaviour: stopping.");
-            terminate = true;
-            return std::make_unique<EndTask> (tm.taskWhichSentMessage);
-        }
-        bratlogger.log (
-            "ReactiveConfigurator: Message==??? (BUG?): stopping.");
-        terminate = true;
-        return std::make_unique<EndTask> (tm.taskWhichSentMessage);
-    }
+                             bool &terminate);
 
     /**
      * @brief Max number of tasks in a sequence. 
@@ -504,68 +410,18 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * Create a new task if the number of max tasks hasn't been reached.
      */
     virtual void
-    onTaskTerminated (AbstractTask::TerminationMessage tm) override
-    {
-        if (nTasks > maxTasks)
-        {
-            setCurrentTask (std::make_shared<EndTask> ());
-            bratlogger.log ("Reached max tasks. Stopping!");
-            return;
-        }
-        bool b;
-        setCurrentTask (terminationMessage2task (tm, b));
-    }
+    onTaskTerminated (AbstractTask::TerminationMessage tm) override;
 
   public:
+    /**
+     * @brief Export the sequence of states to a .dot file for dataviz.
+     */
     void exportStateTreeToDot (const std::vector<State> &root,
-                               const std::string &filename)
-    {
-        std::ofstream out (filename);
-        if (!out.is_open ())
-            return;
+                               const std::string &filename);
 
-        out << "digraph StateTree {\n"
-            << "  rankdir=TB;\n"
-            << "  node [shape=box, style=\"rounded,filled\", "
-               "fontname=\"Arial\", fontsize=11];\n"
-            << "  edge [fontname=\"Arial\", fontsize=10];\n\n";
-
-        writeStateDot (root, out);
-
-        out << "}\n";
-    }
-
-    void writeStateDot (const std::vector<State> &root, std::ofstream &out)
-    {
-        for (int i = 0; i < root.size (); i++)
-        {
-            out << std::format (
-                "  \"{}\" [label=\"{}\", fillcolor=\"{}\"];\n", i,
-                formatLabel (root[i]),
-                AbstractTask::TerminationMessage::toColor (
-                    root[i].terminationMessage.terminationReason));
-            if (i < (root.size () - 1))
-            {
-                auto edgeLabel = root[i + 1]
-                                     .terminationMessage.taskWhichSentMessage
-                                     ->getTaskName ();
-                out << std::format ("  \"{}\" -> \"{}\" [label=\"{}\"];\n", i,
-                                    i + 1, edgeLabel);
-            }
-        }
-    }
-
-    std::string formatLabel (const State &node)
-    {
-        auto ta
-            = node.terminationMessage.taskWhichSentMessage->getTargetAngle ();
-        const AbstractTask::Threats thr
-            = node.terminationMessage.taskWhichSentMessage->getThreats ();
-        return std::format ("{}\ntarget@{}rd,threats:l={}/r={}",
-                            AbstractTask::TerminationMessage::toString (
-                                node.terminationMessage.terminationReason),
-                            ta ? ta.value () : -99, thr.nLeft, thr.nRight);
-    }
+  private:
+    void writeStateDot (const std::vector<State> &root, std::ofstream &out);
+    std::string formatLabel (const State &node);
 
   private:
     int maxTasks = 0xfffffff;
