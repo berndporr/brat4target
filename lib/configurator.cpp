@@ -136,9 +136,9 @@ AvoidancePlanningConfigurator::simulate (
 
 std::unique_ptr<AbstractTask>
 AvoidancePlanningConfigurator::terminationMessage2task (
-    AbstractTask::TerminationMessage tm, bool &terminate)
+    AbstractTask::TerminationMessage tm, bool &isFinal)
 {
-    terminate = false;
+    isFinal = false;
     bratlogger.log ("Reactive: onTaskTerminated");
     switch (tm.terminationReason)
     {
@@ -174,25 +174,25 @@ AvoidancePlanningConfigurator::terminationMessage2task (
         return std::make_unique<TargetTask> (tm.taskWhichSentMessage);
     case AbstractTask::TerminationMessage::TargetReached:
         bratlogger.log ("ReactiveConfigurator: TargetReached: stopping.");
-        terminate = true;
+        isFinal = true;
         return std::make_unique<EndTask> (tm.taskWhichSentMessage);
     case AbstractTask::TerminationMessage::INVALID:
         bratlogger.log (
             "ReactiveConfigurator: Message==INVALID (BUG?): stopping.");
-        terminate = true;
+        isFinal = true;
         return std::make_unique<EndTask> (tm.taskWhichSentMessage);
     case AbstractTask::TerminationMessage::HardCollision:
         bratlogger.log ("AvoidancePlanningConfigurator: Sim?? crashed "
                         "into obstacle. ");
-        terminate = true;
+        isFinal = true;
         return std::make_unique<EndTask> (tm.taskWhichSentMessage);
     case AbstractTask::TerminationMessage::MaxDurationExceeded:
         bratlogger.log ("ReactiveConfigurator: Endless behaviour: stopping.");
-        terminate = true;
+        isFinal = true;
         return std::make_unique<EndTask> (tm.taskWhichSentMessage);
     }
     bratlogger.log ("ReactiveConfigurator: Message==??? (BUG?): stopping.");
-    terminate = true;
+    isFinal = true;
     return std::make_unique<EndTask> (tm.taskWhichSentMessage);
 }
 

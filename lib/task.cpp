@@ -87,7 +87,7 @@ void AvoidTask::onLIDARworld (const std::shared_ptr<b2World> world,
 
     // We create a Braitenberg escape behaviour
     CloseObjectDetector braitenbergAvoider (
-        nearbyObstacleDetectionRadius * 1.5, nearbyMaxObstacleDetectionAngle);
+        obstacleDetectionRadius, maxObstacleDetectionAngle);
 
     threats = braitenbergAvoider.detect (world, robot);
 
@@ -108,7 +108,7 @@ void AvoidTask::onLIDARworld (const std::shared_ptr<b2World> world,
     if (hasThreats)
     {
         bratlogger.log ("====> avoid, dir=%d, detrad=%f, ang vel = %f\n",
-                        avoidDirection, nearbyObstacleDetectionRadius,
+                        avoidDirection, obstacleDetectionRadius,
                         escapeAngularVel);
 
         setAngularVelocity (escapeAngularVel);

@@ -766,29 +766,29 @@ class AvoidTask : public AbstractTask
      * @brief Distance from which obstacles are detected in the LIDAR input (=world).
      * Default value defined in const.h in meter.
      */
-    const float nearbyObstacleDetectionRadius;
+    const float obstacleDetectionRadius;
 
     /**
      * @brief Viewing angle at which obstacles are detected.
      * Default value defined in const. h in rad.
      */
-    const float nearbyMaxObstacleDetectionAngle;
+    const float maxObstacleDetectionAngle;
 
     /**
      * @brief Avoid task constructor with the direction (left or right).
      * @param ad Sets the avoidance direction either to the left or right.
-     * @param _nearbyObstacleDetectionRadius The detection radius for obstacle detection.
-     * @param _nearbyMaxObstacleDetectionAngle The max detection angle +/- in rad.
+     * @param _obstacleDetectionRadius The detection radius for obstacle detection.
+     * @param _obstacleDetectionAngle The max detection angle +/- in rad.
      * This forces the robot to either veer to the left or right.
      */
     AvoidTask (const AvoidDirecton ad,
-               const float _nearbyObstacleDetectionRadius
-               = NEARBY_OBSTACLE_DETECTION_RADIUS,
-               const float _nearbyMaxObstacleDetectionAngle
+               const float _obstacleDetectionRadius
+               = NEARBY_OBSTACLE_AVOIDANCE_RADIUS,
+               const float _maxObstacleDetectionAngle
                = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)
         : AbstractTask (),
-          nearbyObstacleDetectionRadius (_nearbyObstacleDetectionRadius),
-          nearbyMaxObstacleDetectionAngle (_nearbyMaxObstacleDetectionAngle),
+          obstacleDetectionRadius (_obstacleDetectionRadius),
+          maxObstacleDetectionAngle (_maxObstacleDetectionAngle),
           avoidDirection (ad)
     {
     }
@@ -797,18 +797,18 @@ class AvoidTask : public AbstractTask
      * @brief Avoid task constructor absorbing all variables from its predecessor.
       * This takes the previous task and copis over all parameters.
       * @param a Sets the parameters of this task from the previous task.
-      * @param _nearbyObstacleDetectionRadius The detection radius for obstacle detection.
-      * @param _nearbyMaxObstacleDetectionAngle The max detection angle +/- in rad.
+      * @param _obstacleDetectionRadius The detection radius for obstacle detection.
+      * @param _maxObstacleDetectionAngle The max detection angle +/- in rad.
       * @param ad The direction the robot should be avoiding the obstacle: left or right.
      */
     AvoidTask (std::shared_ptr<AbstractTask> a, AvoidDirecton ad,
-               const float _nearbyObstacleDetectionRadius
-               = NEARBY_OBSTACLE_DETECTION_RADIUS,
-               const float _nearbyMaxObstacleDetectionAngle
+               const float _obstacleDetectionRadius
+               = NEARBY_OBSTACLE_AVOIDANCE_RADIUS,
+               const float _maxObstacleDetectionAngle
                = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)
         : AbstractTask (a),
-          nearbyObstacleDetectionRadius (_nearbyObstacleDetectionRadius),
-          nearbyMaxObstacleDetectionAngle (_nearbyMaxObstacleDetectionAngle),
+          obstacleDetectionRadius (_obstacleDetectionRadius),
+          maxObstacleDetectionAngle (_maxObstacleDetectionAngle),
           avoidDirection (ad)
     {
     }

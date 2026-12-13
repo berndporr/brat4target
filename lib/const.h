@@ -54,6 +54,7 @@ static const float NEARBY_OBSTACLE_DETECTION_RADIUS
 // Avoidance task
 constexpr int MIN_LIDAR_AVOID_SAMPLES = 10;
 constexpr float RELATIVE_AVOID_STEERING_GAIN = 0.8;
+static const float NEARBY_OBSTACLE_AVOIDANCE_RADIUS = NEARBY_OBSTACLE_DETECTION_RADIUS * 1.5;
 
 // Targeting task
 constexpr float TARGET_STEERING_GAIN = 1.5;

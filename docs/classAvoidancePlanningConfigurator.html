@@ -109,7 +109,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af934d5da7e5431cb2206fb970ee4ab0c" id="r_af934d5da7e5431cb2206fb970ee4ab0c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structAvoidancePlanningConfigurator_1_1State.html">State</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af934d5da7e5431cb2206fb970ee4ab0c">simulate</a> (std::unique_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; initialTask, <a class="el" href="classBaseConfigurator_1_1TaskSimulator.html">BaseConfigurator::TaskSimulator</a> simulator, const std::string debugPath=&quot;&quot;)</td></tr>
-<tr class="memdesc:af934d5da7e5431cb2206fb970ee4ab0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulates the next steps ahead by calling itself. It's called with a state which contains a termination resason of a task. Then depening on the termination reason a new task or more tasks are generated and simulated.  <br /></td></tr>
+<tr class="memdesc:af934d5da7e5431cb2206fb970ee4ab0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulates the next steps ahead by using the reactive approach.  <br /></td></tr>
 <tr class="memitem:a459cd5f687de784e20c89588d1acea30" id="r_a459cd5f687de784e20c89588d1acea30"><td class="memItemLeft" align="right" valign="top"><a id="a459cd5f687de784e20c89588d1acea30" name="a459cd5f687de784e20c89588d1acea30"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setMaxTasks</b> (int mt)</td></tr>
 <tr class="memdesc:a459cd5f687de784e20c89588d1acea30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max number of tasks in a sequence. If it's more than max tasks the configurator will stop the robot with a <a class="el" href="classEndTask.html" title="Final task not terminating ever. Task which is doing nothing and won&#39;t terminate. This can be created...">EndTask</a>. <br /></td></tr>
@@ -135,9 +135,8 @@ std::shared_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a7f3aff2a8f9753ce12832554b475eade" id="r_a7f3aff2a8f9753ce12832554b475eade"><td class="memItemLeft" align="right" valign="top"><a id="a7f3aff2a8f9753ce12832554b475eade" name="a7f3aff2a8f9753ce12832554b475eade"></a>
-static std::unique_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>terminationMessage2task</b> (<a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a> tm, bool &amp;terminate)</td></tr>
-<tr class="memdesc:a7f3aff2a8f9753ce12832554b475eade"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns termination reason into a task. Translates termination reasons from the termination message into a new task. It constructs that new task and returns it. This method is static so that unit tests can test it without creating an instance of the configurator. <br /></td></tr>
+<tr class="memitem:a1e0cc437fac3e794ff5ff28eacc795a1" id="r_a1e0cc437fac3e794ff5ff28eacc795a1"><td class="memItemLeft" align="right" valign="top">static std::unique_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e0cc437fac3e794ff5ff28eacc795a1">terminationMessage2task</a> (<a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a> tm, bool &amp;isFinal)</td></tr>
+<tr class="memdesc:a1e0cc437fac3e794ff5ff28eacc795a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns termination reason into a task. Translates termination reasons from the termination message into a new task. It constructs that new task and returns it. This method is static so that unit tests can test it without creating an instance of the configurator.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -234,12 +233,50 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Simulates the next steps ahead by calling itself. It's called with a state which contains a termination resason of a task. Then depening on the termination reason a new task or more tasks are generated and simulated. </p>
+<p>Simulates the next steps ahead by using the reactive approach. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">state</td><td>The current state. </td></tr>
+    <tr><td class="paramname">initialTask</td><td>The initial task to simulate. </td></tr>
     <tr><td class="paramname">simulator</td><td>The underlying simulator with the world and robot. </td></tr>
-    <tr><td class="paramname">depth</td><td>A string representing the depth with letters of the tasks. </td></tr>
+    <tr><td class="paramname">debugPath</td><td>A path prefix for all the debug info. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1e0cc437fac3e794ff5ff28eacc795a1" name="a1e0cc437fac3e794ff5ff28eacc795a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e0cc437fac3e794ff5ff28eacc795a1">&#9670;&#160;</a></span>terminationMessage2task()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classAbstractTask.html">AbstractTask</a> &gt; AvoidancePlanningConfigurator::terminationMessage2task </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structAbstractTask_1_1TerminationMessage.html">AbstractTask::TerminationMessage</a></td>          <td class="paramname"><span class="paramname"><em>tm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool &amp;</td>          <td class="paramname"><span class="paramname"><em>isFinal</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Turns termination reason into a task. Translates termination reasons from the termination message into a new task. It constructs that new task and returns it. This method is static so that unit tests can test it without creating an instance of the configurator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tm</td><td>is the reason why the task has terminated. </td></tr>
+    <tr><td class="paramname">isLast</td><td>is set to true if that's the final task. </td></tr>
   </table>
   </dd>
 </dl>

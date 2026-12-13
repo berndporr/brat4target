@@ -44,7 +44,7 @@ void reactive_avoid_obstacle_drive_to_target ()
         = std::make_shared<Waiting4TargetTask> ();
     task->registerMotorEvent (
         [&] (const float, const float) { printf ("."); });
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 6; i++)
     {
         char tmp[256];
         sprintf (tmp, "/tmp/test_reactive_configur_simseq%d_target.tsv", i);

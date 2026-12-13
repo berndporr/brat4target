@@ -368,13 +368,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     };
 
     /**
-     * @brief Simulates the next steps ahead by calling itself.
-     * It's called with a state which contains a termination resason
-     * of a task. Then depening on the termination reason a new task
-     * or more tasks are generated and simulated.
-     * @param state The current state.
+     * @brief Simulates the next steps ahead by using the reactive approach.
+     * @param initialTask The initial task to simulate.
      * @param simulator The underlying simulator with the world and robot.
-     * @param depth A string representing the depth with letters of the tasks.
+     * @param debugPath A path prefix for all the debug info.
      */
     std::vector<State> simulate (std::unique_ptr<AbstractTask> initialTask,
                                  BaseConfigurator::TaskSimulator simulator,
@@ -386,10 +383,12 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * a new task. It constructs that new task and returns it.
      * This method is static so that unit tests can test it without
      * creating an instance of the configurator.
+     * @param tm is the reason why the task has terminated.
+     * @param isLast is set to true if that's the final task.
      **/
     static std::unique_ptr<AbstractTask>
     terminationMessage2task (AbstractTask::TerminationMessage tm,
-                             bool &terminate);
+                             bool &isFinal);
 
     /**
      * @brief Max number of tasks in a sequence. 

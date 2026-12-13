@@ -1,12 +1,21 @@
 var searchData=
 [
-  ['reactiveconfigurator_0',['ReactiveConfigurator',['../classReactiveConfigurator.html',1,'']]],
-  ['registerdetcallback_1',['registerDetCallback',['../classQRCodeDet.html#a6dcdf1688b26f591ddc9ad90ee8d8739',1,'QRCodeDet']]],
-  ['registerdetectionevent_2',['registerDetectionEvent',['../classTargetLoc.html#a485e71f4cadf1fa27aff6a1d274ac137',1,'TargetLoc']]],
-  ['registermotorevent_3',['registerMotorEvent',['../classBaseConfigurator.html#ae271a77d9da6a9730147413f637d5ef2',1,'BaseConfigurator::registerMotorEvent()'],['../classAbstractTask.html#a883be435e172e22d8d54525d4770940e',1,'AbstractTask::registerMotorEvent(MotorEvent me)']]],
-  ['registerterminated_4',['registerTerminated',['../classAbstractTask.html#afc166b6400cde2fc4a7cade624ef9e9b',1,'AbstractTask']]],
-  ['registerworldreadycallback_5',['registerWorldReadyCallback',['../classWorldBuilder.html#a6287752321b5894e87a5b150d2033a43',1,'WorldBuilder']]],
-  ['robot_6',['Robot',['../classRobot.html',1,'Robot'],['../classRobot.html#aedfa9ef5eddca9d7639418ea21073531',1,'Robot::Robot()']]],
-  ['run_7',['run',['../classBaseConfigurator_1_1TaskSimulator.html#aa7b82850f4e207d2b509894e9d3e9792',1,'BaseConfigurator::TaskSimulator']]],
-  ['running_8',['Running',['../index.html#autotoc_md7',1,'']]]
+  ['service_0',['Install powersave service',['../index.html#autotoc_md5',1,'']]],
+  ['setangle_1',['setAngle',['../classRobot.html#a7af1b24c1d62f6a681b6e363fa684312',1,'Robot']]],
+  ['setangularvelocity_2',['setAngularVelocity',['../classRobot.html#aa45b56756abf8a8849d00d4894079faf',1,'Robot::setAngularVelocity()'],['../classAbstractTask.html#abec79295612524eb681f912f1ea800e3',1,'AbstractTask::setAngularVelocity()']]],
+  ['setcameraangle_3',['setCameraAngle',['../classBaseConfigurator_1_1TaskSimulator.html#af6062faf9a2597166db797f67a0997eb',1,'BaseConfigurator::TaskSimulator']]],
+  ['setcurrenttask_4',['setCurrentTask',['../classBaseConfigurator.html#a0062b09a43bb165e423ddfe505003316',1,'BaseConfigurator']]],
+  ['setinitialtask_5',['setInitialTask',['../classBaseConfigurator.html#af38f6e00737873cf8af48f9d9d2ae544',1,'BaseConfigurator']]],
+  ['setlinearspeed_6',['setLinearSpeed',['../classAbstractTask.html#a1fd9b67d990367c4633f9227a90f573f',1,'AbstractTask']]],
+  ['setlinearvelocity_7',['setLinearVelocity',['../classRobot.html#a6e4d2dbd4043a9326563b97e2eaa6c71',1,'Robot']]],
+  ['setmaxdepth_8',['setMaxDepth',['../classAvoidancePlanningConfigurator.html#ac014769d07f3fdee3099f7e933adaa01',1,'AvoidancePlanningConfigurator']]],
+  ['setmaxtasks_9',['setMaxTasks',['../classReactiveConfigurator.html#a05888b6e4421b59888449f8a1a19ffa5',1,'ReactiveConfigurator::setMaxTasks()'],['../classAvoidancePlanningConfigurator.html#a459cd5f687de784e20c89588d1acea30',1,'AvoidancePlanningConfigurator::setMaxTasks()']]],
+  ['settarget_10',['setTarget',['../classBaseConfigurator_1_1TaskSimulator.html#a4f6ceae66cc894f8cf710d0c038b603b',1,'BaseConfigurator::TaskSimulator']]],
+  ['settargettracker_11',['setTargetTracker',['../classAbstractTask.html#ab91208d8cb058112d0844bcc0ef503fd',1,'AbstractTask']]],
+  ['simpletargettracker_12',['SimpleTargetTracker',['../classSimpleTargetTracker.html',1,'']]],
+  ['simulate_13',['simulate',['../classAvoidancePlanningConfigurator.html#af934d5da7e5431cb2206fb970ee4ab0c',1,'AvoidancePlanningConfigurator']]],
+  ['software_14',['Software',['../index.html#autotoc_md3',1,'']]],
+  ['start_15',['start',['../classLogger.html#a22389527084298297895f0ae6c363b9f',1,'Logger::start()'],['../classTargetLoc.html#aa941559f5f707c2498ee2b3c6f476080',1,'TargetLoc::start()']]],
+  ['state_16',['State',['../structAvoidancePlanningConfigurator_1_1State.html',1,'AvoidancePlanningConfigurator::State'],['../structAvoidancePlanningConfigurator_1_1State.html#a91a0e4bb100c1264bc251d0de1b716f9',1,'AvoidancePlanningConfigurator::State::State()']]],
+  ['stop_17',['stop',['../classTargetLoc.html#ada0beb5e1e286a2f348794ac455f0477',1,'TargetLoc']]]
 ];
