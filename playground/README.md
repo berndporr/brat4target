@@ -8,8 +8,7 @@ This architecture is a PointNet-style Actor-Critic network designed to process a
  - Permutation-Invariant Obstacle Encoder:
 	* Point-wise Convolutions: By transposing the input clusters to [1, 2, K] and applying 1x1 convolutions (conv1 and conv2), the network processes each of the K obstacle points independently using shared weights.
 	* Symmetric Aggregation: Global max pooling (torch::max(x, 2)) collapses the K dimension into a fixed [1, 64] embedding, making the representation invariant to the ordering and count of detected obstacles.
-• Multimodal Feature Fusion:
-	* The [1, 64] spatial obstacle embedding is concatenated with the robot's internal state (robot_state) and passed through fc_shared to produce a unified [1, 64] latent representation.
+    * Multimodal Feature Fusion: The [1, 64] spatial obstacle embedding is concatenated with the robot's internal state (robot_state) and passed through fc_shared to produce a unified [1, 64] latent representation.
 	
  - Multi-Head Actor-Critic Outputs:
 	* Continuous Steering Actor: Predicts a bounded mean action via tanh and samples from a diagonal Gaussian distribution parameterised by the standalone learnable scalar steering_log_std.
@@ -50,23 +49,19 @@ Yes, this network is well-suited for transfer and reuse across similar environme
 
 ## Why It Generalizes Well
 
-• Obstacle Count & Order Invariance: Because conv1 and conv2 share weights across every cluster and torch::max aggregates globally, the model handles any number of obstacles (K) in any order without retraining.
-• Spatial Feature Reuse: As long as the 2D cluster coordinates remain in the same reference frame (e.g., ego-centric relative (x, y)), the learned obstacle features transfer directly to new layouts, room shapes, or obstacle densities.
+ - Obstacle Count & Order Invariance: Because conv1 and conv2 share weights across every cluster and torch::max aggregates globally, the model handles any number of obstacles (K) in any order without retraining.
+ - Spatial Feature Reuse: As long as the 2D cluster coordinates remain in the same reference frame (e.g., ego-centric relative (x, y)), the learned obstacle features transfer directly to new layouts, room shapes, or obstacle densities.
 
 ## Constraints & When It Will Fail
 
 To reuse the weights without retraining, the target environment must preserve these exact invariants:
-• Coordinate Frame & Units: If clusters are normalized (e.g., to meters or sensor range), the new scenario must use the exact same scaling and origin.
-• Robot State Definition (S): The robot_state vector must keep the same size, feature ordering, and physical units (e.g., velocity, heading error).
-• Kinematics & Action Scale: Because steering_mean uses tanh ([-1, 1]), the physical steering limits and turning dynamics of the robot must remain comparable; otherwise, the policy will over- or under-steer.
-• Task Horizon & Reward Structure: The critic_value and success_logit heads are calibrated to the original goal distance and reward scale. Significantly longer paths or altered success criteria will cause value estimation drift until fine-tuned.
+ - Coordinate Frame & Units: If clusters are normalized (e.g., to meters or sensor range), the new scenario must use the exact same scaling and origin.
+ - Robot State Definition (S): The robot_state vector must keep the same size, feature ordering, and physical units (e.g., velocity, heading error).
+ - Kinematics & Action Scale: Because steering_mean uses tanh ([-1, 1]), the physical steering limits and turning dynamics of the robot must remain comparable; otherwise, the policy will over- or under-steer.
+ - Task Horizon & Reward Structure: The critic_value and success_logit heads are calibrated to the original goal distance and reward scale. Significantly longer paths or altered success criteria will cause value estimation drift until fine-tuned.
 
 ## Recommended Reuse Strategies
 
 1. Zero-Shot Deployment: If only the obstacle positions, shapes, or counts change (e.g., moving from a sparse test course to a cluttered corridor with the same robot), deploy the trained weights directly.
 2. Fine-Tuning with Frozen Encoder: If the robot's dynamics, goal criteria, or reward weights change slightly, freeze conv1 and conv2 so the model retains its spatial obstacle perception, and fine-tune fc_shared and the output heads on the new task.
 3. Domain Randomization: If you have not finished training yet, varying obstacle density, sensor noise, and dynamics slightly during training will make the resulting weights much more transferable.
-If you'd like, let me know:
-• What changes in the new scenario (e.g., different robot hardware, new sensor type, or denser obstacles)
-• How your clusters and robot_state inputs are normalized
-I can help you plan whether to deploy zero-shot or fine-tune specific layers.
