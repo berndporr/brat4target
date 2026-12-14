@@ -144,6 +144,35 @@ struct ActorCriticTD0Impl : torch::nn::Module
         auto feat = extract_features (clusters, robot_state);
         return critic_value->forward (feat).squeeze ();
     }
+
+    struct AvoidanceOutput
+    {
+        float steering_rad;
+        bool handback_to_reactive;
+    };
+
+    AvoidanceOutput infer (torch::Tensor clusters, torch::Tensor robot_state,
+                           float max_steer_rad)
+    {
+        torch::NoGradGuard no_grad;
+
+        auto x = clusters.transpose (1, 2); // [1, 2, K]
+        x = torch::relu (conv1->forward (x));
+        x = torch::relu (conv2->forward (x));
+        auto obstacle_feat = std::get<0> (torch::max (x, 2)); // [1, 64]
+
+        auto combined = torch::cat ({ obstacle_feat, robot_state }, -1);
+        auto feat = torch::relu (fc_shared->forward (combined));
+
+        // Deterministic outputs (no random noise, no Bernoulli sampling)
+        float steer_norm
+            = torch::tanh (steering_mean->forward (feat)).item<float> ();
+        bool done
+            = torch::sigmoid (success_logit->forward (feat)).item<float> ()
+              > 0.5f;
+
+        return { steer_norm * max_steer_rad, done };
+    }
 };
 
 TORCH_MODULE (ActorCriticTD0);

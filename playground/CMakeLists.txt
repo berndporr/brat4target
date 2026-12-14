@@ -12,6 +12,8 @@ find_package(OpenCV REQUIRED)
 message(STATUS "Libtorch version: ${Torch_VERSION}")
 message(STATUS "Libtorch include path: ${TORCH_INCLUDE_DIRS}")
 
+add_compile_options(-Wall -pedantic)
+
 include_directories(${CMAKE_SOURCE_DIR})
 include_directories(${TORCH_INCLUDE_DIRS})
 
