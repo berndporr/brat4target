@@ -23,19 +23,19 @@ Here is the network topology annotated with exact tensor shapes at every operati
 ## Tensor Shape Breakdown
 
 
-Stage / Operation	Layer / Function	Input Shape	Output Shape
-Obstacle Input	clusters	—	[1, K, 2]
-Axis Swap	clusters.transpose(1, 2)	[1, K, 2]	[1, 2, K]
-Point Feature 1	relu(conv1(x))	[1, 2, K]	[1, 32, K]
-Point Feature 2	relu(conv2(x))	[1, 32, K]	[1, 64, K]
-Symmetric Pool	std::get<0>(torch::max(x, 2))	[1, 64, K]	[1, 64]
-State Input	robot_state	—	[1, S]
-Feature Concat	torch::cat({obstacle_feat, robot_state}, -1)	[1, 64], [1, S]	[1, 64 + S]
-Shared Latent	relu(fc_shared(combined))	[1, 64 + S]	[1, 64]
-Steering Mean	tanh(steering_mean(feat))	[1, 64]	[1, 1]
-Steering Sample	(mean + exp(log_std) * randn).detach()	[1, 1], [1]	[1, 1] (detached)
-Success Output	sigmoid(success_logit(feat)) → sample	[1, 64]	[1, 1]
-Critic Value	critic_value(feat)	[1, 64]	[1, 1]
+Stage / Operation|Layer / Function|Input Shape|Output Shape
+Obstacle Input|clusters|—|[1, K, 2]
+Axis Swap|clusters.transpose(1, 2)|[1, K, 2]|[1, 2, K]
+Point Feature 1|relu(conv1(x))|[1, 2, K]|[1, 32, K]
+Point Feature 2|relu(conv2(x))|[1, 32, K]|[1, 64, K]
+Symmetric Pool|std::get<0>(torch::max(x, 2))|[1, 64, K]|[1, 64]
+State Input|robot_state|—|[1, S]
+Feature Concat|torch::cat({obstacle_feat, robot_state}, -1)|[1, 64], [1, S]|[1, 64 + S]
+Shared Latent|relu(fc_shared(combined))|[1, 64 + S]|[1, 64]
+Steering Mean|tanh(steering_mean(feat))|[1, 64]|[1, 1]
+Steering Sample|(mean + exp(log_std) * randn).detach()|[1, 1], [1]|[1, 1] (detached)
+Success Output|sigmoid(success_logit(feat)) → sample|[1, 64]|[1, 1]
+Critic Value|critic_value(feat)|[1, 64]|[1, 1]
 
 
 ## Key Shape Details
