@@ -46,16 +46,14 @@ static const b2Vec2 GRAVITY (0, 0);
 // Flag for the robot in the user defined body data
 constexpr uintptr_t ROBOT_FLAG = 0x1;
 
-// Abstract task
+// Targeting task
 constexpr float NEARBY_MAX_OBSTACLE_DETECTION_ANGLE = M_PI / 2;
 static const float NEARBY_OBSTACLE_DETECTION_RADIUS
-    = std::max (ROBOT_HALFLENGTH, ROBOT_HALFWIDTH) * 2.5;
+    = std::max (ROBOT_HALFLENGTH, ROBOT_HALFWIDTH) * 2.1;
+constexpr float TARGET_STEERING_GAIN = 1.5;
+static const float TARGET_ARRIVED_DISTANCE = NEARBY_OBSTACLE_DETECTION_RADIUS * 1.1; // m
 
 // Avoidance task
 constexpr int MIN_LIDAR_AVOID_SAMPLES = 10;
 constexpr float RELATIVE_AVOID_STEERING_GAIN = 0.8;
 static const float NEARBY_OBSTACLE_AVOIDANCE_RADIUS = NEARBY_OBSTACLE_DETECTION_RADIUS * 1.5;
-
-// Targeting task
-constexpr float TARGET_STEERING_GAIN = 1.5;
-constexpr float TARGET_ARRIVED_DISTANCE = 0.35; // m
