@@ -5,6 +5,8 @@ This is work in progress towards true mapless navigation using insights from neu
 - Elizabeth S. Spelke and Katherine D. Kinzler. Core knowledge. Developmental Science,
 10:89–96, 1 2007. ISSN 1363755X. doi: 10.1111/J.1467-7687.2007.00569.X.
 - [Retrosplenial cortex (Auger & Maguire, 2018)](https://www.jneurosci.org/content/jneuro/38/6/1472.full.pdf)
+- [Rethinking retrosplenial cortex: Perspectives and predictions (
+Andrew S. Alexander 1 5, Ryan Place 2 5, Michael J. Starrett 3 5, Elizabeth R. Chrastil 3 4 6 7, Douglas A. Nitz 2 6 7)](https://www.sciencedirect.com/science/article/pii/S0896627322010273)
 
 The navigation problem is broken down into attraction and avoidance Braitenberg behaviours, called Tasks. A supervising module, called the Configurator, can simulate sequences of Tasks to build up a plan and represents the robot's 
 
