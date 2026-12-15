@@ -33,6 +33,11 @@ with these components:
 sudo apt install g++ cmake libopencv-dev libboost-all-dev xorg-dev libglu1-mesa-dev libgtest-dev xauth x11-apps xfonts-base libbox2d-dev
 ```
 
+### Libtorch
+
+ - Intel architectures: Get libtorch from the [PyTorch homepage](https://pytorch.org/get-started/locally/). Create an environment variable `CMAKE_PREFIX_PATH=/path/to/libtorch` pointing to the libtorch directory.
+ - ARM Debian (Raspberry PI): just do `apt install libtorch-dev` and you are all set!
+
 ### Install powersave service
 
 The rpi5 draws too much current under load to run off the battery so we need to enable powersave:

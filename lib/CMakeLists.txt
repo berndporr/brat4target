@@ -12,14 +12,19 @@ add_compile_options(-Wall -pedantic)
 
 find_package(OpenCV REQUIRED)
 find_package(box2d REQUIRED)
+find_package(Torch REQUIRED)
 pkg_check_modules(TURBOJPEG REQUIRED libturbojpeg)
 pkg_check_modules(LIBCAMERA REQUIRED IMPORTED_TARGET libcamera)
+
+message(STATUS "Libtorch version: ${Torch_VERSION}")
+message(STATUS "Libtorch include path: ${TORCH_INCLUDE_DIRS}")
 
 include_directories(
         ${CMAKE_SOURCE_DIR}
         ${TURBOJPEG_INCLUDE_DIRS}
         ${LIBCAMERA_INCLUDE_DIRS}
         ${OPENCV_INCLUDE_DIRS}
+        ${TORCH_INCLUDE_DIRS}
 )
 
 add_library(brat ${SRC} ${HEAD})
@@ -28,6 +33,8 @@ target_link_libraries(brat box2d ${OpenCV_LIBS} pthread)
 target_link_libraries(brat PkgConfig::LIBCAMERA)
 target_link_libraries(brat cam2opencv)
 target_link_libraries(brat ${TURBOJPEG_LINK_LIBRARIES})
+target_link_libraries(brat ${TORCH_LIBRARIES})
+
 
 message("box2d installed ${BOX2D_LIBS}")
 

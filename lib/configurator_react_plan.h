@@ -1,11 +1,12 @@
 #pragma once
 
+#include "actor_critic_td0.h"
 #include "configurator.h"
 
 class AvoidancePlanningConfigurator : public BaseConfigurator
 {
   public:
-  /**
+    /**
    * @brief Cognitive map
    * A sequence of tasks which have terminated. It's all included in the termination message.
    */
@@ -82,4 +83,5 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     int maxTasks = 0xfffffff;
     int nTasks = 1;
     int maxDepth = 5;
+    ActorCriticTD0 policy;
 };
