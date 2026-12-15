@@ -59,6 +59,7 @@ bool AbstractTask::CloseObjectDetector::ReportFixture (b2Fixture *fixture)
     // Calculate relative angle (-PI to +PI). 0 is dead ahead.
     const float relativeThreatAngle = b2Atan2 (localDelta.y, localDelta.x);
 
+    // Can we see it?
     if (fabs (relativeThreatAngle) > maxDetectionAngle)
     {
         bratlogger.log (
@@ -66,6 +67,9 @@ bool AbstractTask::CloseObjectDetector::ReportFixture (b2Fixture *fixture)
             relativeThreatAngle, maxDetectionAngle);
         return true;
     }
+
+    // Saving the rel coordinates for our adaptive avoider
+    threats.threatCoords.push_back(localDelta);
 
     if (relativeThreatAngle > 0)
         threats.nLeft++;

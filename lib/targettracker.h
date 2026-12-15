@@ -1,6 +1,7 @@
 #pragma once
 
 #include "lib/robot.h"
+#include <cmath>
 #include <optional>
 
 /**
@@ -12,7 +13,7 @@ class TargetTrackerInterface
 {
   public:
     TargetTrackerInterface () = default;
-    virtual ~TargetTrackerInterface() = default;
+    virtual ~TargetTrackerInterface () = default;
 
     /**
      * @brief Event: new target detected
@@ -34,7 +35,9 @@ class TargetTrackerInterface
      * @param world The box2d World generated from the LIDAR scan.
      * @param robot The location of the robot in the world.
      */
-    virtual void onLIDARworld (const std::shared_ptr<b2World> world, const Robot &robot) = 0;
+    virtual void onLIDARworld (const std::shared_ptr<b2World> world,
+                               const Robot &robot)
+        = 0;
 
     /**
      * @brief Get the estimated Angle of the target.
@@ -52,14 +55,32 @@ class TargetTrackerInterface
      *     }
      * @return The derived class wrapped in std::shared_ptr<TargetTrackerInterface> 
      */
-    virtual std::shared_ptr<TargetTrackerInterface> clone() const = 0;
+    virtual std::shared_ptr<TargetTrackerInterface> clone () const = 0;
 
   protected:
-   /**
+    /**
     * @brief The current estimated target angle
     * Needs to be updated by the derived classes.
     */
     std::optional<float> targetAngle;
+
+    /**
+     * Keeps angle between -pi and +pi.
+     * @param angle The angle to be corrected.
+     */
+    static const float keepAngleSymmetric (float angle)
+    {
+        const float twopi = 2.0f * M_PI;
+        while (angle > M_PI)
+        {
+            angle -= twopi;
+        }
+        while (angle < -M_PI)
+        {
+            angle += twopi;
+        }
+        return angle;
+    }
 };
 
 // Note the simple target tracker just using the gyro is implemented in task.h

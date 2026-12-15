@@ -6,12 +6,14 @@
 #include "targettracker.h"
 #include <box2d/b2_body.h>
 #include <box2d/b2_fixture.h>
+#include <box2d/b2_math.h>
 #include <box2d/b2_world.h>
 #include <box2d/b2_world_callbacks.h>
 #include <functional>
 #include <memory>
 #include <optional>
 #include <unistd.h>
+#include <vector>
 
 /**
  * @brief Target tracker using the gyro to correct the target angle
@@ -37,7 +39,7 @@ class SimpleTargetTracker : public TargetTrackerInterface
     {
         if (targetAngle)
         {
-            targetAngle = targetAngle.value () - dphi;
+            targetAngle = keepAngleSymmetric(targetAngle.value () - dphi);
         }
     }
 
@@ -299,6 +301,7 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
     {
         int nLeft = 0;
         int nRight = 0;
+        std::vector<b2Vec2> threatCoords;
         /**
          * @brief Returns if there are any threats either to the left or right.
          * 
