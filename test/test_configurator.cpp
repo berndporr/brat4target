@@ -1,4 +1,5 @@
-#include "configurator.h"
+#include "configurator_react_plan.h"
+#include "configurator_reactive.h"
 #include "const.h"
 #include "task.h"
 #include "worldbuilder.h"
