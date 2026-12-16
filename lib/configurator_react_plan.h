@@ -1,7 +1,7 @@
 #pragma once
 
-#include "actor_critic_td0.h"
 #include "configurator.h"
+#include "tdlambda.h"
 
 class AvoidancePlanningConfigurator : public BaseConfigurator
 {
@@ -83,5 +83,5 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     int maxTasks = 0xfffffff;
     int nTasks = 1;
     int maxDepth = 5;
-    ActorCriticTD0 policy;
+    rl_avoider::RLObstacleAvoider online_avoider;
 };

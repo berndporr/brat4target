@@ -68,8 +68,8 @@ bool AbstractTask::CloseObjectDetector::ReportFixture (b2Fixture *fixture)
         return true;
     }
 
-    // Saving the rel coordinates for our adaptive avoider
-    threats.threatCoords.push_back(localDelta);
+    // Saving in box2d world coordinates
+    threats.threatCoords.push_back(obstaclePos);
 
     if (relativeThreatAngle > 0)
         threats.nLeft++;
