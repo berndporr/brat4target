@@ -22,6 +22,62 @@ struct ActorCriticImpl : torch::nn::Module {
         log_std    = register_parameter("log_std", torch::full({1, 1}, -1.2f));
     }
 
+    struct ActorCriticImpl : torch::nn::Module {
+    torch::nn::Linear point_fc1{nullptr}, point_fc2{nullptr};
+    torch::nn::Linear actor_fc{nullptr}, actor_mean{nullptr};
+    torch::nn::Linear critic_fc{nullptr}, critic_val{nullptr};
+    torch::Tensor log_std;
+
+    ActorCriticImpl() {
+        point_fc1  = register_module("point_fc1",  torch::nn::Linear(2, 32));
+        point_fc2  = register_module("point_fc2",  torch::nn::Linear(32, 64));
+
+        actor_fc   = register_module("actor_fc",   torch::nn::Linear(64 + 4, 64));
+        actor_mean = register_module("actor_mean", torch::nn::Linear(64, 1));
+
+        critic_fc  = register_module("critic_fc",  torch::nn::Linear(64 + 4, 64));
+        critic_val = register_module("critic_val", torch::nn::Linear(64, 1));
+
+        log_std    = register_parameter("log_std", torch::full({1, 1}, -1.2f));
+
+        prewire_reflex_weights();
+    }
+
+    void prewire_reflex_weights() {
+        torch::NoGradGuard no_grad;
+
+        // 1. Initialize all layers with small noise so unused neurons remain plastic for RL
+        for (auto& p : parameters()) {
+            torch::nn::init::normal_(p, 0.0, 0.03);
+        }
+        log_std.fill_(-1.2f);
+
+        // 2. point_fc1: [32, 2] -> Input is tanh([x/3, y/3])
+        // Neuron 0: fires strongly when obstacle is on LEFT (+x) and CLOSE (+y small)
+        // Neuron 1: fires strongly when obstacle is on RIGHT (-x) and CLOSE (+y small)
+        point_fc1->weight.index_put_({0, 0},  2.5f); // +x (left)
+        point_fc1->weight.index_put_({0, 1}, -1.5f); // closer y -> higher activation
+        point_fc1->bias.index_put_({0},       0.2f);
+
+        point_fc1->weight.index_put_({1, 0}, -2.5f); // -x (right)
+        point_fc1->weight.index_put_({1, 1}, -1.5f); // closer y -> higher activation
+        point_fc1->bias.index_put_({1},       0.2f);
+
+        // 3. point_fc2: [64, 32] -> Pass through strongest left (0) and right (1) threats to max-pool
+        point_fc2->weight.index_put_({0, 0}, 2.0f);
+        point_fc2->weight.index_put_({1, 1}, 2.0f);
+
+        // 4. actor_fc: [64, 68] -> Combine pooled[0..63] + norm_state[64..67]
+        // Neuron 0 computes net lateral threat: (Left Threat - Right Threat) + gentle goal heading pull
+        actor_fc->weight.index_put_({0, 0},   1.5f);  // Left obstacle threat
+        actor_fc->weight.index_put_({0, 1},  -1.5f);  // Right obstacle threat
+        actor_fc->weight.index_put_({0, 64},  0.8f);  // state[0]: heading_error_rad / pi
+
+        // 5. actor_mean: [1, 64] -> Invert net threat so Left Threat (+1) -> Steer Right (-1)
+        actor_mean->weight.index_put_({0, 0}, -1.2f);
+        actor_mean->bias.index_put_({0},       0.0f);
+    }
+
     torch::Tensor normalize_state(const torch::Tensor& state_t) {
         auto s = state_t.clone();
         s.index_put_({0, 0}, s.index({0, 0}) / static_cast<float>(M_PI));
@@ -56,8 +112,6 @@ struct ActorCriticImpl : torch::nn::Module {
     }
 };
 TORCH_MODULE(ActorCritic);
-
-
 
 class Pi5TDLambdaObstacleAvoider {
 public:
@@ -224,8 +278,36 @@ private:
         }
     }
 
-    // [Include compute_heuristic_steer, warmstart_behavioral_cloning, 
-    //  compute_inflated_clearance, and compute_reward from previous snippet]
+    float compute_reward(
+        const std::vector<Cluster2D>& clusters,
+        float heading_err_rad,
+        float forward_speed_mps,
+        bool hard_crash,
+        bool trap_detected
+	) {
+        if (hard_crash) return -15.0f;
+        if (trap_detected) return -10.0f;
+	
+        // Find closest cluster distance
+        float min_dist = 10.0f;
+        for (const auto& c : clusters) {
+            float d = std::hypot(c.x, c.y);
+            if (d < min_dist) min_dist = d;
+        }
+	
+        // Progress toward goal + speed incentive
+        float heading_reward = std::cos(heading_err_rad) * 0.5f;
+        float speed_reward = forward_speed_mps * 0.2f;
+	
+        // Smooth proximity penalty when closer than 1.5m
+	
+	float clearance_penalty = (min_dist < 1.5f) ? -1.5f * (1.5f - min_dist) : 0.0f;
+	
+        // Penalize jerky steering changes
+        float steer_penalty = -0.05f * std::abs(prev_action_.item<float>());
+	
+        return heading_reward + speed_reward + clearance_penalty + steer_penalty;
+    }
 
     float max_steer_rad_;
     bool inference_only_;
