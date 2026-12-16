@@ -30,20 +30,21 @@ int main() {
     rl_avoider::RLObstacleAvoider online_avoider(/*max_steer_rad=*/0.5236f, /*inference_only=*/false);
 
     auto t0 = std::chrono::steady_clock::now();
-    for (int step = 0; step < 20; ++step) {
+    for (int step = 0; step < 30; ++step) {
         bool crash   = (step == 15);
-        float x_dist = std::max(0.1f, 1.5f - step * 0.1f); // obstacle approaching along +x forward
+        float x_dist = std::max(0.2,fabs(1.5f - step * 0.1f)); // obstacle approaching along +x forward
+        float y_dist = 15*0.1f - step * 0.1f; // obstacle approaching along +x forward, left
 
-        std::vector<Cluster2D> obs = {{x_dist, 0.20f}}; // slightly left (+y = +0.20m)
+        std::vector<Cluster2D> obs = {{x_dist, y_dist}}; // slightly left (+y = +0.20m)
         torch::Tensor obs_t = torch::tensor({{{x_dist, 0.20f}}});
 
         float steer = online_avoider.on_lidar_clusters_callback(obs, obs_t, state, 0.0f, 0.5f, crash, false);
-        std::cout << "Step " << std::setw(2) << step << " | obs_x=" << x_dist << "m | steer=" << steer
+        std::cout << "Step " << std::setw(2) << step << " | obs_=" << x_dist << "," << y_dist << "m | steer=" << steer
                   << (crash ? " [CRASH -> Traces Reset]" : "") << "\n";
     }
     auto t1 = std::chrono::steady_clock::now();
 
-    double avg_ms = std::chrono::duration<double, std::milli>(t1 - t0).count() / 20.0;
+    double avg_ms = std::chrono::duration<double, std::milli>(t1 - t0).count() / 30.0;
     std::cout << "\nAvg tick time: " << avg_ms << " ms (10Hz budget: 100.000 ms)\n";
 
     return 0;
