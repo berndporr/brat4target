@@ -19,6 +19,6 @@ include_directories(${TORCH_INCLUDE_DIRS})
 
 include(GNUInstallDirs)
 
-add_executable(train_avoidance main3.cpp)
+add_executable(train_avoidance main4.cpp)
 target_link_libraries(train_avoidance "${TORCH_LIBRARIES}")
 
