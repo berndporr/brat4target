@@ -1,0 +1,2587 @@
+1269.557000	dphi	-0.000000<<<VAR
+1345.722000	dphi	0.000049<<<VAR
+1421.932000	dphi	-0.000000<<<VAR
+1498.074000	dphi	0.000049<<<VAR
+1574.248000	dphi	0.000049<<<VAR
+1650.423000	dphi	0.000049<<<VAR
+1726.604000	dphi	0.000049<<<VAR
+1802.775000	dphi	-0.000000<<<VAR
+1878.953000	dphi	-0.000000<<<VAR
+1955.178000	dphi	-0.000000<<<VAR
+2015.100000	emitTwoWheeledEvent: l=0.000000, r=0.000000, linearSpeed=0.000000, angularVel=0.000000, maxAngVel=0.000000
+2015.189000	Motor out: 0.000000,0.000000
+2015.194000	onStart: Waiting4TargetTask
+2032.778000	dphi	-0.000000<<<VAR
+2107.541000	dphi	-0.000293<<<VAR
+2183.717000	dphi	-0.000538<<<VAR
+2259.940000	dphi	-0.000391<<<VAR
+2306.706000	Target detected:0.961102,0.537875
+2306.728000	Reactive: onTaskTerminated
+2306.731000	ReactiveConfigurator: Target detected. We are targeting.
+2306.736000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+2306.834000	Motor out: 0.500000,0.500000
+2306.838000	onStart: TargetTask
+2306.841000	targetPhi	0.537875<<<VAR
+2336.178000	targetTrackerAngle	0.538314<<<VAR
+2336.199000	Setting angular vel to: 0.807472.
+2336.203000	emitTwoWheeledEvent: l=0.146731, r=0.853269, linearSpeed=0.080000, angularVel=0.807472, maxAngVel=1.142857
+2336.306000	Motor out: 0.146731,0.853269
+2336.311000	angularVelocity	0.807472<<<VAR
+2336.314000	dphi	-0.000440<<<VAR
+2406.121000	Target detected:0.969083,0.538846
+2406.146000	targetDistance	0.969083<<<VAR
+2406.150000	targetTrackerAngle	0.538846<<<VAR
+2406.152000	Setting angular vel to: 0.808269.
+2406.155000	emitTwoWheeledEvent: l=0.146382, r=0.853618, linearSpeed=0.080000, angularVel=0.808269, maxAngVel=1.142857
+2406.247000	Motor out: 0.146382,0.853618
+2406.251000	angularVelocity	0.808269<<<VAR
+2406.254000	targetPhi	0.538846<<<VAR
+2412.215000	targetTrackerAngle	0.533324<<<VAR
+2412.224000	Setting angular vel to: 0.799986.
+2412.226000	emitTwoWheeledEvent: l=0.150006, r=0.849994, linearSpeed=0.080000, angularVel=0.799986, maxAngVel=1.142857
+2412.279000	Motor out: 0.150006,0.849994
+2412.283000	angularVelocity	0.799986<<<VAR
+2412.285000	dphi	0.005522<<<VAR
+2488.397000	targetTrackerAngle	0.494522<<<VAR
+2488.417000	Setting angular vel to: 0.741783.
+2488.420000	emitTwoWheeledEvent: l=0.175470, r=0.824530, linearSpeed=0.080000, angularVel=0.741783, maxAngVel=1.142857
+2488.504000	Motor out: 0.175470,0.824530
+2488.508000	angularVelocity	0.741783<<<VAR
+2488.510000	dphi	0.038802<<<VAR
+2505.363000	Targetloc: Contour discarded.
+2564.593000	targetTrackerAngle	0.442671<<<VAR
+2564.614000	Setting angular vel to: 0.664007.
+2564.617000	emitTwoWheeledEvent: l=0.209497, r=0.790503, linearSpeed=0.080000, angularVel=0.664007, maxAngVel=1.142857
+2564.706000	Motor out: 0.209497,0.790503
+2564.710000	angularVelocity	0.664007<<<VAR
+2564.712000	dphi	0.051850<<<VAR
+2605.798000	Targetloc: Contour discarded.
+2640.763000	targetTrackerAngle	0.403527<<<VAR
+2640.782000	Setting angular vel to: 0.605291.
+2640.785000	emitTwoWheeledEvent: l=0.235185, r=0.764815, linearSpeed=0.080000, angularVel=0.605291, maxAngVel=1.142857
+2640.867000	Motor out: 0.235185,0.764815
+2640.871000	angularVelocity	0.605291<<<VAR
+2640.874000	dphi	0.039144<<<VAR
+2705.475000	Targetloc: Contour discarded.
+2716.925000	targetTrackerAngle	0.358568<<<VAR
+2716.934000	Setting angular vel to: 0.537851.
+2716.937000	emitTwoWheeledEvent: l=0.264690, r=0.735310, linearSpeed=0.080000, angularVel=0.537851, maxAngVel=1.142857
+2717.009000	Motor out: 0.264690,0.735310
+2717.013000	angularVelocity	0.537851<<<VAR
+2717.015000	dphi	0.044960<<<VAR
+2793.124000	targetTrackerAngle	0.317029<<<VAR
+2793.162000	Setting angular vel to: 0.475543.
+2793.165000	emitTwoWheeledEvent: l=0.291950, r=0.708050, linearSpeed=0.080000, angularVel=0.475543, maxAngVel=1.142857
+2793.290000	Motor out: 0.291950,0.708050
+2793.294000	angularVelocity	0.475543<<<VAR
+2793.297000	dphi	0.041539<<<VAR
+2809.137000	Targetloc: Contour discarded.
+2869.289000	targetTrackerAngle	0.284091<<<VAR
+2869.309000	Setting angular vel to: 0.426136.
+2869.312000	emitTwoWheeledEvent: l=0.313565, r=0.686435, linearSpeed=0.080000, angularVel=0.426136, maxAngVel=1.142857
+2869.399000	Motor out: 0.313565,0.686435
+2869.403000	angularVelocity	0.426136<<<VAR
+2869.405000	dphi	0.032938<<<VAR
+2906.005000	Targetloc: Contour discarded.
+2945.469000	targetTrackerAngle	0.262784<<<VAR
+2945.488000	Setting angular vel to: 0.394176.
+2945.491000	emitTwoWheeledEvent: l=0.327548, r=0.672452, linearSpeed=0.080000, angularVel=0.394176, maxAngVel=1.142857
+2945.576000	Motor out: 0.327548,0.672452
+2945.580000	angularVelocity	0.394176<<<VAR
+2945.582000	dphi	0.021307<<<VAR
+3006.255000	Targetloc: Contour discarded.
+3021.591000	targetTrackerAngle	0.235222<<<VAR
+3021.600000	Setting angular vel to: 0.352832.
+3021.603000	emitTwoWheeledEvent: l=0.345636, r=0.654364, linearSpeed=0.080000, angularVel=0.352832, maxAngVel=1.142857
+3021.668000	Motor out: 0.345636,0.654364
+3021.671000	angularVelocity	0.352832<<<VAR
+3021.674000	dphi	0.027562<<<VAR
+3097.829000	targetTrackerAngle	0.216114<<<VAR
+3097.849000	Setting angular vel to: 0.324171.
+3097.852000	emitTwoWheeledEvent: l=0.358175, r=0.641825, linearSpeed=0.080000, angularVel=0.324171, maxAngVel=1.142857
+3097.934000	Motor out: 0.358175,0.641825
+3097.938000	angularVelocity	0.324171<<<VAR
+3097.940000	dphi	0.019108<<<VAR
+3106.248000	Targetloc: Contour discarded.
+3174.025000	targetTrackerAngle	0.193292<<<VAR
+3174.048000	Setting angular vel to: 0.289938.
+3174.051000	emitTwoWheeledEvent: l=0.373152, r=0.626848, linearSpeed=0.080000, angularVel=0.289938, maxAngVel=1.142857
+3174.150000	Motor out: 0.373152,0.626848
+3174.154000	angularVelocity	0.289938<<<VAR
+3174.156000	dphi	0.022822<<<VAR
+3205.821000	Targetloc: Contour discarded.
+3250.190000	targetTrackerAngle	0.177800<<<VAR
+3250.214000	Setting angular vel to: 0.266700.
+3250.217000	emitTwoWheeledEvent: l=0.383319, r=0.616681, linearSpeed=0.080000, angularVel=0.266700, maxAngVel=1.142857
+3250.314000	Motor out: 0.383319,0.616681
+3250.319000	angularVelocity	0.266700<<<VAR
+3250.321000	dphi	0.015492<<<VAR
+3306.359000	Targetloc: Contour discarded.
+3326.310000	targetTrackerAngle	0.160696<<<VAR
+3326.321000	Setting angular vel to: 0.241044.
+3326.324000	emitTwoWheeledEvent: l=0.394543, r=0.605457, linearSpeed=0.080000, angularVel=0.241044, maxAngVel=1.142857
+3326.409000	Motor out: 0.394543,0.605457
+3326.413000	angularVelocity	0.241044<<<VAR
+3326.415000	dphi	0.017104<<<VAR
+3402.515000	targetTrackerAngle	0.146866<<<VAR
+3402.536000	Setting angular vel to: 0.220299.
+3402.539000	emitTwoWheeledEvent: l=0.403619, r=0.596381, linearSpeed=0.080000, angularVel=0.220299, maxAngVel=1.142857
+3402.619000	Motor out: 0.403619,0.596381
+3402.623000	angularVelocity	0.220299<<<VAR
+3402.625000	dphi	0.013830<<<VAR
+3406.393000	Targetloc: Contour discarded.
+3478.705000	targetTrackerAngle	0.137385<<<VAR
+3478.726000	Setting angular vel to: 0.206078.
+3478.730000	emitTwoWheeledEvent: l=0.409841, r=0.590159, linearSpeed=0.080000, angularVel=0.206078, maxAngVel=1.142857
+3478.814000	Motor out: 0.409841,0.590159
+3478.818000	angularVelocity	0.206078<<<VAR
+3478.820000	dphi	0.009481<<<VAR
+3506.072000	Targetloc: Contour discarded.
+3554.850000	targetTrackerAngle	0.125608<<<VAR
+3554.871000	Setting angular vel to: 0.188412.
+3554.874000	emitTwoWheeledEvent: l=0.417570, r=0.582430, linearSpeed=0.080000, angularVel=0.188412, maxAngVel=1.142857
+3554.957000	Motor out: 0.417570,0.582430
+3554.961000	angularVelocity	0.188412<<<VAR
+3554.964000	dphi	0.011777<<<VAR
+3606.543000	Targetloc: Contour discarded.
+3632.762000	targetTrackerAngle	0.112364<<<VAR
+3632.780000	Setting angular vel to: 0.168547.
+3632.783000	emitTwoWheeledEvent: l=0.426261, r=0.573739, linearSpeed=0.080000, angularVel=0.168547, maxAngVel=1.142857
+3632.859000	Motor out: 0.426261,0.573739
+3632.863000	angularVelocity	0.168547<<<VAR
+3632.866000	dphi	0.013244<<<VAR
+3706.100000	Targetloc: Contour discarded.
+3707.220000	targetTrackerAngle	0.102102<<<VAR
+3707.231000	Setting angular vel to: 0.153153.
+3707.233000	emitTwoWheeledEvent: l=0.432996, r=0.567004, linearSpeed=0.080000, angularVel=0.153153, maxAngVel=1.142857
+3707.307000	Motor out: 0.432996,0.567004
+3707.311000	angularVelocity	0.153153<<<VAR
+3707.313000	dphi	0.010263<<<VAR
+3783.415000	targetTrackerAngle	0.096824<<<VAR
+3783.436000	Setting angular vel to: 0.145236.
+3783.439000	emitTwoWheeledEvent: l=0.436459, r=0.563541, linearSpeed=0.080000, angularVel=0.145236, maxAngVel=1.142857
+3783.543000	Motor out: 0.436459,0.563541
+3783.548000	angularVelocity	0.145236<<<VAR
+3783.550000	dphi	0.005278<<<VAR
+3809.591000	Targetloc: Contour discarded.
+3859.570000	targetTrackerAngle	0.092475<<<VAR
+3859.601000	Setting angular vel to: 0.138712.
+3859.604000	emitTwoWheeledEvent: l=0.439314, r=0.560686, linearSpeed=0.080000, angularVel=0.138712, maxAngVel=1.142857
+3859.725000	Motor out: 0.439314,0.560686
+3859.730000	angularVelocity	0.138712<<<VAR
+3859.732000	dphi	0.004349<<<VAR
+3935.734000	targetTrackerAngle	0.087979<<<VAR
+3935.753000	Setting angular vel to: 0.131968.
+3935.756000	emitTwoWheeledEvent: l=0.442264, r=0.557736, linearSpeed=0.080000, angularVel=0.131968, maxAngVel=1.142857
+3935.833000	Motor out: 0.442264,0.557736
+3935.837000	angularVelocity	0.131968<<<VAR
+3935.840000	dphi	0.004496<<<VAR
+4011.925000	targetTrackerAngle	0.086464<<<VAR
+4011.950000	Setting angular vel to: 0.129696.
+4011.953000	emitTwoWheeledEvent: l=0.443258, r=0.556742, linearSpeed=0.080000, angularVel=0.129696, maxAngVel=1.142857
+4012.037000	Motor out: 0.443258,0.556742
+4012.041000	angularVelocity	0.129696<<<VAR
+4012.044000	dphi	0.001515<<<VAR
+4039.776000	Targetloc: Contour discarded.
+4088.149000	targetTrackerAngle	0.082554<<<VAR
+4088.172000	Setting angular vel to: 0.123831.
+4088.175000	emitTwoWheeledEvent: l=0.445824, r=0.554176, linearSpeed=0.080000, angularVel=0.123831, maxAngVel=1.142857
+4088.264000	Motor out: 0.445824,0.554176
+4088.268000	angularVelocity	0.123831<<<VAR
+4088.270000	dphi	0.003910<<<VAR
+4140.458000	Target detected:1.034730,0.010697
+4140.479000	targetDistance	1.034730<<<VAR
+4140.483000	targetTrackerAngle	0.010697<<<VAR
+4140.486000	Setting angular vel to: 0.016045.
+4140.489000	emitTwoWheeledEvent: l=0.492980, r=0.507020, linearSpeed=0.080000, angularVel=0.016045, maxAngVel=1.142857
+4140.585000	Motor out: 0.492980,0.507020
+4140.589000	angularVelocity	0.016045<<<VAR
+4140.592000	targetPhi	0.010697<<<VAR
+4151.760000	nWorld = 0
+4151.781000	distancePred	1.024904<<<VAR
+4151.785000	Running: AbstractTask::CloseObjectDetector::detect.
+4151.789000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4151.792000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.821843, bodyflag=0
+4151.795000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4151.797000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4151.799000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.327754, bodyflag=0
+4151.802000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4151.804000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.323110, bodyflag=0
+4166.283000	targetTrackerAngle	0.008449<<<VAR
+4166.302000	Setting angular vel to: 0.012673.
+4166.305000	emitTwoWheeledEvent: l=0.494456, r=0.505544, linearSpeed=0.080000, angularVel=0.012673, maxAngVel=1.142857
+4166.390000	Motor out: 0.494456,0.505544
+4166.394000	angularVelocity	0.012673<<<VAR
+4166.397000	dphi	0.002248<<<VAR
+4222.140000	nWorld = 1
+4222.167000	distancePred	1.025038<<<VAR
+4222.171000	Running: AbstractTask::CloseObjectDetector::detect.
+4222.174000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4222.177000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.319634, bodyflag=0
+4222.180000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4222.183000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.313847, bodyflag=0
+4222.185000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4222.187000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4222.189000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.802657, bodyflag=0
+4240.452000	targetTrackerAngle	0.006445<<<VAR
+4240.470000	Setting angular vel to: 0.009668.
+4240.473000	emitTwoWheeledEvent: l=0.495770, r=0.504230, linearSpeed=0.080000, angularVel=0.009668, maxAngVel=1.142857
+4240.552000	Motor out: 0.495770,0.504230
+4240.556000	angularVelocity	0.009668<<<VAR
+4240.559000	dphi	0.002004<<<VAR
+4241.436000	Target detected:1.025479,0.006062
+4241.448000	targetDistance	1.025479<<<VAR
+4241.451000	targetTrackerAngle	0.006062<<<VAR
+4241.453000	Setting angular vel to: 0.009093.
+4241.456000	emitTwoWheeledEvent: l=0.496022, r=0.503978, linearSpeed=0.080000, angularVel=0.009093, maxAngVel=1.142857
+4241.527000	Motor out: 0.496022,0.503978
+4241.530000	angularVelocity	0.009093<<<VAR
+4241.533000	targetPhi	0.006062<<<VAR
+4300.884000	nWorld = 2
+4300.908000	distancePred	1.025543<<<VAR
+4300.911000	Running: AbstractTask::CloseObjectDetector::detect.
+4300.915000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4300.918000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.814709, bodyflag=0
+4300.921000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4300.923000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4300.925000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.315087, bodyflag=0
+4300.927000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4300.929000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304631, bodyflag=0
+4316.661000	targetTrackerAngle	0.010020<<<VAR
+4316.674000	Setting angular vel to: 0.015030.
+4316.677000	emitTwoWheeledEvent: l=0.493424, r=0.506576, linearSpeed=0.080000, angularVel=0.015030, maxAngVel=1.142857
+4316.761000	Motor out: 0.493424,0.506576
+4316.765000	angularVelocity	0.015030<<<VAR
+4316.767000	dphi	-0.003958<<<VAR
+4340.870000	Target detected:1.006258,0.006869
+4340.890000	targetDistance	1.006258<<<VAR
+4340.894000	targetTrackerAngle	0.006869<<<VAR
+4340.896000	Setting angular vel to: 0.010304.
+4340.899000	emitTwoWheeledEvent: l=0.495492, r=0.504508, linearSpeed=0.080000, angularVel=0.010304, maxAngVel=1.142857
+4340.985000	Motor out: 0.495492,0.504508
+4340.989000	angularVelocity	0.010304<<<VAR
+4340.991000	targetPhi	0.006869<<<VAR
+4371.496000	nWorld = 3
+4371.520000	distancePred	1.008929<<<VAR
+4371.524000	Running: AbstractTask::CloseObjectDetector::detect.
+4371.527000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4371.529000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.309198, bodyflag=0
+4371.533000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4371.534000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304631, bodyflag=0
+4371.537000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4371.539000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4371.541000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.810701, bodyflag=0
+4392.841000	targetTrackerAngle	0.011316<<<VAR
+4392.869000	Setting angular vel to: 0.016974.
+4392.873000	emitTwoWheeledEvent: l=0.492574, r=0.507426, linearSpeed=0.080000, angularVel=0.016974, maxAngVel=1.142857
+4392.993000	Motor out: 0.492574,0.507426
+4392.999000	angularVelocity	0.016974<<<VAR
+4393.001000	dphi	-0.004447<<<VAR
+4441.042000	Target detected:1.001437,0.015976
+4441.063000	targetDistance	1.001437<<<VAR
+4441.066000	targetTrackerAngle	0.015976<<<VAR
+4441.069000	Setting angular vel to: 0.023964.
+4441.072000	emitTwoWheeledEvent: l=0.489516, r=0.510484, linearSpeed=0.080000, angularVel=0.023964, maxAngVel=1.142857
+4441.185000	Motor out: 0.489516,0.510484
+4441.190000	angularVelocity	0.023964<<<VAR
+4441.193000	targetPhi	0.015976<<<VAR
+4442.168000	nWorld = 4
+4442.181000	distancePred	1.002469<<<VAR
+4442.185000	Running: AbstractTask::CloseObjectDetector::detect.
+4442.188000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4442.190000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4442.192000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304631, bodyflag=0
+4442.196000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4442.198000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.814431, bodyflag=0
+4442.200000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4442.202000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304902, bodyflag=0
+4442.216000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4442.218000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.295466, bodyflag=0
+4469.023000	targetTrackerAngle	0.019788<<<VAR
+4469.055000	Setting angular vel to: 0.029681.
+4469.058000	emitTwoWheeledEvent: l=0.487014, r=0.512986, linearSpeed=0.080000, angularVel=0.029681, maxAngVel=1.142857
+4469.217000	Motor out: 0.487014,0.512986
+4469.223000	angularVelocity	0.029681<<<VAR
+4469.226000	dphi	-0.003812<<<VAR
+4520.688000	nWorld = 5
+4520.717000	distancePred	1.001595<<<VAR
+4520.721000	Running: AbstractTask::CloseObjectDetector::detect.
+4520.724000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4520.727000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.298105, bodyflag=0
+4520.730000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4520.732000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.295466, bodyflag=0
+4520.735000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4520.737000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4520.739000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.812071, bodyflag=0
+4541.117000	Target detected:0.976054,0.022249
+4541.141000	targetDistance	0.976054<<<VAR
+4541.144000	targetTrackerAngle	0.022249<<<VAR
+4541.147000	Setting angular vel to: 0.033374.
+4541.150000	emitTwoWheeledEvent: l=0.485399, r=0.514601, linearSpeed=0.080000, angularVel=0.033374, maxAngVel=1.142857
+4541.243000	Motor out: 0.485399,0.514601
+4541.247000	angularVelocity	0.033374<<<VAR
+4541.249000	targetPhi	0.022249<<<VAR
+4545.139000	targetTrackerAngle	0.018242<<<VAR
+4545.147000	Setting angular vel to: 0.027363.
+4545.149000	emitTwoWheeledEvent: l=0.488029, r=0.511971, linearSpeed=0.080000, angularVel=0.027363, maxAngVel=1.142857
+4545.201000	Motor out: 0.488029,0.511971
+4545.204000	angularVelocity	0.027363<<<VAR
+4545.207000	dphi	0.004007<<<VAR
+4591.576000	nWorld = 6
+4591.606000	distancePred	0.978652<<<VAR
+4591.611000	Running: AbstractTask::CloseObjectDetector::detect.
+4591.614000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4591.617000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.295535, bodyflag=0
+4591.620000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4591.622000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.286356, bodyflag=0
+4591.625000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4591.627000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4591.629000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.818254, bodyflag=0
+4621.340000	targetTrackerAngle	0.011938<<<VAR
+4621.360000	Setting angular vel to: 0.017907.
+4621.363000	emitTwoWheeledEvent: l=0.492166, r=0.507834, linearSpeed=0.080000, angularVel=0.017907, maxAngVel=1.142857
+4621.452000	Motor out: 0.492166,0.507834
+4621.456000	angularVelocity	0.017907<<<VAR
+4621.458000	dphi	0.006304<<<VAR
+4643.277000	Targetloc: Contour discarded.
+4669.856000	nWorld = 7
+4669.882000	distancePred	0.976792<<<VAR
+4669.886000	Running: AbstractTask::CloseObjectDetector::detect.
+4669.890000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4669.892000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4669.895000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.804773, bodyflag=0
+4669.898000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4669.900000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.285890, bodyflag=0
+4669.903000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4669.905000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.277308, bodyflag=0
+4697.503000	targetTrackerAngle	0.007882<<<VAR
+4697.522000	Setting angular vel to: 0.011823.
+4697.525000	emitTwoWheeledEvent: l=0.494828, r=0.505172, linearSpeed=0.080000, angularVel=0.011823, maxAngVel=1.142857
+4697.610000	Motor out: 0.494828,0.505172
+4697.614000	angularVelocity	0.011823<<<VAR
+4697.617000	dphi	0.004056<<<VAR
+4742.547000	Target detected:0.978725,0.001759
+4742.569000	targetDistance	0.978725<<<VAR
+4742.573000	targetTrackerAngle	0.001759<<<VAR
+4742.576000	Setting angular vel to: 0.002638.
+4742.578000	emitTwoWheeledEvent: l=0.498846, r=0.501154, linearSpeed=0.080000, angularVel=0.002638, maxAngVel=1.142857
+4742.672000	Motor out: 0.498846,0.501154
+4742.676000	angularVelocity	0.002638<<<VAR
+4742.679000	targetPhi	0.001759<<<VAR
+4756.376000	nWorld = 8
+4756.390000	distancePred	0.977860<<<VAR
+4756.394000	Running: AbstractTask::CloseObjectDetector::detect.
+4756.397000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4756.399000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.281049, bodyflag=0
+4756.402000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4756.404000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.268328, bodyflag=0
+4756.407000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4756.409000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4756.411000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.788729, bodyflag=0
+4773.677000	targetTrackerAngle	0.005522<<<VAR
+4773.697000	Setting angular vel to: 0.008282.
+4773.700000	emitTwoWheeledEvent: l=0.496376, r=0.503624, linearSpeed=0.080000, angularVel=0.008282, maxAngVel=1.142857
+4773.782000	Motor out: 0.496376,0.503624
+4773.786000	angularVelocity	0.008282<<<VAR
+4773.789000	dphi	-0.003763<<<VAR
+4835.062000	nWorld = 9
+4835.086000	distancePred	0.976061<<<VAR
+4835.091000	Running: AbstractTask::CloseObjectDetector::detect.
+4835.094000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4835.096000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.277462, bodyflag=0
+4835.099000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4835.102000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.259422, bodyflag=0
+4835.104000	AbstractTask::CloseObjectDetector: We are close!
+4835.106000	AbstractTask::CloseObjectDetector: In field of view: detected!
+4835.109000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4835.111000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.799361, bodyflag=0
+4835.113000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4835.116000	Task terminating because of obstacle: l=0, r=1
+4835.119000	Reactive: onTaskTerminated
+4835.121000	ReactiveConfigurator: Obstacle detected: l=0, r=1
+4835.124000	ReactiveConfigurator: Avoidance to the LEFT b/c obstacle to the right.
+4835.128000	onStart: AvoidTask
+4849.906000	targetTrackerAngle	0.005913<<<VAR
+4849.921000	dphi	-0.000391<<<VAR
+4888.967000	Targetloc: Contour discarded.
+4926.040000	targetTrackerAngle	0.002687<<<VAR
+4926.077000	dphi	0.003225<<<VAR
+4929.346000	nWorld = 10
+4929.360000	Running: AbstractTask::CloseObjectDetector::detect.
+4929.364000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4929.367000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.784233, bodyflag=0
+4929.370000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4929.372000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4929.374000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.259422, bodyflag=0
+4929.376000	AbstractTask::CloseObjectDetector: We are close!
+4929.378000	AbstractTask::CloseObjectDetector: In field of view: detected!
+4929.381000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4929.383000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.271715, bodyflag=0
+4929.385000	AbstractTask::CloseObjectDetector: We are close!
+4929.388000	AbstractTask::CloseObjectDetector: In field of view: detected!
+4929.390000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+4929.392000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.250599, bodyflag=0
+4929.394000	AbstractTask::CloseObjectDetector: We are close!
+4929.396000	AbstractTask::CloseObjectDetector: In field of view: detected!
+4929.399000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+4929.402000	Setting angular vel to: 0.914286.
+4929.404000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+4929.500000	Motor out: 0.100000,0.900000
+4978.983000	Target detected:0.952981,0.002899
+4979.005000	targetTrackerAngle	0.002899<<<VAR
+4979.008000	targetPhi	0.002899<<<VAR
+5002.935000	targetTrackerAngle	-0.004872<<<VAR
+5002.954000	dphi	0.007770<<<VAR
+5015.758000	nWorld = 11
+5015.774000	Running: AbstractTask::CloseObjectDetector::detect.
+5015.778000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5015.780000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5015.782000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.265861, bodyflag=0
+5015.786000	AbstractTask::CloseObjectDetector: We are close!
+5015.788000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5015.790000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5015.792000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.250599, bodyflag=0
+5015.795000	AbstractTask::CloseObjectDetector: We are close!
+5015.797000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5015.799000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5015.801000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.784563, bodyflag=0
+5015.804000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5015.807000	Setting angular vel to: 0.914286.
+5015.809000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5015.893000	Motor out: 0.100000,0.900000
+5078.310000	Targetloc: Contour discarded.
+5078.376000	targetTrackerAngle	-0.033753<<<VAR
+5078.384000	dphi	0.028882<<<VAR
+5118.208000	nWorld = 12
+5118.231000	Running: AbstractTask::CloseObjectDetector::detect.
+5118.235000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5118.237000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.262162, bodyflag=0
+5118.242000	AbstractTask::CloseObjectDetector: We are close!
+5118.244000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5118.246000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5118.248000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.246982, bodyflag=0
+5118.251000	AbstractTask::CloseObjectDetector: We are close!
+5118.253000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5118.255000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5118.257000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.772311, bodyflag=0
+5118.260000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5118.262000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5118.265000	Setting angular vel to: 0.914286.
+5118.268000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5118.355000	Motor out: 0.100000,0.900000
+5154.527000	targetTrackerAngle	-0.092934<<<VAR
+5154.544000	dphi	0.059181<<<VAR
+5181.275000	Targetloc: Contour discarded.
+5212.612000	nWorld = 13
+5212.637000	Running: AbstractTask::CloseObjectDetector::detect.
+5212.641000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5212.644000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.715252, bodyflag=0
+5212.647000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5212.649000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5212.651000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.255399, bodyflag=0
+5212.654000	AbstractTask::CloseObjectDetector: We are close!
+5212.656000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5212.659000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5212.661000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.236008, bodyflag=0
+5212.663000	AbstractTask::CloseObjectDetector: We are close!
+5212.665000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5212.668000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5212.671000	Setting angular vel to: 0.914286.
+5212.674000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5212.763000	Motor out: 0.100000,0.900000
+5230.747000	targetTrackerAngle	-0.156611<<<VAR
+5230.765000	dphi	0.063677<<<VAR
+5277.669000	Targetloc: Contour discarded.
+5306.910000	targetTrackerAngle	-0.219896<<<VAR
+5306.930000	dphi	0.063286<<<VAR
+5314.674000	nWorld = 14
+5314.692000	Running: AbstractTask::CloseObjectDetector::detect.
+5314.697000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5314.699000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.252962, bodyflag=0
+5314.702000	AbstractTask::CloseObjectDetector: We are close!
+5314.705000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5314.707000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5314.709000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.240832, bodyflag=0
+5314.711000	AbstractTask::CloseObjectDetector: We are close!
+5314.713000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5314.715000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5314.717000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.240832, bodyflag=0
+5314.720000	AbstractTask::CloseObjectDetector: We are close!
+5314.722000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5314.724000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5314.726000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5314.728000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.684437, bodyflag=0
+5314.731000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5314.734000	Setting angular vel to: 0.914286.
+5314.736000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5314.825000	Motor out: 0.100000,0.900000
+5377.981000	Targetloc: Contour discarded.
+5383.090000	targetTrackerAngle	-0.281911<<<VAR
+5383.100000	dphi	0.062015<<<VAR
+5424.929000	nWorld = 15
+5424.953000	Running: AbstractTask::CloseObjectDetector::detect.
+5424.958000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5424.960000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5424.963000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.664502, bodyflag=0
+5424.966000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5424.968000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.246912, bodyflag=0
+5424.971000	AbstractTask::CloseObjectDetector: We are close!
+5424.974000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5424.976000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5424.978000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.226716, bodyflag=0
+5424.981000	AbstractTask::CloseObjectDetector: We are close!
+5424.983000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5424.985000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5424.988000	Setting angular vel to: 0.914286.
+5424.991000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5425.087000	Motor out: 0.100000,0.900000
+5459.245000	targetTrackerAngle	-0.340799<<<VAR
+5459.268000	dphi	0.058887<<<VAR
+5477.839000	Targetloc: Contour discarded.
+5526.879000	nWorld = 16
+5526.925000	Running: AbstractTask::CloseObjectDetector::detect.
+5526.930000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5526.933000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5526.935000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.222036, bodyflag=0
+5526.938000	AbstractTask::CloseObjectDetector: We are close!
+5526.941000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5526.943000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5526.946000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.652995, bodyflag=0
+5526.948000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5526.950000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.242508, bodyflag=0
+5526.953000	AbstractTask::CloseObjectDetector: We are close!
+5526.955000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5526.975000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5526.979000	Setting angular vel to: 0.914286.
+5526.982000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5527.122000	Motor out: 0.100000,0.900000
+5535.425000	targetTrackerAngle	-0.394213<<<VAR
+5535.435000	dphi	0.053414<<<VAR
+5578.179000	Targetloc: Contour discarded.
+5611.598000	targetTrackerAngle	-0.456032<<<VAR
+5611.617000	dphi	0.061820<<<VAR
+5636.998000	nWorld = 17
+5637.014000	Running: AbstractTask::CloseObjectDetector::detect.
+5637.018000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5637.020000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.237303, bodyflag=0
+5637.025000	AbstractTask::CloseObjectDetector: We are close!
+5637.027000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5637.029000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5637.031000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.219545, bodyflag=0
+5637.034000	AbstractTask::CloseObjectDetector: We are close!
+5637.036000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5637.038000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5637.040000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5637.043000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.647215, bodyflag=0
+5637.045000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5637.049000	Setting angular vel to: 0.914286.
+5637.051000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5637.138000	Motor out: 0.100000,0.900000
+5678.171000	Targetloc: Contour discarded.
+5687.744000	targetTrackerAngle	-0.519611<<<VAR
+5687.754000	dphi	0.063579<<<VAR
+5747.001000	nWorld = 18
+5747.027000	Running: AbstractTask::CloseObjectDetector::detect.
+5747.032000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5747.034000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.236255, bodyflag=0
+5747.037000	AbstractTask::CloseObjectDetector: We are close!
+5747.039000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5747.042000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5747.044000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.219317, bodyflag=0
+5747.046000	AbstractTask::CloseObjectDetector: We are close!
+5747.048000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5747.050000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5747.052000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5747.054000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.295296, bodyflag=0
+5747.057000	AbstractTask::CloseObjectDetector: We are close!
+5747.059000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5747.061000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5747.063000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.644701, bodyflag=0
+5747.066000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5747.069000	Setting angular vel to: 0.914286.
+5747.071000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5747.163000	Motor out: 0.100000,0.900000
+5763.956000	targetTrackerAngle	-0.583923<<<VAR
+5763.977000	dphi	0.064312<<<VAR
+5840.123000	targetTrackerAngle	-0.649554<<<VAR
+5840.143000	dphi	0.065631<<<VAR
+5849.011000	nWorld = 19
+5849.034000	Running: AbstractTask::CloseObjectDetector::detect.
+5849.038000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5849.041000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5849.043000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.241868, bodyflag=0
+5849.046000	AbstractTask::CloseObjectDetector: We are close!
+5849.049000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5849.051000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5849.053000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.644909, bodyflag=0
+5849.057000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5849.060000	Setting angular vel to: 0.914286.
+5849.062000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5849.151000	Motor out: 0.100000,0.900000
+5916.318000	targetTrackerAngle	-0.712693<<<VAR
+5916.339000	dphi	0.063139<<<VAR
+5959.047000	nWorld = 20
+5959.081000	Running: AbstractTask::CloseObjectDetector::detect.
+5959.087000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5959.089000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5959.091000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.648058, bodyflag=0
+5959.095000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+5959.097000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.241611, bodyflag=0
+5959.100000	AbstractTask::CloseObjectDetector: We are close!
+5959.102000	AbstractTask::CloseObjectDetector: In field of view: detected!
+5959.105000	====> avoid, dir=0, detrad=0.401625, ang vel = 0.914286
+
+5959.109000	Setting angular vel to: 0.914286.
+5959.111000	emitTwoWheeledEvent: l=0.100000, r=0.900000, linearSpeed=0.080000, angularVel=0.914286, maxAngVel=1.142857
+5959.244000	Motor out: 0.100000,0.900000
+5992.496000	targetTrackerAngle	-0.771581<<<VAR
+5992.521000	dphi	0.058887<<<VAR
+6061.082000	nWorld = 21
+6061.116000	Running: AbstractTask::CloseObjectDetector::detect.
+6061.121000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6061.124000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.726656, bodyflag=0
+6061.128000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6061.130000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6061.132000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.239668, bodyflag=0
+6061.134000	AbstractTask::CloseObjectDetector: We are close!
+6061.137000	AbstractTask::CloseObjectDetector: But out of sight: -1.655189 > 1.570796.
+6068.672000	targetTrackerAngle	-0.833156<<<VAR
+6068.685000	dphi	0.061575<<<VAR
+6144.861000	targetTrackerAngle	-0.894682<<<VAR
+6144.887000	dphi	0.061526<<<VAR
+6163.300000	nWorld = 22
+6163.316000	Running: AbstractTask::CloseObjectDetector::detect.
+6163.320000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6163.323000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6163.325000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.241908, bodyflag=0
+6163.328000	AbstractTask::CloseObjectDetector: We are close!
+6163.330000	AbstractTask::CloseObjectDetector: But out of sight: -1.758135 > 1.570796.
+6163.333000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6163.335000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.722527, bodyflag=0
+6220.986000	targetTrackerAngle	-0.956355<<<VAR
+6221.005000	dphi	0.061673<<<VAR
+6265.178000	nWorld = 23
+6265.198000	Running: AbstractTask::CloseObjectDetector::detect.
+6265.202000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6265.204000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6265.207000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.245839, bodyflag=0
+6265.210000	AbstractTask::CloseObjectDetector: We are close!
+6265.212000	AbstractTask::CloseObjectDetector: But out of sight: -1.851129 > 1.570796.
+6265.215000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6265.217000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.710175, bodyflag=0
+6299.580000	targetTrackerAngle	-1.017442<<<VAR
+6299.598000	dphi	0.061087<<<VAR
+6359.717000	nWorld = 24
+6359.748000	Running: AbstractTask::CloseObjectDetector::detect.
+6359.753000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6359.756000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6359.759000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.700506, bodyflag=0
+6359.764000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6359.766000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.250928, bodyflag=0
+6359.769000	AbstractTask::CloseObjectDetector: We are close!
+6359.771000	AbstractTask::CloseObjectDetector: But out of sight: -1.972025 > 1.570796.
+6373.365000	targetTrackerAngle	-1.082242<<<VAR
+6373.381000	dphi	0.064801<<<VAR
+6449.544000	targetTrackerAngle	-1.142254<<<VAR
+6449.565000	dphi	0.060011<<<VAR
+6461.671000	nWorld = 25
+6461.723000	Running: AbstractTask::CloseObjectDetector::detect.
+6461.730000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6461.733000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6461.736000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.256052, bodyflag=0
+6461.741000	AbstractTask::CloseObjectDetector: We are close!
+6461.744000	AbstractTask::CloseObjectDetector: But out of sight: -2.047544 > 1.570796.
+6461.747000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6461.749000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.693941, bodyflag=0
+6525.725000	targetTrackerAngle	-1.202607<<<VAR
+6525.755000	dphi	0.060353<<<VAR
+6563.751000	nWorld = 26
+6563.775000	Running: AbstractTask::CloseObjectDetector::detect.
+6563.779000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6563.781000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6563.783000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.260748, bodyflag=0
+6563.787000	AbstractTask::CloseObjectDetector: We are close!
+6563.789000	AbstractTask::CloseObjectDetector: But out of sight: -2.169982 > 1.570796.
+6563.792000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6563.794000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.692699, bodyflag=0
+6563.797000	Setting angular vel to: 0.000000.
+6563.800000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+6563.906000	Motor out: 0.500000,0.500000
+6601.929000	targetTrackerAngle	-1.255875<<<VAR
+6601.948000	dphi	0.053267<<<VAR
+6657.941000	nWorld = 27
+6657.965000	Running: AbstractTask::CloseObjectDetector::detect.
+6657.969000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6657.972000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6657.974000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.268627, bodyflag=0
+6657.977000	AbstractTask::CloseObjectDetector: We are close!
+6657.980000	AbstractTask::CloseObjectDetector: But out of sight: -2.256555 > 1.570796.
+6657.983000	Setting angular vel to: 0.000000.
+6657.986000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+6658.075000	Motor out: 0.500000,0.500000
+6678.058000	targetTrackerAngle	-1.289937<<<VAR
+6678.075000	dphi	0.034062<<<VAR
+6754.208000	targetTrackerAngle	-1.285343<<<VAR
+6754.230000	dphi	-0.004594<<<VAR
+6760.178000	nWorld = 28
+6760.201000	Running: AbstractTask::CloseObjectDetector::detect.
+6760.205000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6760.208000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6760.210000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.269537, bodyflag=0
+6760.214000	AbstractTask::CloseObjectDetector: We are close!
+6760.216000	AbstractTask::CloseObjectDetector: But out of sight: -2.277411 > 1.570796.
+6760.220000	Setting angular vel to: 0.000000.
+6760.222000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+6760.346000	Motor out: 0.500000,0.500000
+6830.416000	targetTrackerAngle	-1.284170<<<VAR
+6830.436000	dphi	-0.001173<<<VAR
+6854.285000	nWorld = 29
+6854.305000	Running: AbstractTask::CloseObjectDetector::detect.
+6854.309000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6854.311000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6854.313000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.278303, bodyflag=0
+6854.317000	AbstractTask::CloseObjectDetector: We are close!
+6854.319000	AbstractTask::CloseObjectDetector: But out of sight: -2.324298 > 1.570796.
+6854.322000	Setting angular vel to: 0.000000.
+6854.325000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+6854.410000	Motor out: 0.500000,0.500000
+6906.583000	targetTrackerAngle	-1.285734<<<VAR
+6906.600000	dphi	0.001564<<<VAR
+6956.575000	nWorld = 30
+6956.602000	Running: AbstractTask::CloseObjectDetector::detect.
+6956.605000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6956.608000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.285238, bodyflag=0
+6956.611000	AbstractTask::CloseObjectDetector: We are close!
+6956.614000	AbstractTask::CloseObjectDetector: But out of sight: -2.349869 > 1.570796.
+6956.617000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6956.619000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+6956.621000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.319061, bodyflag=0
+6956.623000	AbstractTask::CloseObjectDetector: We are close!
+6956.625000	AbstractTask::CloseObjectDetector: But out of sight: -2.132718 > 1.570796.
+6956.628000	Setting angular vel to: 0.000000.
+6956.631000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+6956.728000	Motor out: 0.500000,0.500000
+6982.769000	targetTrackerAngle	-1.290474<<<VAR
+6982.789000	dphi	0.004740<<<VAR
+7050.780000	nWorld = 31
+7050.807000	Running: AbstractTask::CloseObjectDetector::detect.
+7050.811000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7050.813000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.293449, bodyflag=0
+7050.818000	AbstractTask::CloseObjectDetector: We are close!
+7050.820000	AbstractTask::CloseObjectDetector: But out of sight: -2.356194 > 1.570796.
+7050.823000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7050.825000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7050.827000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.332866, bodyflag=0
+7050.830000	AbstractTask::CloseObjectDetector: We are close!
+7050.832000	AbstractTask::CloseObjectDetector: But out of sight: -2.142134 > 1.570796.
+7050.835000	Setting angular vel to: 0.000000.
+7050.838000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+7050.933000	Motor out: 0.500000,0.500000
+7050.938000	Reactive: onTaskTerminated
+7050.940000	ReactiveConfigurator: Obstacle avoided. Now targeting again.
+7050.945000	emitTwoWheeledEvent: l=0.500000, r=0.500000, linearSpeed=0.080000, angularVel=0.000000, maxAngVel=1.142857
+7050.972000	Motor out: 0.500000,0.500000
+7050.975000	onStart: TargetTask
+7058.924000	targetTrackerAngle	-1.292820<<<VAR
+7058.946000	Setting angular vel to: -1.939230.
+7058.949000	emitTwoWheeledEvent: l=1.348413, r=-0.348413, linearSpeed=0.080000, angularVel=-1.939230, maxAngVel=1.142857
+7059.047000	Motor out: 1.348413,-0.348413
+7059.051000	angularVelocity	-1.939230<<<VAR
+7059.054000	dphi	0.002346<<<VAR
+7135.204000	targetTrackerAngle	-1.277915<<<VAR
+7135.224000	Setting angular vel to: -1.916872.
+7135.227000	emitTwoWheeledEvent: l=1.338632, r=-0.338632, linearSpeed=0.080000, angularVel=-1.916872, maxAngVel=1.142857
+7135.310000	Motor out: 1.338632,-0.338632
+7135.313000	angularVelocity	-1.916872<<<VAR
+7135.316000	dphi	-0.014905<<<VAR
+7152.674000	nWorld = 32
+7152.691000	distancePred not set!
+7152.694000	Running: AbstractTask::CloseObjectDetector::detect.
+7152.697000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7152.700000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7152.702000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.297069, bodyflag=0
+7152.706000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7152.708000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.338378, bodyflag=0
+7211.290000	targetTrackerAngle	-1.193762<<<VAR
+7211.310000	Setting angular vel to: -1.790643.
+7211.313000	emitTwoWheeledEvent: l=1.283406, r=-0.283406, linearSpeed=0.080000, angularVel=-1.790643, maxAngVel=1.142857
+7211.392000	Motor out: 1.283406,-0.283406
+7211.396000	angularVelocity	-1.790643<<<VAR
+7211.399000	dphi	-0.084153<<<VAR
+7254.973000	nWorld = 33
+7255.001000	distancePred not set!
+7255.005000	Running: AbstractTask::CloseObjectDetector::detect.
+7255.021000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7255.024000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.302975, bodyflag=0
+7255.028000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7287.443000	targetTrackerAngle	-1.080092<<<VAR
+7287.463000	Setting angular vel to: -1.620138.
+7287.467000	emitTwoWheeledEvent: l=1.208811, r=-0.208811, linearSpeed=0.080000, angularVel=-1.620138, maxAngVel=1.142857
+7287.545000	Motor out: 1.208811,-0.208811
+7287.549000	angularVelocity	-1.620138<<<VAR
+7287.552000	dphi	-0.113670<<<VAR
+7356.862000	nWorld = 34
+7356.887000	distancePred not set!
+7356.891000	Running: AbstractTask::CloseObjectDetector::detect.
+7356.894000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7356.896000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7356.898000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.298852, bodyflag=0
+7356.903000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7356.905000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.345398, bodyflag=0
+7356.907000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7356.910000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.593636, bodyflag=0
+7363.695000	targetTrackerAngle	-0.977174<<<VAR
+7363.711000	Setting angular vel to: -1.465760.
+7363.714000	emitTwoWheeledEvent: l=1.141270, r=-0.141270, linearSpeed=0.080000, angularVel=-1.465760, maxAngVel=1.142857
+7363.795000	Motor out: 1.141270,-0.141270
+7363.798000	angularVelocity	-1.465760<<<VAR
+7363.801000	dphi	-0.102919<<<VAR
+7439.826000	targetTrackerAngle	-0.874353<<<VAR
+7439.847000	Setting angular vel to: -1.311529.
+7439.850000	emitTwoWheeledEvent: l=1.073794, r=-0.073794, linearSpeed=0.080000, angularVel=-1.311529, maxAngVel=1.142857
+7439.932000	Motor out: 1.073794,-0.073794
+7439.937000	angularVelocity	-1.311529<<<VAR
+7439.940000	dphi	-0.102821<<<VAR
+7451.181000	nWorld = 35
+7451.199000	distancePred not set!
+7451.203000	Running: AbstractTask::CloseObjectDetector::detect.
+7451.206000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7451.209000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7451.211000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.594490, bodyflag=0
+7451.214000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7451.216000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.302711, bodyflag=0
+7451.219000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7451.221000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.342053, bodyflag=0
+7515.996000	targetTrackerAngle	-0.782381<<<VAR
+7516.016000	Setting angular vel to: -1.173571.
+7516.019000	emitTwoWheeledEvent: l=1.013438, r=-0.013438, linearSpeed=0.080000, angularVel=-1.173571, maxAngVel=1.142857
+7516.097000	Motor out: 1.013438,-0.013438
+7516.101000	angularVelocity	-1.173571<<<VAR
+7516.104000	dphi	-0.091972<<<VAR
+7553.532000	nWorld = 36
+7553.559000	distancePred not set!
+7553.563000	Running: AbstractTask::CloseObjectDetector::detect.
+7553.566000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7553.569000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7553.571000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.592804, bodyflag=0
+7553.575000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7553.577000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.302696, bodyflag=0
+7553.580000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7553.582000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.345254, bodyflag=0
+7592.156000	targetTrackerAngle	-0.701454<<<VAR
+7592.192000	Setting angular vel to: -1.052180.
+7592.195000	emitTwoWheeledEvent: l=0.960329, r=0.039671, linearSpeed=0.080000, angularVel=-1.052180, maxAngVel=1.142857
+7592.322000	Motor out: 0.960329,0.039671
+7592.326000	angularVelocity	-1.052180<<<VAR
+7592.329000	dphi	-0.080927<<<VAR
+7655.642000	nWorld = 37
+7655.668000	distancePred not set!
+7655.672000	Running: AbstractTask::CloseObjectDetector::detect.
+7655.675000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7655.678000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.307203, bodyflag=0
+7655.682000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7655.684000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.341321, bodyflag=0
+7655.687000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7655.689000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7655.691000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.598088, bodyflag=0
+7668.363000	targetTrackerAngle	-0.623703<<<VAR
+7668.378000	Setting angular vel to: -0.935554.
+7668.381000	emitTwoWheeledEvent: l=0.909305, r=0.090695, linearSpeed=0.080000, angularVel=-0.935554, maxAngVel=1.142857
+7668.471000	Motor out: 0.909305,0.090695
+7668.475000	angularVelocity	-0.935554<<<VAR
+7668.478000	dphi	-0.077751<<<VAR
+7744.527000	targetTrackerAngle	-0.543899<<<VAR
+7744.547000	Setting angular vel to: -0.815849.
+7744.551000	emitTwoWheeledEvent: l=0.856934, r=0.143066, linearSpeed=0.080000, angularVel=-0.815849, maxAngVel=1.142857
+7744.633000	Motor out: 0.856934,0.143066
+7744.638000	angularVelocity	-0.815849<<<VAR
+7744.640000	dphi	-0.079803<<<VAR
+7749.830000	nWorld = 38
+7749.848000	distancePred not set!
+7749.851000	Running: AbstractTask::CloseObjectDetector::detect.
+7749.856000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7749.858000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7749.860000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.307709, bodyflag=0
+7749.863000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7749.865000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.340147, bodyflag=0
+7749.868000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7749.870000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.605310, bodyflag=0
+7820.673000	targetTrackerAngle	-0.479099<<<VAR
+7820.694000	Setting angular vel to: -0.718648.
+7820.697000	emitTwoWheeledEvent: l=0.814408, r=0.185592, linearSpeed=0.080000, angularVel=-0.718648, maxAngVel=1.142857
+7820.776000	Motor out: 0.814408,0.185592
+7820.779000	angularVelocity	-0.718648<<<VAR
+7820.782000	dphi	-0.064801<<<VAR
+7841.390000	Targetloc: Contour discarded.
+7851.830000	nWorld = 39
+7851.846000	distancePred not set!
+7851.849000	Running: AbstractTask::CloseObjectDetector::detect.
+7851.853000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7851.855000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7851.858000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.307022, bodyflag=0
+7851.861000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7851.864000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.340588, bodyflag=0
+7851.866000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7851.869000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.595607, bodyflag=0
+7896.922000	targetTrackerAngle	-0.436876<<<VAR
+7896.944000	Setting angular vel to: -0.655313.
+7896.948000	emitTwoWheeledEvent: l=0.786700, r=0.213300, linearSpeed=0.080000, angularVel=-0.655313, maxAngVel=1.142857
+7897.040000	Motor out: 0.786700,0.213300
+7897.044000	angularVelocity	-0.655313<<<VAR
+7897.047000	dphi	-0.042223<<<VAR
+7946.379000	nWorld = 40
+7946.402000	distancePred not set!
+7946.405000	Running: AbstractTask::CloseObjectDetector::detect.
+7946.409000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7946.411000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7946.413000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.577387, bodyflag=0
+7946.417000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7946.419000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.341321, bodyflag=0
+7946.422000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+7946.424000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.313249, bodyflag=0
+7973.047000	targetTrackerAngle	-0.415178<<<VAR
+7973.068000	Setting angular vel to: -0.622766.
+7973.071000	emitTwoWheeledEvent: l=0.772460, r=0.227540, linearSpeed=0.080000, angularVel=-0.622766, maxAngVel=1.142857
+7973.154000	Motor out: 0.772460,0.227540
+7973.159000	angularVelocity	-0.622766<<<VAR
+7973.162000	dphi	-0.021698<<<VAR
+8048.420000	nWorld = 41
+8048.445000	distancePred not set!
+8048.448000	Running: AbstractTask::CloseObjectDetector::detect.
+8048.451000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8048.454000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8048.456000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.568838, bodyflag=0
+8048.460000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8048.462000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.311970, bodyflag=0
+8048.464000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8048.466000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.341321, bodyflag=0
+8049.213000	targetTrackerAngle	-0.386394<<<VAR
+8049.222000	Setting angular vel to: -0.579590.
+8049.225000	emitTwoWheeledEvent: l=0.753571, r=0.246429, linearSpeed=0.080000, angularVel=-0.579590, maxAngVel=1.142857
+8049.297000	Motor out: 0.753571,0.246429
+8049.301000	angularVelocity	-0.579590<<<VAR
+8049.303000	dphi	-0.028784<<<VAR
+8125.426000	targetTrackerAngle	-0.344708<<<VAR
+8125.449000	Setting angular vel to: -0.517062.
+8125.452000	emitTwoWheeledEvent: l=0.726215, r=0.273785, linearSpeed=0.080000, angularVel=-0.517062, maxAngVel=1.142857
+8125.547000	Motor out: 0.726215,0.273785
+8125.552000	angularVelocity	-0.517062<<<VAR
+8125.554000	dphi	-0.041685<<<VAR
+8150.525000	nWorld = 42
+8150.545000	distancePred not set!
+8150.548000	Running: AbstractTask::CloseObjectDetector::detect.
+8150.551000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8150.554000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8150.556000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.561604, bodyflag=0
+8150.559000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8150.562000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.342345, bodyflag=0
+8150.564000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8150.566000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.314667, bodyflag=0
+8201.572000	targetTrackerAngle	-0.306395<<<VAR
+8201.593000	Setting angular vel to: -0.459592.
+8201.596000	emitTwoWheeledEvent: l=0.701072, r=0.298928, linearSpeed=0.080000, angularVel=-0.459592, maxAngVel=1.142857
+8201.681000	Motor out: 0.701072,0.298928
+8201.685000	angularVelocity	-0.459592<<<VAR
+8201.688000	dphi	-0.038313<<<VAR
+8245.272000	nWorld = 43
+8245.300000	distancePred not set!
+8245.304000	Running: AbstractTask::CloseObjectDetector::detect.
+8245.308000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8245.311000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8245.313000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.313072, bodyflag=0
+8245.316000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8245.318000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.343657, bodyflag=0
+8245.321000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8245.323000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.548767, bodyflag=0
+8248.006000	Targetloc: Contour discarded.
+8277.757000	targetTrackerAngle	-0.271991<<<VAR
+8277.778000	Setting angular vel to: -0.407986.
+8277.781000	emitTwoWheeledEvent: l=0.678494, r=0.321506, linearSpeed=0.080000, angularVel=-0.407986, maxAngVel=1.142857
+8277.882000	Motor out: 0.678494,0.321506
+8277.888000	angularVelocity	-0.407986<<<VAR
+8277.891000	dphi	-0.034404<<<VAR
+8341.612000	Targetloc: Contour discarded.
+8346.704000	nWorld = 44
+8346.717000	distancePred not set!
+8346.720000	Running: AbstractTask::CloseObjectDetector::detect.
+8346.724000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8346.726000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8346.729000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310644, bodyflag=0
+8346.732000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8346.734000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.343657, bodyflag=0
+8346.737000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8346.739000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.550998, bodyflag=0
+8353.889000	targetTrackerAngle	-0.234704<<<VAR
+8353.899000	Setting angular vel to: -0.352055.
+8353.902000	emitTwoWheeledEvent: l=0.654024, r=0.345976, linearSpeed=0.080000, angularVel=-0.352055, maxAngVel=1.142857
+8353.974000	Motor out: 0.654024,0.345976
+8353.977000	angularVelocity	-0.352055<<<VAR
+8353.980000	dphi	-0.037287<<<VAR
+8430.173000	targetTrackerAngle	-0.202939<<<VAR
+8430.193000	Setting angular vel to: -0.304408.
+8430.196000	emitTwoWheeledEvent: l=0.633178, r=0.366822, linearSpeed=0.080000, angularVel=-0.304408, maxAngVel=1.142857
+8430.323000	Motor out: 0.633178,0.366822
+8430.328000	angularVelocity	-0.304408<<<VAR
+8430.330000	dphi	-0.031765<<<VAR
+8440.192000	Targetloc: Contour discarded.
+8448.682000	nWorld = 45
+8448.693000	distancePred not set!
+8448.697000	Running: AbstractTask::CloseObjectDetector::detect.
+8448.700000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8448.702000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8448.704000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.540238, bodyflag=0
+8448.708000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8448.710000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.312750, bodyflag=0
+8448.712000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8448.714000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.335410, bodyflag=0
+8506.281000	targetTrackerAngle	-0.181045<<<VAR
+8506.303000	Setting angular vel to: -0.271568.
+8506.306000	emitTwoWheeledEvent: l=0.618811, r=0.381189, linearSpeed=0.080000, angularVel=-0.271568, maxAngVel=1.142857
+8506.392000	Motor out: 0.618811,0.381189
+8506.396000	angularVelocity	-0.271568<<<VAR
+8506.399000	dphi	-0.021893<<<VAR
+8542.485000	Targetloc: Contour discarded.
+8551.020000	nWorld = 46
+8551.032000	distancePred not set!
+8551.035000	Running: AbstractTask::CloseObjectDetector::detect.
+8551.038000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8551.041000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8551.043000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.513499, bodyflag=0
+8551.047000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8551.049000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.309718, bodyflag=0
+8551.051000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8551.054000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.335410, bodyflag=0
+8582.454000	targetTrackerAngle	-0.161155<<<VAR
+8582.475000	Setting angular vel to: -0.241733.
+8582.478000	emitTwoWheeledEvent: l=0.605758, r=0.394242, linearSpeed=0.080000, angularVel=-0.241733, maxAngVel=1.142857
+8582.565000	Motor out: 0.605758,0.394242
+8582.570000	angularVelocity	-0.241733<<<VAR
+8582.573000	dphi	-0.019890<<<VAR
+8642.083000	Targetloc: Contour discarded.
+8645.364000	nWorld = 47
+8645.379000	distancePred not set!
+8645.383000	Running: AbstractTask::CloseObjectDetector::detect.
+8645.386000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8645.388000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8645.390000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.481466, bodyflag=0
+8645.394000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8645.396000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.316367, bodyflag=0
+8645.399000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8645.401000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.335410, bodyflag=0
+8658.659000	targetTrackerAngle	-0.138724<<<VAR
+8658.672000	Setting angular vel to: -0.208087.
+8658.676000	emitTwoWheeledEvent: l=0.591038, r=0.408962, linearSpeed=0.080000, angularVel=-0.208087, maxAngVel=1.142857
+8658.774000	Motor out: 0.591038,0.408962
+8658.788000	angularVelocity	-0.208087<<<VAR
+8658.791000	dphi	-0.022431<<<VAR
+8734.811000	targetTrackerAngle	-0.116489<<<VAR
+8734.832000	Setting angular vel to: -0.174733.
+8734.835000	emitTwoWheeledEvent: l=0.576446, r=0.423554, linearSpeed=0.080000, angularVel=-0.174733, maxAngVel=1.142857
+8734.920000	Motor out: 0.576446,0.423554
+8734.924000	angularVelocity	-0.174733<<<VAR
+8734.926000	dphi	-0.022235<<<VAR
+8741.883000	Targetloc: Contour discarded.
+8747.156000	nWorld = 48
+8747.169000	distancePred not set!
+8747.172000	Running: AbstractTask::CloseObjectDetector::detect.
+8747.175000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8747.177000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8747.179000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.496327, bodyflag=0
+8747.183000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8747.185000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.306105, bodyflag=0
+8747.187000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8747.189000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.366742, bodyflag=0
+8747.192000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8747.194000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.335410, bodyflag=0
+8810.984000	targetTrackerAngle	-0.103783<<<VAR
+8811.006000	Setting angular vel to: -0.155674.
+8811.009000	emitTwoWheeledEvent: l=0.568108, r=0.431892, linearSpeed=0.080000, angularVel=-0.155674, maxAngVel=1.142857
+8811.093000	Motor out: 0.568108,0.431892
+8811.097000	angularVelocity	-0.155674<<<VAR
+8811.100000	dphi	-0.012706<<<VAR
+8842.066000	Targetloc: Contour discarded.
+8849.237000	nWorld = 49
+8849.250000	distancePred not set!
+8849.253000	Running: AbstractTask::CloseObjectDetector::detect.
+8849.257000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8849.259000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8849.261000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.498257, bodyflag=0
+8849.265000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8849.267000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.299639, bodyflag=0
+8849.270000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8849.272000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.333766, bodyflag=0
+8849.275000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8849.277000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.366742, bodyflag=0
+8849.279000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8849.282000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.335410, bodyflag=0
+8887.130000	targetTrackerAngle	-0.095377<<<VAR
+8887.151000	Setting angular vel to: -0.143066.
+8887.155000	emitTwoWheeledEvent: l=0.562591, r=0.437409, linearSpeed=0.080000, angularVel=-0.143066, maxAngVel=1.142857
+8887.237000	Motor out: 0.562591,0.437409
+8887.241000	angularVelocity	-0.143066<<<VAR
+8887.244000	dphi	-0.008406<<<VAR
+8941.094000	Target detected:0.383837,-0.389116
+8941.115000	targetDistance	0.383837<<<VAR
+8941.118000	targetTrackerAngle	-0.389116<<<VAR
+8941.121000	Setting angular vel to: -0.583674.
+8941.124000	emitTwoWheeledEvent: l=0.755358, r=0.244642, linearSpeed=0.080000, angularVel=-0.583674, maxAngVel=1.142857
+8941.222000	Motor out: 0.755358,0.244642
+8941.225000	angularVelocity	-0.583674<<<VAR
+8941.228000	targetPhi	-0.389116<<<VAR
+8951.528000	nWorld = 50
+8951.540000	distancePred	0.383837<<<VAR
+8951.544000	Running: AbstractTask::CloseObjectDetector::detect.
+8951.547000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8951.550000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8951.552000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304185, bodyflag=0
+8951.555000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8951.557000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.488804, bodyflag=0
+8951.560000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8951.562000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.367730, bodyflag=0
+8951.564000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+8951.566000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.333766, bodyflag=0
+8963.376000	targetTrackerAngle	-0.377388<<<VAR
+8963.392000	Setting angular vel to: -0.566081.
+8963.395000	emitTwoWheeledEvent: l=0.747661, r=0.252339, linearSpeed=0.080000, angularVel=-0.566081, maxAngVel=1.142857
+8963.481000	Motor out: 0.747661,0.252339
+8963.485000	angularVelocity	-0.566081<<<VAR
+8963.488000	dphi	-0.011729<<<VAR
+9039.503000	targetTrackerAngle	-0.358329<<<VAR
+9039.541000	Setting angular vel to: -0.537493.
+9039.546000	emitTwoWheeledEvent: l=0.735153, r=0.264847, linearSpeed=0.080000, angularVel=-0.537493, maxAngVel=1.142857
+9039.628000	Motor out: 0.735153,0.264847
+9039.632000	angularVelocity	-0.537493<<<VAR
+9039.635000	dphi	-0.019059<<<VAR
+9042.690000	Targetloc: Contour discarded.
+9045.729000	nWorld = 51
+9045.738000	distancePred	0.383837<<<VAR
+9045.742000	Running: AbstractTask::CloseObjectDetector::detect.
+9045.745000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9045.747000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9045.750000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.473961, bodyflag=0
+9045.753000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9045.755000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.303826, bodyflag=0
+9045.758000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9045.760000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.332415, bodyflag=0
+9115.683000	targetTrackerAngle	-0.321383<<<VAR
+9115.705000	Setting angular vel to: -0.482075.
+9115.708000	emitTwoWheeledEvent: l=0.710908, r=0.289092, linearSpeed=0.080000, angularVel=-0.482075, maxAngVel=1.142857
+9115.793000	Motor out: 0.710908,0.289092
+9115.796000	angularVelocity	-0.482075<<<VAR
+9115.799000	dphi	-0.036945<<<VAR
+9140.947000	Targetloc: Contour discarded.
+9147.707000	nWorld = 52
+9147.722000	distancePred	0.383837<<<VAR
+9147.726000	Running: AbstractTask::CloseObjectDetector::detect.
+9147.730000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9147.732000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9147.734000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.473519, bodyflag=0
+9147.738000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9147.740000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.333766, bodyflag=0
+9147.743000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9147.745000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.305041, bodyflag=0
+9191.833000	targetTrackerAngle	-0.283803<<<VAR
+9191.877000	Setting angular vel to: -0.425704.
+9191.880000	emitTwoWheeledEvent: l=0.686246, r=0.313754, linearSpeed=0.080000, angularVel=-0.425704, maxAngVel=1.142857
+9191.991000	Motor out: 0.686246,0.313754
+9191.999000	angularVelocity	-0.425704<<<VAR
+9192.002000	dphi	-0.037580<<<VAR
+9241.767000	Targetloc: Contour discarded.
+9249.674000	nWorld = 53
+9249.686000	distancePred	0.383837<<<VAR
+9249.691000	Running: AbstractTask::CloseObjectDetector::detect.
+9249.694000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9249.696000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9249.699000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.475447, bodyflag=0
+9249.702000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9249.704000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.303550, bodyflag=0
+9249.707000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9249.709000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.325576, bodyflag=0
+9268.227000	targetTrackerAngle	-0.241336<<<VAR
+9268.265000	Setting angular vel to: -0.362003.
+9268.270000	emitTwoWheeledEvent: l=0.658377, r=0.341623, linearSpeed=0.080000, angularVel=-0.362003, maxAngVel=1.142857
+9268.445000	Motor out: 0.658377,0.341623
+9268.455000	angularVelocity	-0.362003<<<VAR
+9268.459000	dphi	-0.042467<<<VAR
+9342.596000	Targetloc: Contour discarded.
+9344.206000	targetTrackerAngle	-0.210939<<<VAR
+9344.217000	Setting angular vel to: -0.316408.
+9344.220000	emitTwoWheeledEvent: l=0.638429, r=0.361571, linearSpeed=0.080000, angularVel=-0.316408, maxAngVel=1.142857
+9344.300000	Motor out: 0.638429,0.361571
+9344.304000	angularVelocity	-0.316408<<<VAR
+9344.306000	dphi	-0.030397<<<VAR
+9352.164000	nWorld = 54
+9352.176000	distancePred	0.383837<<<VAR
+9352.180000	Running: AbstractTask::CloseObjectDetector::detect.
+9352.183000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9352.186000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9352.188000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.459154, bodyflag=0
+9352.191000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9352.193000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.306019, bodyflag=0
+9352.196000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9352.198000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.327567, bodyflag=0
+9420.421000	targetTrackerAngle	-0.189974<<<VAR
+9420.442000	Setting angular vel to: -0.284961.
+9420.445000	emitTwoWheeledEvent: l=0.624671, r=0.375329, linearSpeed=0.080000, angularVel=-0.284961, maxAngVel=1.142857
+9420.530000	Motor out: 0.624671,0.375329
+9420.535000	angularVelocity	-0.284961<<<VAR
+9420.537000	dphi	-0.020965<<<VAR
+9442.106000	Targetloc: Contour discarded.
+9446.231000	nWorld = 55
+9446.246000	distancePred	0.383837<<<VAR
+9446.250000	Running: AbstractTask::CloseObjectDetector::detect.
+9446.253000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9446.255000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.452686, bodyflag=0
+9446.258000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9446.261000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9446.263000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304323, bodyflag=0
+9446.265000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9446.267000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.325576, bodyflag=0
+9496.610000	targetTrackerAngle	-0.163829<<<VAR
+9496.630000	Setting angular vel to: -0.245744.
+9496.634000	emitTwoWheeledEvent: l=0.607513, r=0.392487, linearSpeed=0.080000, angularVel=-0.245744, maxAngVel=1.142857
+9496.718000	Motor out: 0.607513,0.392487
+9496.722000	angularVelocity	-0.245744<<<VAR
+9496.725000	dphi	-0.026145<<<VAR
+9544.865000	Targetloc: Contour discarded.
+9548.244000	nWorld = 56
+9548.256000	distancePred	0.383837<<<VAR
+9548.260000	Running: AbstractTask::CloseObjectDetector::detect.
+9548.263000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9548.266000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9548.268000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.454445, bodyflag=0
+9548.271000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9548.273000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304560, bodyflag=0
+9548.276000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9548.278000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.327567, bodyflag=0
+9572.735000	targetTrackerAngle	-0.147604<<<VAR
+9572.752000	Setting angular vel to: -0.221407.
+9572.755000	emitTwoWheeledEvent: l=0.596865, r=0.403135, linearSpeed=0.080000, angularVel=-0.221407, maxAngVel=1.142857
+9572.838000	Motor out: 0.596865,0.403135
+9572.842000	angularVelocity	-0.221407<<<VAR
+9572.844000	dphi	-0.016225<<<VAR
+9641.016000	Targetloc: Contour discarded.
+9648.923000	targetTrackerAngle	-0.133286<<<VAR
+9648.934000	Setting angular vel to: -0.199929.
+9648.937000	emitTwoWheeledEvent: l=0.587469, r=0.412531, linearSpeed=0.080000, angularVel=-0.199929, maxAngVel=1.142857
+9649.018000	Motor out: 0.587469,0.412531
+9649.021000	angularVelocity	-0.199929<<<VAR
+9649.024000	dphi	-0.014319<<<VAR
+9650.372000	nWorld = 57
+9650.383000	distancePred	0.383837<<<VAR
+9650.386000	Running: AbstractTask::CloseObjectDetector::detect.
+9650.390000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9650.392000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9650.394000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.432060, bodyflag=0
+9650.397000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9650.399000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.303858, bodyflag=0
+9650.402000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9650.404000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.325576, bodyflag=0
+9725.075000	targetTrackerAngle	-0.121704<<<VAR
+9725.100000	Setting angular vel to: -0.182556.
+9725.103000	emitTwoWheeledEvent: l=0.579868, r=0.420132, linearSpeed=0.080000, angularVel=-0.182556, maxAngVel=1.142857
+9725.231000	Motor out: 0.579868,0.420132
+9725.237000	angularVelocity	-0.182556<<<VAR
+9725.240000	dphi	-0.011582<<<VAR
+9744.622000	Targetloc: Contour discarded.
+9752.688000	nWorld = 58
+9752.701000	distancePred	0.383837<<<VAR
+9752.705000	Running: AbstractTask::CloseObjectDetector::detect.
+9752.708000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9752.711000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9752.713000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.429953, bodyflag=0
+9752.716000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9752.718000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.300000, bodyflag=0
+9752.721000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9752.723000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.315753, bodyflag=0
+9801.265000	targetTrackerAngle	-0.106603<<<VAR
+9801.287000	Setting angular vel to: -0.159905.
+9801.291000	emitTwoWheeledEvent: l=0.569958, r=0.430042, linearSpeed=0.080000, angularVel=-0.159905, maxAngVel=1.142857
+9801.382000	Motor out: 0.569958,0.430042
+9801.386000	angularVelocity	-0.159905<<<VAR
+9801.388000	dphi	-0.015101<<<VAR
+9841.581000	Targetloc: Contour discarded.
+9846.938000	nWorld = 59
+9846.950000	distancePred	0.383837<<<VAR
+9846.954000	Running: AbstractTask::CloseObjectDetector::detect.
+9846.957000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9846.960000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9846.962000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.443176, bodyflag=0
+9846.965000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9846.967000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.303876, bodyflag=0
+9846.970000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9846.972000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.314006, bodyflag=0
+9877.474000	targetTrackerAngle	-0.089939<<<VAR
+9877.493000	Setting angular vel to: -0.134908.
+9877.496000	emitTwoWheeledEvent: l=0.559022, r=0.440978, linearSpeed=0.080000, angularVel=-0.134908, maxAngVel=1.142857
+9877.580000	Motor out: 0.559022,0.440978
+9877.584000	angularVelocity	-0.134908<<<VAR
+9877.587000	dphi	-0.016664<<<VAR
+9944.725000	Targetloc: Contour discarded.
+9948.865000	nWorld = 60
+9948.878000	distancePred	0.383837<<<VAR
+9948.882000	Running: AbstractTask::CloseObjectDetector::detect.
+9948.885000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9948.888000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9948.890000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.437055, bodyflag=0
+9948.893000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9948.895000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.302885, bodyflag=0
+9948.898000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+9948.900000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.314006, bodyflag=0
+9953.614000	targetTrackerAngle	-0.079823<<<VAR
+9953.627000	Setting angular vel to: -0.119734.
+9953.630000	emitTwoWheeledEvent: l=0.552384, r=0.447616, linearSpeed=0.080000, angularVel=-0.119734, maxAngVel=1.142857
+9953.708000	Motor out: 0.552384,0.447616
+9953.711000	angularVelocity	-0.119734<<<VAR
+9953.714000	dphi	-0.010116<<<VAR
+10029.838000	targetTrackerAngle	-0.068485<<<VAR
+10029.879000	Setting angular vel to: -0.102728.
+10029.883000	emitTwoWheeledEvent: l=0.544943, r=0.455057, linearSpeed=0.080000, angularVel=-0.102728, maxAngVel=1.142857
+10029.974000	Motor out: 0.544943,0.455057
+10029.978000	angularVelocity	-0.102728<<<VAR
+10029.981000	dphi	-0.011338<<<VAR
+10046.161000	Targetloc: Contour discarded.
+10051.382000	nWorld = 61
+10051.396000	distancePred	0.383837<<<VAR
+10051.400000	Running: AbstractTask::CloseObjectDetector::detect.
+10051.403000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10051.406000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10051.408000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.431754, bodyflag=0
+10051.411000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10051.413000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304076, bodyflag=0
+10051.415000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10051.417000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.312570, bodyflag=0
+10051.419000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10051.421000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.314006, bodyflag=0
+10105.978000	targetTrackerAngle	-0.060764<<<VAR
+10105.999000	Setting angular vel to: -0.091146.
+10106.002000	emitTwoWheeledEvent: l=0.539876, r=0.460124, linearSpeed=0.080000, angularVel=-0.091146, maxAngVel=1.142857
+10106.091000	Motor out: 0.539876,0.460124
+10106.095000	angularVelocity	-0.091146<<<VAR
+10106.097000	dphi	-0.007721<<<VAR
+10141.925000	Targetloc: Contour discarded.
+10153.210000	nWorld = 62
+10153.224000	distancePred	0.383837<<<VAR
+10153.228000	Running: AbstractTask::CloseObjectDetector::detect.
+10153.231000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10153.233000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.429681, bodyflag=0
+10153.237000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10153.239000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10153.241000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.304076, bodyflag=0
+10153.244000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10153.246000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.312570, bodyflag=0
+10182.171000	targetTrackerAngle	-0.055633<<<VAR
+10182.195000	Setting angular vel to: -0.083449.
+10182.199000	emitTwoWheeledEvent: l=0.536509, r=0.463491, linearSpeed=0.080000, angularVel=-0.083449, maxAngVel=1.142857
+10182.288000	Motor out: 0.536509,0.463491
+10182.292000	angularVelocity	-0.083449<<<VAR
+10182.295000	dphi	-0.005131<<<VAR
+10240.842000	Target detected:0.588437,0.000639
+10240.866000	targetDistance	0.588437<<<VAR
+10240.870000	targetTrackerAngle	0.000639<<<VAR
+10240.873000	Setting angular vel to: 0.000958.
+10240.876000	emitTwoWheeledEvent: l=0.499581, r=0.500419, linearSpeed=0.080000, angularVel=0.000958, maxAngVel=1.142857
+10240.974000	Motor out: 0.499581,0.500419
+10240.978000	angularVelocity	0.000958<<<VAR
+10240.980000	targetPhi	0.000639<<<VAR
+10247.565000	nWorld = 63
+10247.578000	distancePred	0.557800<<<VAR
+10247.582000	Running: AbstractTask::CloseObjectDetector::detect.
+10247.585000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10247.587000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10247.589000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.424914, bodyflag=0
+10247.593000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10247.595000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.303736, bodyflag=0
+10247.597000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10247.599000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.311448, bodyflag=0
+10258.284000	targetTrackerAngle	0.004695<<<VAR
+10258.296000	Setting angular vel to: 0.007042.
+10258.299000	emitTwoWheeledEvent: l=0.496919, r=0.503081, linearSpeed=0.080000, angularVel=0.007042, maxAngVel=1.142857
+10258.374000	Motor out: 0.496919,0.503081
+10258.378000	angularVelocity	0.007042<<<VAR
+10258.380000	dphi	-0.004056<<<VAR
+10334.529000	targetTrackerAngle	0.009924<<<VAR
+10334.554000	Setting angular vel to: 0.014886.
+10334.557000	emitTwoWheeledEvent: l=0.493488, r=0.506513, linearSpeed=0.080000, angularVel=0.014886, maxAngVel=1.142857
+10334.645000	Motor out: 0.493488,0.506513
+10334.649000	angularVelocity	0.014886<<<VAR
+10334.652000	dphi	-0.005229<<<VAR
+10341.655000	Target detected:0.570040,0.006314
+10341.670000	targetDistance	0.570040<<<VAR
+10341.673000	targetTrackerAngle	0.006314<<<VAR
+10341.676000	Setting angular vel to: 0.009470.
+10341.679000	emitTwoWheeledEvent: l=0.495857, r=0.504143, linearSpeed=0.080000, angularVel=0.009470, maxAngVel=1.142857
+10341.755000	Motor out: 0.495857,0.504143
+10341.759000	angularVelocity	0.009470<<<VAR
+10341.762000	targetPhi	0.006314<<<VAR
+10349.652000	nWorld = 64
+10349.662000	distancePred	0.568424<<<VAR
+10349.666000	Running: AbstractTask::CloseObjectDetector::detect.
+10349.669000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10349.672000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10349.674000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.414746, bodyflag=0
+10349.677000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10349.679000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.305049, bodyflag=0
+10349.681000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10349.683000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.311448, bodyflag=0
+10410.732000	targetTrackerAngle	0.004896<<<VAR
+10410.751000	Setting angular vel to: 0.007345.
+10410.754000	emitTwoWheeledEvent: l=0.496787, r=0.503213, linearSpeed=0.080000, angularVel=0.007345, maxAngVel=1.142857
+10410.837000	Motor out: 0.496787,0.503213
+10410.841000	angularVelocity	0.007345<<<VAR
+10410.843000	dphi	0.001417<<<VAR
+10442.048000	Target detected:0.571583,0.012269
+10442.068000	targetDistance	0.571583<<<VAR
+10442.072000	targetTrackerAngle	0.012269<<<VAR
+10442.075000	Setting angular vel to: 0.018403.
+10442.077000	emitTwoWheeledEvent: l=0.491949, r=0.508051, linearSpeed=0.080000, angularVel=0.018403, maxAngVel=1.142857
+10442.166000	Motor out: 0.491949,0.508051
+10442.170000	angularVelocity	0.018403<<<VAR
+10442.173000	targetPhi	0.012269<<<VAR
+10451.778000	nWorld = 65
+10451.791000	distancePred	0.571439<<<VAR
+10451.795000	Running: AbstractTask::CloseObjectDetector::detect.
+10451.798000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10451.801000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.305360, bodyflag=0
+10451.804000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10451.806000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310645, bodyflag=0
+10451.809000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10451.811000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10451.813000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.418030, bodyflag=0
+10486.822000	targetTrackerAngle	0.004694<<<VAR
+10486.843000	Setting angular vel to: 0.007041.
+10486.846000	emitTwoWheeledEvent: l=0.496920, r=0.503080, linearSpeed=0.080000, angularVel=0.007041, maxAngVel=1.142857
+10486.981000	Motor out: 0.496920,0.503080
+10486.986000	angularVelocity	0.007041<<<VAR
+10486.989000	dphi	0.007575<<<VAR
+10541.565000	Targetloc: Contour discarded.
+10553.592000	nWorld = 66
+10553.605000	distancePred	0.572917<<<VAR
+10553.609000	Running: AbstractTask::CloseObjectDetector::detect.
+10553.613000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10553.615000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10553.617000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.416305, bodyflag=0
+10553.621000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10553.623000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.309945, bodyflag=0
+10553.625000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10553.627000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310161, bodyflag=0
+10565.462000	targetTrackerAngle	0.003863<<<VAR
+10565.478000	Setting angular vel to: 0.005795.
+10565.481000	emitTwoWheeledEvent: l=0.497465, r=0.502535, linearSpeed=0.080000, angularVel=0.005795, maxAngVel=1.142857
+10565.563000	Motor out: 0.497465,0.502535
+10565.567000	angularVelocity	0.005795<<<VAR
+10565.569000	dphi	0.000831<<<VAR
+10639.203000	targetTrackerAngle	0.005378<<<VAR
+10639.222000	Setting angular vel to: 0.008067.
+10639.225000	emitTwoWheeledEvent: l=0.496471, r=0.503529, linearSpeed=0.080000, angularVel=0.008067, maxAngVel=1.142857
+10639.304000	Motor out: 0.496471,0.503529
+10639.308000	angularVelocity	0.008067<<<VAR
+10639.310000	dphi	-0.001515<<<VAR
+10641.965000	Target detected:0.552584,-0.001019
+10641.979000	targetDistance	0.552584<<<VAR
+10641.982000	targetTrackerAngle	-0.001019<<<VAR
+10641.985000	Setting angular vel to: -0.001529.
+10641.988000	emitTwoWheeledEvent: l=0.500669, r=0.499331, linearSpeed=0.080000, angularVel=-0.001529, maxAngVel=1.142857
+10642.058000	Motor out: 0.500669,0.499331
+10642.062000	angularVelocity	-0.001529<<<VAR
+10642.065000	targetPhi	-0.001019<<<VAR
+10648.100000	nWorld = 67
+10648.110000	distancePred	0.555883<<<VAR
+10648.113000	Running: AbstractTask::CloseObjectDetector::detect.
+10648.116000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10648.119000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10648.121000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.411027, bodyflag=0
+10648.124000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10648.126000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310715, bodyflag=0
+10648.129000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10648.131000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310000, bodyflag=0
+10715.423000	targetTrackerAngle	0.001278<<<VAR
+10715.446000	Setting angular vel to: 0.001917.
+10715.449000	emitTwoWheeledEvent: l=0.499161, r=0.500839, linearSpeed=0.080000, angularVel=0.001917, maxAngVel=1.142857
+10715.534000	Motor out: 0.499161,0.500839
+10715.539000	angularVelocity	0.001917<<<VAR
+10715.541000	dphi	-0.002297<<<VAR
+10742.266000	Target detected:0.545064,0.002759
+10742.286000	targetDistance	0.545064<<<VAR
+10742.289000	targetTrackerAngle	0.002759<<<VAR
+10742.292000	Setting angular vel to: 0.004138.
+10742.295000	emitTwoWheeledEvent: l=0.498190, r=0.501810, linearSpeed=0.080000, angularVel=0.004138, maxAngVel=1.142857
+10742.380000	Motor out: 0.498190,0.501810
+10742.383000	angularVelocity	0.004138<<<VAR
+10742.386000	targetPhi	0.002759<<<VAR
+10750.273000	nWorld = 68
+10750.285000	distancePred	0.546842<<<VAR
+10750.289000	Running: AbstractTask::CloseObjectDetector::detect.
+10750.292000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10750.294000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10750.296000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.408702, bodyflag=0
+10750.299000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10750.301000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.313453, bodyflag=0
+10750.304000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10750.306000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310161, bodyflag=0
+10791.526000	targetTrackerAngle	0.002417<<<VAR
+10791.553000	Setting angular vel to: 0.003625.
+10791.557000	emitTwoWheeledEvent: l=0.498414, r=0.501586, linearSpeed=0.080000, angularVel=0.003625, maxAngVel=1.142857
+10791.667000	Motor out: 0.498414,0.501586
+10791.672000	angularVelocity	0.003625<<<VAR
+10791.675000	dphi	0.000342<<<VAR
+10843.049000	Target detected:0.536146,0.000841
+10843.071000	targetDistance	0.536146<<<VAR
+10843.074000	targetTrackerAngle	0.000841<<<VAR
+10843.077000	Setting angular vel to: 0.001261.
+10843.080000	emitTwoWheeledEvent: l=0.499448, r=0.500552, linearSpeed=0.080000, angularVel=0.001261, maxAngVel=1.142857
+10843.172000	Motor out: 0.499448,0.500552
+10843.176000	angularVelocity	0.001261<<<VAR
+10843.179000	targetPhi	0.000841<<<VAR
+10852.058000	nWorld = 69
+10852.071000	distancePred	0.537777<<<VAR
+10852.074000	Running: AbstractTask::CloseObjectDetector::detect.
+10852.078000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10852.080000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10852.082000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.406317, bodyflag=0
+10852.085000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10852.088000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.316597, bodyflag=0
+10852.090000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10852.092000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310645, bodyflag=0
+10852.095000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10852.097000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.310645, bodyflag=0
+10868.239000	targetTrackerAngle	0.002649<<<VAR
+10868.270000	Setting angular vel to: 0.003973.
+10868.274000	emitTwoWheeledEvent: l=0.498262, r=0.501738, linearSpeed=0.080000, angularVel=0.003973, maxAngVel=1.142857
+10868.378000	Motor out: 0.498262,0.501738
+10868.383000	angularVelocity	0.003973<<<VAR
+10868.386000	dphi	-0.001808<<<VAR
+10942.795000	Target detected:0.526312,0.004000
+10942.818000	targetDistance	0.526312<<<VAR
+10942.821000	targetTrackerAngle	0.004000<<<VAR
+10942.824000	Setting angular vel to: 0.006001.
+10942.827000	emitTwoWheeledEvent: l=0.497375, r=0.502625, linearSpeed=0.080000, angularVel=0.006001, maxAngVel=1.142857
+10942.911000	Motor out: 0.497375,0.502625
+10942.915000	angularVelocity	0.006001<<<VAR
+10942.917000	targetPhi	0.004000<<<VAR
+10943.905000	targetTrackerAngle	0.004831<<<VAR
+10943.912000	Setting angular vel to: 0.007247.
+10943.914000	emitTwoWheeledEvent: l=0.496830, r=0.503170, linearSpeed=0.080000, angularVel=0.007247, maxAngVel=1.142857
+10943.962000	Motor out: 0.496830,0.503170
+10943.966000	angularVelocity	0.007247<<<VAR
+10943.968000	dphi	-0.000831<<<VAR
+10954.279000	nWorld = 70
+10954.289000	distancePred	0.527913<<<VAR
+10954.292000	Running: AbstractTask::CloseObjectDetector::detect.
+10954.295000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10954.298000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10954.300000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.405479, bodyflag=0
+10954.303000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10954.305000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.316623, bodyflag=0
+10954.308000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+10954.310000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.311448, bodyflag=0
+11020.052000	targetTrackerAngle	0.002485<<<VAR
+11020.072000	Setting angular vel to: 0.003728.
+11020.075000	emitTwoWheeledEvent: l=0.498369, r=0.501631, linearSpeed=0.080000, angularVel=0.003728, maxAngVel=1.142857
+11020.158000	Motor out: 0.498369,0.501631
+11020.162000	angularVelocity	0.003728<<<VAR
+11020.165000	dphi	0.002346<<<VAR
+11041.655000	Target detected:0.517973,0.004790
+11041.675000	targetDistance	0.517973<<<VAR
+11041.679000	targetTrackerAngle	0.004790<<<VAR
+11041.681000	Setting angular vel to: 0.007184.
+11041.684000	emitTwoWheeledEvent: l=0.496857, r=0.503143, linearSpeed=0.080000, angularVel=0.007184, maxAngVel=1.142857
+11041.771000	Motor out: 0.496857,0.503143
+11041.775000	angularVelocity	0.007184<<<VAR
+11041.778000	targetPhi	0.004790<<<VAR
+11056.289000	nWorld = 71
+11056.301000	distancePred	0.519179<<<VAR
+11056.305000	Running: AbstractTask::CloseObjectDetector::detect.
+11056.308000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11056.310000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11056.313000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.401182, bodyflag=0
+11056.316000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11056.318000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.321500, bodyflag=0
+11056.320000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11056.322000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.312570, bodyflag=0
+11056.325000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11056.327000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.312570, bodyflag=0
+11096.296000	targetTrackerAngle	0.004741<<<VAR
+11096.316000	Setting angular vel to: 0.007111.
+11096.320000	emitTwoWheeledEvent: l=0.496889, r=0.503111, linearSpeed=0.080000, angularVel=0.007111, maxAngVel=1.142857
+11096.411000	Motor out: 0.496889,0.503111
+11096.415000	angularVelocity	0.007111<<<VAR
+11096.418000	dphi	0.000049<<<VAR
+11146.567000	Target detected:0.508338,0.000313
+11146.590000	targetDistance	0.508338<<<VAR
+11146.594000	targetTrackerAngle	0.000313<<<VAR
+11146.597000	Setting angular vel to: 0.000470.
+11146.599000	emitTwoWheeledEvent: l=0.499794, r=0.500206, linearSpeed=0.080000, angularVel=0.000470, maxAngVel=1.142857
+11146.692000	Motor out: 0.499794,0.500206
+11146.696000	angularVelocity	0.000470<<<VAR
+11146.699000	targetPhi	0.000313<<<VAR
+11150.494000	nWorld = 72
+11150.508000	distancePred	0.509728<<<VAR
+11150.512000	Running: AbstractTask::CloseObjectDetector::detect.
+11150.515000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11150.518000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.396538, bodyflag=0
+11150.520000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11150.523000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11150.525000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.322943, bodyflag=0
+11150.527000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11150.529000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.314006, bodyflag=0
+11172.454000	targetTrackerAngle	0.006275<<<VAR
+11172.476000	Setting angular vel to: 0.009413.
+11172.479000	emitTwoWheeledEvent: l=0.495882, r=0.504118, linearSpeed=0.080000, angularVel=0.009413, maxAngVel=1.142857
+11172.564000	Motor out: 0.495882,0.504118
+11172.568000	angularVelocity	0.009413<<<VAR
+11172.571000	dphi	-0.005962<<<VAR
+11245.881000	Target detected:0.502379,0.009488
+11245.904000	targetDistance	0.502379<<<VAR
+11245.908000	targetTrackerAngle	0.009488<<<VAR
+11245.911000	Setting angular vel to: 0.014233.
+11245.914000	emitTwoWheeledEvent: l=0.493773, r=0.506227, linearSpeed=0.080000, angularVel=0.014233, maxAngVel=1.142857
+11246.009000	Motor out: 0.493773,0.506227
+11246.013000	angularVelocity	0.014233<<<VAR
+11246.016000	targetPhi	0.009488<<<VAR
+11248.586000	targetTrackerAngle	0.006898<<<VAR
+11248.596000	Setting angular vel to: 0.010348.
+11248.599000	emitTwoWheeledEvent: l=0.495473, r=0.504527, linearSpeed=0.080000, angularVel=0.010348, maxAngVel=1.142857
+11248.659000	Motor out: 0.495473,0.504527
+11248.663000	angularVelocity	0.010348<<<VAR
+11248.665000	dphi	0.002590<<<VAR
+11252.777000	nWorld = 73
+11252.789000	distancePred	0.503098<<<VAR
+11252.793000	Running: AbstractTask::CloseObjectDetector::detect.
+11252.796000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11252.799000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11252.801000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.396419, bodyflag=0
+11252.804000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11252.806000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.326085, bodyflag=0
+11252.808000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11252.810000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.325576, bodyflag=0
+11324.744000	targetTrackerAngle	0.004944<<<VAR
+11324.766000	Setting angular vel to: 0.007415.
+11324.769000	emitTwoWheeledEvent: l=0.496756, r=0.503244, linearSpeed=0.080000, angularVel=0.007415, maxAngVel=1.142857
+11324.852000	Motor out: 0.496756,0.503244
+11324.856000	angularVelocity	0.007415<<<VAR
+11324.859000	dphi	0.001955<<<VAR
+11346.130000	Target detected:0.492866,0.003223
+11346.152000	targetDistance	0.492866<<<VAR
+11346.155000	targetTrackerAngle	0.003223<<<VAR
+11346.158000	Setting angular vel to: 0.004834.
+11346.161000	emitTwoWheeledEvent: l=0.497885, r=0.502115, linearSpeed=0.080000, angularVel=0.004834, maxAngVel=1.142857
+11346.248000	Motor out: 0.497885,0.502115
+11346.252000	angularVelocity	0.004834<<<VAR
+11346.254000	targetPhi	0.003223<<<VAR
+11354.785000	nWorld = 74
+11354.797000	distancePred	0.493912<<<VAR
+11354.800000	Running: AbstractTask::CloseObjectDetector::detect.
+11354.804000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11354.806000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11354.808000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.393901, bodyflag=0
+11354.811000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11354.813000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.333636, bodyflag=0
+11354.816000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11354.818000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.317805, bodyflag=0
+11354.820000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11354.822000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.327567, bodyflag=0
+11400.951000	targetTrackerAngle	0.000632<<<VAR
+11400.973000	Setting angular vel to: 0.000949.
+11400.976000	emitTwoWheeledEvent: l=0.499585, r=0.500415, linearSpeed=0.080000, angularVel=0.000949, maxAngVel=1.142857
+11401.064000	Motor out: 0.499585,0.500415
+11401.069000	angularVelocity	0.000949<<<VAR
+11401.072000	dphi	0.002590<<<VAR
+11444.753000	Target detected:0.482656,0.001173
+11444.775000	targetDistance	0.482656<<<VAR
+11444.778000	targetTrackerAngle	0.001173<<<VAR
+11444.781000	Setting angular vel to: 0.001760.
+11444.784000	emitTwoWheeledEvent: l=0.499230, r=0.500770, linearSpeed=0.080000, angularVel=0.001760, maxAngVel=1.142857
+11444.917000	Motor out: 0.499230,0.500770
+11444.921000	angularVelocity	0.001760<<<VAR
+11444.924000	targetPhi	0.001173<<<VAR
+11448.892000	nWorld = 75
+11448.905000	distancePred	0.483900<<<VAR
+11448.908000	Running: AbstractTask::CloseObjectDetector::detect.
+11448.911000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11448.914000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11448.916000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.395210, bodyflag=0
+11448.919000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11448.921000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.333214, bodyflag=0
+11448.923000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11448.925000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.320156, bodyflag=0
+11477.145000	targetTrackerAngle	-0.004984<<<VAR
+11477.167000	Setting angular vel to: -0.007476.
+11477.171000	emitTwoWheeledEvent: l=0.503271, r=0.496729, linearSpeed=0.080000, angularVel=-0.007476, maxAngVel=1.142857
+11477.262000	Motor out: 0.503271,0.496729
+11477.266000	angularVelocity	-0.007476<<<VAR
+11477.269000	dphi	0.006158<<<VAR
+11546.003000	Targetloc: Contour discarded.
+11550.893000	nWorld = 76
+11550.910000	distancePred	0.480964<<<VAR
+11550.914000	Running: AbstractTask::CloseObjectDetector::detect.
+11550.917000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11550.920000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11550.922000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.392544, bodyflag=0
+11550.925000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11550.927000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.337106, bodyflag=0
+11550.929000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11550.931000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.332415, bodyflag=0
+11553.264000	targetTrackerAngle	-0.007232<<<VAR
+11553.275000	Setting angular vel to: -0.010848.
+11553.278000	emitTwoWheeledEvent: l=0.504746, r=0.495254, linearSpeed=0.080000, angularVel=-0.010848, maxAngVel=1.142857
+11553.353000	Motor out: 0.504746,0.495254
+11553.357000	angularVelocity	-0.010848<<<VAR
+11553.359000	dphi	0.002248<<<VAR
+11629.519000	targetTrackerAngle	-0.008503<<<VAR
+11629.543000	Setting angular vel to: -0.012754.
+11629.546000	emitTwoWheeledEvent: l=0.505580, r=0.494420, linearSpeed=0.080000, angularVel=-0.012754, maxAngVel=1.142857
+11629.633000	Motor out: 0.505580,0.494420
+11629.637000	angularVelocity	-0.012754<<<VAR
+11629.640000	dphi	0.001271<<<VAR
+11645.357000	Target detected:0.466352,-0.012688
+11645.376000	targetDistance	0.466352<<<VAR
+11645.379000	targetTrackerAngle	-0.012688<<<VAR
+11645.382000	Setting angular vel to: -0.019032.
+11645.385000	emitTwoWheeledEvent: l=0.508327, r=0.491673, linearSpeed=0.080000, angularVel=-0.019032, maxAngVel=1.142857
+11645.467000	Motor out: 0.508327,0.491673
+11645.471000	angularVelocity	-0.019032<<<VAR
+11645.473000	targetPhi	-0.012688<<<VAR
+11653.238000	nWorld = 77
+11653.252000	distancePred	0.467886<<<VAR
+11653.256000	Running: AbstractTask::CloseObjectDetector::detect.
+11653.259000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11653.262000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11653.264000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.388940, bodyflag=0
+11653.267000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11653.269000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.342126, bodyflag=0
+11653.271000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11653.274000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.325730, bodyflag=0
+11653.276000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11653.278000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.335261, bodyflag=0
+11705.682000	targetTrackerAngle	-0.012786<<<VAR
+11705.705000	Setting angular vel to: -0.019179.
+11705.708000	emitTwoWheeledEvent: l=0.508391, r=0.491609, linearSpeed=0.080000, angularVel=-0.019179, maxAngVel=1.142857
+11705.794000	Motor out: 0.508391,0.491609
+11705.798000	angularVelocity	-0.019179<<<VAR
+11705.801000	dphi	0.000098<<<VAR
+11746.437000	Target detected:0.456707,-0.014752
+11746.459000	targetDistance	0.456707<<<VAR
+11746.463000	targetTrackerAngle	-0.014752<<<VAR
+11746.465000	Setting angular vel to: -0.022129.
+11746.468000	emitTwoWheeledEvent: l=0.509681, r=0.490319, linearSpeed=0.080000, angularVel=-0.022129, maxAngVel=1.142857
+11746.565000	Motor out: 0.509681,0.490319
+11746.569000	angularVelocity	-0.022129<<<VAR
+11746.571000	targetPhi	-0.014752<<<VAR
+11747.339000	nWorld = 78
+11747.353000	distancePred	0.457908<<<VAR
+11747.356000	Running: AbstractTask::CloseObjectDetector::detect.
+11747.360000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11747.362000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11747.364000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.388812, bodyflag=0
+11747.367000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11747.369000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.344420, bodyflag=0
+11747.372000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11747.374000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.328938, bodyflag=0
+11747.377000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11747.379000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.338378, bodyflag=0
+11781.834000	targetTrackerAngle	-0.008155<<<VAR
+11781.857000	Setting angular vel to: -0.012233.
+11781.860000	emitTwoWheeledEvent: l=0.505352, r=0.494648, linearSpeed=0.080000, angularVel=-0.012233, maxAngVel=1.142857
+11781.944000	Motor out: 0.505352,0.494648
+11781.949000	angularVelocity	-0.012233<<<VAR
+11781.951000	dphi	-0.006597<<<VAR
+11845.246000	Target detected:0.447518,-0.005733
+11845.270000	targetDistance	0.447518<<<VAR
+11845.273000	targetTrackerAngle	-0.005733<<<VAR
+11845.276000	Setting angular vel to: -0.008599.
+11845.279000	emitTwoWheeledEvent: l=0.503762, r=0.496238, linearSpeed=0.080000, angularVel=-0.008599, maxAngVel=1.142857
+11845.374000	Motor out: 0.503762,0.496238
+11845.378000	angularVelocity	-0.008599<<<VAR
+11845.380000	targetPhi	-0.005733<<<VAR
+11849.613000	nWorld = 79
+11849.628000	distancePred	0.448380<<<VAR
+11849.632000	Running: AbstractTask::CloseObjectDetector::detect.
+11849.634000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11849.637000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11849.639000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.387980, bodyflag=0
+11849.642000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11849.644000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.351177, bodyflag=0
+11849.647000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11849.649000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.340037, bodyflag=0
+11857.959000	targetTrackerAngle	0.003357<<<VAR
+11857.970000	Setting angular vel to: 0.005036.
+11857.973000	emitTwoWheeledEvent: l=0.497797, r=0.502203, linearSpeed=0.080000, angularVel=0.005036, maxAngVel=1.142857
+11858.038000	Motor out: 0.497797,0.502203
+11858.042000	angularVelocity	0.005036<<<VAR
+11858.045000	dphi	-0.009090<<<VAR
+11934.174000	targetTrackerAngle	0.011518<<<VAR
+11934.197000	Setting angular vel to: 0.017277.
+11934.200000	emitTwoWheeledEvent: l=0.492441, r=0.507559, linearSpeed=0.080000, angularVel=0.017277, maxAngVel=1.142857
+11934.285000	Motor out: 0.492441,0.507559
+11934.289000	angularVelocity	0.017277<<<VAR
+11934.292000	dphi	-0.008161<<<VAR
+11945.124000	Targetloc: Contour discarded.
+11951.594000	nWorld = 80
+11951.607000	distancePred	0.444373<<<VAR
+11951.611000	Running: AbstractTask::CloseObjectDetector::detect.
+11951.615000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11951.617000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11951.619000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.386787, bodyflag=0
+11951.622000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11951.624000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.353515, bodyflag=0
+11951.627000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+11951.629000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.341760, bodyflag=0
+12010.370000	targetTrackerAngle	0.013668<<<VAR
+12010.421000	Setting angular vel to: 0.020503.
+12010.425000	emitTwoWheeledEvent: l=0.491030, r=0.508970, linearSpeed=0.080000, angularVel=0.020503, maxAngVel=1.142857
+12010.548000	Motor out: 0.491030,0.508970
+12010.555000	angularVelocity	0.020503<<<VAR
+12010.558000	dphi	-0.002150<<<VAR
+12045.679000	nWorld = 81
+12045.700000	distancePred	0.440676<<<VAR
+12045.704000	Running: AbstractTask::CloseObjectDetector::detect.
+12045.708000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12045.710000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12045.712000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.383310, bodyflag=0
+12045.715000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12045.717000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.357302, bodyflag=0
+12045.720000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12045.722000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.345398, bodyflag=0
+12045.998000	Target detected:0.426856,0.017743
+12046.012000	targetDistance	0.426856<<<VAR
+12046.015000	targetTrackerAngle	0.017743<<<VAR
+12046.018000	Setting angular vel to: 0.026614.
+12046.021000	emitTwoWheeledEvent: l=0.488356, r=0.511644, linearSpeed=0.080000, angularVel=0.026614, maxAngVel=1.142857
+12046.118000	Motor out: 0.488356,0.511644
+12046.122000	angularVelocity	0.026614<<<VAR
+12046.125000	targetPhi	0.017743<<<VAR
+12086.504000	targetTrackerAngle	0.023900<<<VAR
+12086.526000	Setting angular vel to: 0.035850.
+12086.529000	emitTwoWheeledEvent: l=0.484315, r=0.515684, linearSpeed=0.080000, angularVel=0.035850, maxAngVel=1.142857
+12086.613000	Motor out: 0.484315,0.515684
+12086.617000	angularVelocity	0.035850<<<VAR
+12086.620000	dphi	-0.006158<<<VAR
+12145.971000	Targetloc: Contour discarded.
+12147.905000	nWorld = 82
+12147.918000	distancePred	0.424573<<<VAR
+12147.922000	Running: AbstractTask::CloseObjectDetector::detect.
+12147.926000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12147.928000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12147.930000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.382152, bodyflag=0
+12147.933000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12147.935000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.365308, bodyflag=0
+12147.947000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12147.950000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.349285, bodyflag=0
+12147.952000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12147.954000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.349285, bodyflag=0
+12165.587000	targetTrackerAngle	0.025220<<<VAR
+12165.608000	Setting angular vel to: 0.037830.
+12165.611000	emitTwoWheeledEvent: l=0.483450, r=0.516550, linearSpeed=0.080000, angularVel=0.037830, maxAngVel=1.142857
+12165.697000	Motor out: 0.483450,0.516550
+12165.701000	angularVelocity	0.037830<<<VAR
+12165.703000	dphi	-0.001319<<<VAR
+12238.887000	targetTrackerAngle	0.026441<<<VAR
+12238.910000	Setting angular vel to: 0.039662.
+12238.914000	emitTwoWheeledEvent: l=0.482648, r=0.517352, linearSpeed=0.080000, angularVel=0.039662, maxAngVel=1.142857
+12238.999000	Motor out: 0.482648,0.517352
+12239.003000	angularVelocity	0.039662<<<VAR
+12239.006000	dphi	-0.001222<<<VAR
+12249.233000	Target detected:0.408718,0.029658
+12249.250000	targetDistance	0.408718<<<VAR
+12249.253000	targetTrackerAngle	0.029658<<<VAR
+12249.256000	Setting angular vel to: 0.044488.
+12249.259000	emitTwoWheeledEvent: l=0.480537, r=0.519463, linearSpeed=0.080000, angularVel=0.044488, maxAngVel=1.142857
+12249.340000	Motor out: 0.480537,0.519463
+12249.344000	angularVelocity	0.044488<<<VAR
+12249.347000	targetPhi	0.029658<<<VAR
+12250.175000	nWorld = 83
+12250.186000	distancePred	0.410405<<<VAR
+12250.190000	Running: AbstractTask::CloseObjectDetector::detect.
+12250.193000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12250.196000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12250.198000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.381019, bodyflag=0
+12250.201000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12250.203000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.369554, bodyflag=0
+12250.205000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12250.208000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.353412, bodyflag=0
+12250.210000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12250.212000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.358469, bodyflag=0
+12315.061000	targetTrackerAngle	0.026873<<<VAR
+12315.083000	Setting angular vel to: 0.040309.
+12315.087000	emitTwoWheeledEvent: l=0.482365, r=0.517635, linearSpeed=0.080000, angularVel=0.040309, maxAngVel=1.142857
+12315.175000	Motor out: 0.482365,0.517635
+12315.178000	angularVelocity	0.040309<<<VAR
+12315.181000	dphi	0.002786<<<VAR
+12344.379000	nWorld = 84
+12344.401000	distancePred	0.406112<<<VAR
+12344.405000	Running: AbstractTask::CloseObjectDetector::detect.
+12344.409000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12344.411000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12344.413000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.380532, bodyflag=0
+12344.416000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12344.418000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.373747, bodyflag=0
+12346.651000	Target detected:0.398178,0.030861
+12346.666000	targetDistance	0.398178<<<VAR
+12346.670000	targetTrackerAngle	0.030861<<<VAR
+12346.673000	Setting angular vel to: 0.046291.
+12346.675000	emitTwoWheeledEvent: l=0.479748, r=0.520252, linearSpeed=0.080000, angularVel=0.046291, maxAngVel=1.142857
+12346.771000	Motor out: 0.479748,0.520252
+12346.775000	angularVelocity	0.046291<<<VAR
+12346.778000	targetPhi	0.030861<<<VAR
+12391.202000	targetTrackerAngle	0.024214<<<VAR
+12391.225000	Setting angular vel to: 0.036321.
+12391.228000	emitTwoWheeledEvent: l=0.484109, r=0.515891, linearSpeed=0.080000, angularVel=0.036321, maxAngVel=1.142857
+12391.308000	Motor out: 0.484109,0.515891
+12391.312000	angularVelocity	0.036321<<<VAR
+12391.314000	dphi	0.006646<<<VAR
+12445.750000	Targetloc: Contour discarded.
+12446.235000	nWorld = 85
+12446.249000	distancePred	0.394415<<<VAR
+12446.253000	Running: AbstractTask::CloseObjectDetector::detect.
+12446.256000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12446.258000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.379491, bodyflag=0
+12446.261000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12446.263000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.366776, bodyflag=0
+12446.266000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12446.268000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12446.270000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.377994, bodyflag=0
+12467.724000	targetTrackerAngle	0.021624<<<VAR
+12467.746000	Setting angular vel to: 0.032436.
+12467.750000	emitTwoWheeledEvent: l=0.485809, r=0.514191, linearSpeed=0.080000, angularVel=0.032436, maxAngVel=1.142857
+12467.883000	Motor out: 0.485809,0.514191
+12467.891000	angularVelocity	0.032436<<<VAR
+12467.894000	dphi	0.002590<<<VAR
+12543.576000	targetTrackerAngle	0.029639<<<VAR
+12543.595000	Setting angular vel to: 0.044458.
+12543.598000	emitTwoWheeledEvent: l=0.480550, r=0.519450, linearSpeed=0.080000, angularVel=0.044458, maxAngVel=1.142857
+12543.676000	Motor out: 0.480550,0.519450
+12543.679000	angularVelocity	0.044458<<<VAR
+12543.682000	dphi	-0.008015<<<VAR
+12547.040000	Target detected:0.383039,0.016834
+12547.056000	targetDistance	0.383039<<<VAR
+12547.059000	targetTrackerAngle	0.016834<<<VAR
+12547.062000	Setting angular vel to: 0.025251.
+12547.065000	emitTwoWheeledEvent: l=0.488953, r=0.511047, linearSpeed=0.080000, angularVel=0.025251, maxAngVel=1.142857
+12547.147000	Motor out: 0.488953,0.511047
+12547.151000	angularVelocity	0.025251<<<VAR
+12547.154000	targetPhi	0.016834<<<VAR
+12548.603000	nWorld = 86
+12548.616000	distancePred	0.383915<<<VAR
+12548.620000	Running: AbstractTask::CloseObjectDetector::detect.
+12548.623000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12548.626000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12548.628000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.376857, bodyflag=0
+12548.631000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12548.633000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.387105, bodyflag=0
+12548.636000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12548.638000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.367151, bodyflag=0
+12548.640000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12548.642000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.375899, bodyflag=0
+12619.732000	targetTrackerAngle	0.013071<<<VAR
+12619.754000	Setting angular vel to: 0.019607.
+12619.757000	emitTwoWheeledEvent: l=0.491422, r=0.508578, linearSpeed=0.080000, angularVel=0.019607, maxAngVel=1.142857
+12619.839000	Motor out: 0.491422,0.508578
+12619.843000	angularVelocity	0.019607<<<VAR
+12619.845000	dphi	0.003763<<<VAR
+12646.888000	Targetloc: Contour discarded.
+12650.441000	nWorld = 87
+12650.456000	distancePred	0.378704<<<VAR
+12650.460000	Running: AbstractTask::CloseObjectDetector::detect.
+12650.464000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12650.466000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.377020, bodyflag=0
+12650.469000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12650.471000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12650.474000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.400893, bodyflag=0
+12696.034000	targetTrackerAngle	0.009455<<<VAR
+12696.055000	Setting angular vel to: 0.014182.
+12696.058000	emitTwoWheeledEvent: l=0.493795, r=0.506205, linearSpeed=0.080000, angularVel=0.014182, maxAngVel=1.142857
+12696.148000	Motor out: 0.493795,0.506205
+12696.153000	angularVelocity	0.014182<<<VAR
+12696.156000	dphi	0.003616<<<VAR
+12746.515000	Targetloc: Contour discarded.
+12752.923000	nWorld = 88
+12752.936000	distancePred	0.373459<<<VAR
+12752.941000	Running: AbstractTask::CloseObjectDetector::detect.
+12752.944000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12752.947000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12752.949000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.372921, bodyflag=0
+12752.952000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12752.955000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.406285, bodyflag=0
+12772.114000	targetTrackerAngle	0.008135<<<VAR
+12772.134000	Setting angular vel to: 0.012203.
+12772.138000	emitTwoWheeledEvent: l=0.494661, r=0.505339, linearSpeed=0.080000, angularVel=0.012203, maxAngVel=1.142857
+12772.224000	Motor out: 0.494661,0.505339
+12772.228000	angularVelocity	0.012203<<<VAR
+12772.230000	dphi	0.001319<<<VAR
+12847.221000	Target detected:0.355087,0.014768
+12847.245000	targetDistance	0.355087<<<VAR
+12847.248000	targetTrackerAngle	0.014768<<<VAR
+12847.251000	Setting angular vel to: 0.022151.
+12847.254000	emitTwoWheeledEvent: l=0.490309, r=0.509691, linearSpeed=0.080000, angularVel=0.022151, maxAngVel=1.142857
+12847.371000	Motor out: 0.490309,0.509691
+12847.376000	angularVelocity	0.022151<<<VAR
+12847.386000	targetPhi	0.014768<<<VAR
+12848.275000	targetTrackerAngle	0.017553<<<VAR
+12848.286000	Setting angular vel to: 0.026330.
+12848.289000	emitTwoWheeledEvent: l=0.488481, r=0.511519, linearSpeed=0.080000, angularVel=0.026330, maxAngVel=1.142857
+12848.348000	Motor out: 0.488481,0.511519
+12848.352000	angularVelocity	0.026330<<<VAR
+12848.355000	dphi	-0.002786<<<VAR
+12854.704000	nWorld = 89
+12854.715000	distancePred	0.356720<<<VAR
+12854.719000	Running: AbstractTask::CloseObjectDetector::detect.
+12854.722000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12854.725000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12854.727000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.371845, bodyflag=0
+12854.730000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12854.733000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.411850, bodyflag=0
+12924.445000	targetTrackerAngle	0.018140<<<VAR
+12924.468000	Setting angular vel to: 0.027209.
+12924.471000	emitTwoWheeledEvent: l=0.488096, r=0.511904, linearSpeed=0.080000, angularVel=0.027209, maxAngVel=1.142857
+12924.554000	Motor out: 0.488096,0.511904
+12924.558000	angularVelocity	0.027209<<<VAR
+12924.561000	dphi	-0.000586<<<VAR
+12947.033000	Target detected:0.345388,0.018596
+12947.055000	targetDistance	0.345388<<<VAR
+12947.058000	targetTrackerAngle	0.018596<<<VAR
+12947.061000	Setting angular vel to: 0.027893.
+12947.064000	emitTwoWheeledEvent: l=0.487797, r=0.512203, linearSpeed=0.080000, angularVel=0.027893, maxAngVel=1.142857
+12947.158000	Motor out: 0.487797,0.512203
+12947.162000	angularVelocity	0.027893<<<VAR
+12947.164000	targetPhi	0.018596<<<VAR
+12949.163000	nWorld = 90
+12949.177000	distancePred	0.346227<<<VAR
+12949.181000	Running: AbstractTask::CloseObjectDetector::detect.
+12949.184000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12949.186000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.372419, bodyflag=0
+12949.189000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12949.192000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12949.194000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.383661, bodyflag=0
+12949.196000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+12949.198000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.417580, bodyflag=0
+13000.642000	targetTrackerAngle	0.021723<<<VAR
+13000.664000	Setting angular vel to: 0.032585.
+13000.667000	emitTwoWheeledEvent: l=0.485744, r=0.514256, linearSpeed=0.080000, angularVel=0.032585, maxAngVel=1.142857
+13000.753000	Motor out: 0.485744,0.514256
+13000.757000	angularVelocity	0.032585<<<VAR
+13000.759000	dphi	-0.003128<<<VAR
+13050.402000	Targetloc: Contour discarded.
+13051.358000	nWorld = 91
+13051.371000	distancePred	0.340439<<<VAR
+13051.376000	Running: AbstractTask::CloseObjectDetector::detect.
+13051.379000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13051.381000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13051.383000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.382426, bodyflag=0
+13051.386000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13051.388000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.371016, bodyflag=0
+13051.391000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13051.393000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.425628, bodyflag=0
+13076.814000	targetTrackerAngle	0.018644<<<VAR
+13076.835000	Setting angular vel to: 0.027967.
+13076.838000	emitTwoWheeledEvent: l=0.487765, r=0.512235, linearSpeed=0.080000, angularVel=0.027967, maxAngVel=1.142857
+13076.924000	Motor out: 0.487765,0.512235
+13076.928000	angularVelocity	0.027967<<<VAR
+13076.930000	dphi	0.003079<<<VAR
+13148.505000	Targetloc: Contour discarded.
+13152.946000	targetTrackerAngle	0.017569<<<VAR
+13152.960000	Setting angular vel to: 0.026354.
+13152.963000	emitTwoWheeledEvent: l=0.488470, r=0.511530, linearSpeed=0.080000, angularVel=0.026354, maxAngVel=1.142857
+13153.037000	Motor out: 0.488470,0.511530
+13153.041000	angularVelocity	0.026354<<<VAR
+13153.043000	dphi	0.001075<<<VAR
+13153.506000	nWorld = 92
+13153.519000	distancePred	0.334654<<<VAR
+13153.523000	Running: AbstractTask::CloseObjectDetector::detect.
+13153.526000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13153.529000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13153.531000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.374833, bodyflag=0
+13153.534000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13153.536000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.369252, bodyflag=0
+13153.538000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13153.540000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.372679, bodyflag=0
+13153.543000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13153.545000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.429143, bodyflag=0
+13229.195000	targetTrackerAngle	0.022554<<<VAR
+13229.215000	Setting angular vel to: 0.033831.
+13229.218000	emitTwoWheeledEvent: l=0.485199, r=0.514801, linearSpeed=0.080000, angularVel=0.033831, maxAngVel=1.142857
+13229.301000	Motor out: 0.485199,0.514801
+13229.305000	angularVelocity	0.033831<<<VAR
+13229.308000	dphi	-0.004985<<<VAR
+13245.157000	Target detected:0.316400,0.020971
+13245.177000	targetDistance	0.316400<<<VAR
+13245.180000	targetTrackerAngle	0.020971<<<VAR
+13245.183000	Setting angular vel to: 0.031457.
+13245.185000	emitTwoWheeledEvent: l=0.486237, r=0.513762, linearSpeed=0.080000, angularVel=0.031457, maxAngVel=1.142857
+13245.274000	Motor out: 0.486237,0.513762
+13245.278000	angularVelocity	0.031457<<<VAR
+13245.280000	targetPhi	0.020971<<<VAR
+13255.607000	nWorld = 93
+13255.618000	distancePred	0.317745<<<VAR
+13255.622000	Running: AbstractTask::CloseObjectDetector::detect.
+13255.625000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13255.627000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.370162, bodyflag=0
+13255.630000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13255.632000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.366742, bodyflag=0
+13255.635000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13255.637000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13255.639000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.356968, bodyflag=0
+13255.642000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13255.644000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.437672, bodyflag=0
+13305.337000	targetTrackerAngle	0.022731<<<VAR
+13305.358000	Setting angular vel to: 0.034096.
+13305.361000	emitTwoWheeledEvent: l=0.485083, r=0.514917, linearSpeed=0.080000, angularVel=0.034096, maxAngVel=1.142857
+13305.446000	Motor out: 0.485083,0.514917
+13305.450000	angularVelocity	0.034096<<<VAR
+13305.452000	dphi	-0.001759<<<VAR
+13346.622000	Targetloc: Contour discarded.
+13357.742000	nWorld = 94
+13357.760000	distancePred	0.311736<<<VAR
+13357.764000	Running: AbstractTask::CloseObjectDetector::detect.
+13357.779000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13357.782000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.368813, bodyflag=0
+13357.785000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13357.787000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13357.789000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.356931, bodyflag=0
+13357.791000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13357.793000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.345145, bodyflag=0
+13357.796000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13357.798000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.441653, bodyflag=0
+13381.511000	targetTrackerAngle	0.026445<<<VAR
+13381.532000	Setting angular vel to: 0.039667.
+13381.535000	emitTwoWheeledEvent: l=0.482646, r=0.517354, linearSpeed=0.080000, angularVel=0.039667, maxAngVel=1.142857
+13381.621000	Motor out: 0.482646,0.517354
+13381.625000	angularVelocity	0.039667<<<VAR
+13381.628000	dphi	-0.003714<<<VAR
+13446.215000	Targetloc: Contour discarded.
+13457.725000	targetTrackerAngle	0.032944<<<VAR
+13457.738000	Setting angular vel to: 0.049417.
+13457.741000	emitTwoWheeledEvent: l=0.478380, r=0.521620, linearSpeed=0.080000, angularVel=0.049417, maxAngVel=1.142857
+13457.838000	Motor out: 0.478380,0.521620
+13457.842000	angularVelocity	0.049417<<<VAR
+13457.845000	dphi	-0.006500<<<VAR
+13459.730000	nWorld = 95
+13459.751000	distancePred	0.305736<<<VAR
+13459.755000	Running: AbstractTask::CloseObjectDetector::detect.
+13459.759000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13459.762000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.364816, bodyflag=0
+13459.765000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13459.768000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13459.770000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.345571, bodyflag=0
+13459.772000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13459.774000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.347131, bodyflag=0
+13459.777000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13459.779000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.451359, bodyflag=0
+13533.877000	targetTrackerAngle	0.032798<<<VAR
+13533.903000	Setting angular vel to: 0.049197.
+13533.907000	emitTwoWheeledEvent: l=0.478476, r=0.521524, linearSpeed=0.080000, angularVel=0.049197, maxAngVel=1.142857
+13534.019000	Motor out: 0.478476,0.521524
+13534.023000	angularVelocity	0.049197<<<VAR
+13534.026000	dphi	0.000147<<<VAR
+13547.642000	Targetloc: Contour discarded.
+13554.262000	nWorld = 96
+13554.276000	distancePred	0.300176<<<VAR
+13554.280000	Running: AbstractTask::CloseObjectDetector::detect.
+13554.284000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13554.286000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.325576, bodyflag=0
+13554.289000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13554.291000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.337343, bodyflag=0
+13554.294000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13554.297000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13554.299000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.362598, bodyflag=0
+13554.301000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13554.303000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.342644, bodyflag=0
+13554.306000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13554.308000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.457739, bodyflag=0
+13610.049000	targetTrackerAngle	0.029181<<<VAR
+13610.097000	Setting angular vel to: 0.043772.
+13610.102000	emitTwoWheeledEvent: l=0.480850, r=0.519150, linearSpeed=0.080000, angularVel=0.043772, maxAngVel=1.142857
+13610.260000	Motor out: 0.480850,0.519150
+13610.267000	angularVelocity	0.043772<<<VAR
+13610.270000	dphi	0.003616<<<VAR
+13648.849000	Target detected:0.278254,0.041580
+13648.873000	targetDistance	0.278254<<<VAR
+13648.876000	targetTrackerAngle	0.041580<<<VAR
+13648.879000	Setting angular vel to: 0.062370.
+13648.882000	emitTwoWheeledEvent: l=0.472713, r=0.527287, linearSpeed=0.080000, angularVel=0.062370, maxAngVel=1.142857
+13648.982000	Motor out: 0.472713,0.527287
+13648.986000	angularVelocity	0.062370<<<VAR
+13648.989000	targetPhi	0.041580<<<VAR
+13656.171000	nWorld = 97
+13656.185000	distancePred	0.280263<<<VAR
+13656.189000	Running: AbstractTask::CloseObjectDetector::detect.
+13656.192000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13656.194000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13656.196000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.343829, bodyflag=0
+13656.199000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13656.201000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.363178, bodyflag=0
+13656.204000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13656.206000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.327567, bodyflag=0
+13656.208000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13656.210000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.465494, bodyflag=0
+13686.226000	targetTrackerAngle	0.040163<<<VAR
+13686.247000	Setting angular vel to: 0.060244.
+13686.250000	emitTwoWheeledEvent: l=0.473643, r=0.526357, linearSpeed=0.080000, angularVel=0.060244, maxAngVel=1.142857
+13686.333000	Motor out: 0.473643,0.526357
+13686.337000	angularVelocity	0.060244<<<VAR
+13686.339000	dphi	0.001417<<<VAR
+13748.835000	Targetloc: Contour discarded.
+13758.152000	nWorld = 98
+13758.167000	distancePred	0.274057<<<VAR
+13758.171000	Running: AbstractTask::CloseObjectDetector::detect.
+13758.174000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13758.177000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13758.179000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.366817, bodyflag=0
+13758.182000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13758.184000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.317805, bodyflag=0
+13758.187000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13758.189000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.335605, bodyflag=0
+13758.191000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13758.193000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.470877, bodyflag=0
+13765.473000	targetTrackerAngle	0.034445<<<VAR
+13765.488000	Setting angular vel to: 0.051668.
+13765.491000	emitTwoWheeledEvent: l=0.477395, r=0.522605, linearSpeed=0.080000, angularVel=0.051668, maxAngVel=1.142857
+13765.585000	Motor out: 0.477395,0.522605
+13765.589000	angularVelocity	0.051668<<<VAR
+13765.592000	dphi	0.005718<<<VAR
+13838.561000	targetTrackerAngle	0.036596<<<VAR
+13838.582000	Setting angular vel to: 0.054893.
+13838.585000	emitTwoWheeledEvent: l=0.475984, r=0.524016, linearSpeed=0.080000, angularVel=0.054893, maxAngVel=1.142857
+13838.667000	Motor out: 0.475984,0.524016
+13838.672000	angularVelocity	0.054893<<<VAR
+13838.674000	dphi	-0.002150<<<VAR
+13850.694000	Targetloc: Contour discarded.
+13852.510000	nWorld = 99
+13852.521000	distancePred	0.268315<<<VAR
+13852.525000	Running: AbstractTask::CloseObjectDetector::detect.
+13852.528000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13852.531000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.364280, bodyflag=0
+13852.534000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13852.536000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13852.538000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.308058, bodyflag=0
+13852.541000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13852.543000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.337083, bodyflag=0
+13852.546000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13852.548000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.479039, bodyflag=0
+13914.748000	targetTrackerAngle	0.033810<<<VAR
+13914.770000	Setting angular vel to: 0.050715.
+13914.773000	emitTwoWheeledEvent: l=0.477812, r=0.522188, linearSpeed=0.080000, angularVel=0.050715, maxAngVel=1.142857
+13914.861000	Motor out: 0.477812,0.522188
+13914.866000	angularVelocity	0.050715<<<VAR
+13914.868000	dphi	0.002786<<<VAR
+13951.136000	Targetloc: Contour discarded.
+13954.664000	nWorld = 100
+13954.682000	distancePred	0.262098<<<VAR
+13954.686000	Running: AbstractTask::CloseObjectDetector::detect.
+13954.689000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13954.692000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.294279, bodyflag=0
+13954.695000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13954.697000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13954.699000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.296142, bodyflag=0
+13954.702000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13954.704000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.323024, bodyflag=0
+13954.706000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13954.709000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.357925, bodyflag=0
+13954.711000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+13954.713000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.480833, bodyflag=0
+13990.923000	targetTrackerAngle	0.029021<<<VAR
+13990.946000	Setting angular vel to: 0.043531.
+13990.949000	emitTwoWheeledEvent: l=0.480955, r=0.519045, linearSpeed=0.080000, angularVel=0.043531, maxAngVel=1.142857
+13991.043000	Motor out: 0.480955,0.519045
+13991.047000	angularVelocity	0.043531<<<VAR
+13991.050000	dphi	0.004789<<<VAR
+14048.732000	nWorld = 101
+14048.755000	distancePred	0.256374<<<VAR
+14048.760000	Running: AbstractTask::CloseObjectDetector::detect.
+14048.763000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14048.766000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.288617, bodyflag=0
+14048.769000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14048.771000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14048.773000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.361508, bodyflag=0
+14048.775000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14048.778000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.325580, bodyflag=0
+14048.780000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14048.782000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.488109, bodyflag=0
+14054.124000	Targetloc: Contour discarded.
+14069.922000	targetTrackerAngle	0.028239<<<VAR
+14069.945000	Setting angular vel to: 0.042358.
+14069.948000	emitTwoWheeledEvent: l=0.481468, r=0.518532, linearSpeed=0.080000, angularVel=0.042358, maxAngVel=1.142857
+14070.043000	Motor out: 0.481468,0.518532
+14070.047000	angularVelocity	0.042358<<<VAR
+14070.050000	dphi	0.000782<<<VAR
+14143.260000	targetTrackerAngle	0.023596<<<VAR
+14143.302000	Setting angular vel to: 0.035394.
+14143.307000	emitTwoWheeledEvent: l=0.484515, r=0.515485, linearSpeed=0.080000, angularVel=0.035394, maxAngVel=1.142857
+14143.470000	Motor out: 0.484515,0.515485
+14143.479000	angularVelocity	0.035394<<<VAR
+14143.481000	dphi	0.004643<<<VAR
+14150.986000	nWorld = 102
+14151.005000	distancePred	0.250152<<<VAR
+14151.009000	Running: AbstractTask::CloseObjectDetector::detect.
+14151.013000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14151.015000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14151.017000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.270647, bodyflag=0
+14151.020000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14151.022000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.360123, bodyflag=0
+14151.025000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14151.027000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.276586, bodyflag=0
+14151.029000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14151.031000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.317163, bodyflag=0
+14151.034000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14151.036000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.495429, bodyflag=0
+14153.246000	Targetloc: Contour discarded.
+14219.413000	targetTrackerAngle	0.021055<<<VAR
+14219.432000	Setting angular vel to: 0.031583.
+14219.435000	emitTwoWheeledEvent: l=0.486183, r=0.513817, linearSpeed=0.080000, angularVel=0.031583, maxAngVel=1.142857
+14219.512000	Motor out: 0.486183,0.513817
+14219.516000	angularVelocity	0.031583<<<VAR
+14219.519000	dphi	0.002541<<<VAR
+14253.041000	nWorld = 103
+14253.065000	distancePred	0.243941<<<VAR
+14253.069000	Running: AbstractTask::CloseObjectDetector::detect.
+14253.073000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14253.075000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14253.077000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.355650, bodyflag=0
+14253.080000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14253.083000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.266833, bodyflag=0
+14253.085000	AbstractTask::CloseObjectDetector: We are close!
+14253.087000	AbstractTask::CloseObjectDetector: In field of view: detected!
+14253.090000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14253.092000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.318064, bodyflag=0
+14253.095000	Running: AbstractTask::CloseObjectDetector::ReportFixture.
+14253.097000	AbstractTask::CloseObjectDetector::ReportFixture: Distance = 0.503965, bodyflag=0
+14253.099000	onTargetDetected in TargetTask: We have arrived. r=0.243939 < 0.294525
+14253.103000	Reactive: onTaskTerminated
+14253.106000	ReactiveConfigurator: TargetReached: stopping.
+14253.110000	emitTwoWheeledEvent: l=0.000000, r=0.000000, linearSpeed=0.000000, angularVel=0.031583, maxAngVel=0.000000
+14253.204000	Motor out: 0.000000,0.000000
+14253.208000	onStart: EndTask
+14255.186000	Targetloc: Contour discarded.
+14295.683000	dphi	-0.005034<<<VAR
+14347.407000	nWorld = 104
+14353.966000	Targetloc: Contour discarded.
+14371.808000	dphi	-0.004789<<<VAR
+14447.995000	dphi	-0.000098<<<VAR
+14449.287000	nWorld = 105
+14455.964000	Targetloc: Contour discarded.
+14524.115000	dphi	-0.000391<<<VAR
+14543.679000	nWorld = 106
+14557.006000	Target detected:0.207608,0.029569
+14557.025000	targetPhi	0.029569<<<VAR
+14600.320000	dphi	-0.000293<<<VAR
+14645.870000	nWorld = 107
+14657.195000	Target detected:0.207373,0.030261
+14657.215000	targetPhi	0.030261<<<VAR
+14676.495000	dphi	-0.000244<<<VAR
+14747.737000	nWorld = 108
+14752.643000	dphi	-0.000049<<<VAR
+14756.823000	Target detected:0.207178,0.030758
+14756.835000	targetPhi	0.030758<<<VAR
+14828.887000	dphi	-0.000000<<<VAR
+14842.012000	nWorld = 109
+14859.836000	Target detected:0.207036,0.030875
+14859.866000	targetPhi	0.030875<<<VAR
+14905.027000	dphi	-0.000000<<<VAR
+14944.197000	nWorld = 110
+14955.514000	Target detected:0.207360,0.031070
+14955.533000	targetPhi	0.031070<<<VAR
+14981.229000	dphi	0.000049<<<VAR
+15046.473000	nWorld = 111
+15055.009000	Target detected:0.207570,0.031180
+15055.026000	targetPhi	0.031180<<<VAR
+15057.348000	dphi	-0.000000<<<VAR
+15133.560000	dphi	-0.000000<<<VAR
+15140.494000	nWorld = 112
+15156.531000	Target detected:0.207523,0.031233
+15156.551000	targetPhi	0.031233<<<VAR
+15209.786000	dphi	-0.000000<<<VAR
+15242.547000	nWorld = 113
+15254.826000	Target detected:0.207439,0.031089
+15254.847000	targetPhi	0.031089<<<VAR
+15285.899000	dphi	-0.000000<<<VAR
+15344.626000	nWorld = 114
+15354.518000	Target detected:0.207353,0.031094
+15354.536000	targetPhi	0.031094<<<VAR
+15364.091000	dphi	-0.000000<<<VAR
+15438.251000	dphi	-0.000000<<<VAR
+15446.969000	nWorld = 115
+15455.413000	Target detected:0.207507,0.031222
+15455.427000	targetPhi	0.031222<<<VAR
+15514.488000	dphi	-0.000000<<<VAR
+15541.102000	nWorld = 116
+15556.432000	Target detected:0.207359,0.031155
+15556.453000	targetPhi	0.031155<<<VAR
+15590.582000	dphi	-0.000000<<<VAR
+15643.235000	nWorld = 117
+15656.009000	Target detected:0.207486,0.031237
+15656.038000	targetPhi	0.031237<<<VAR
+15667.449000	dphi	-0.000000<<<VAR
+15742.950000	dphi	-0.000000<<<VAR
+15745.346000	nWorld = 118
+15755.550000	Target detected:0.207357,0.031127
+15755.566000	targetPhi	0.031127<<<VAR
+15819.134000	dphi	-0.000000<<<VAR
+15847.475000	nWorld = 119
+15854.306000	Target detected:0.207508,0.031222
+15854.322000	targetPhi	0.031222<<<VAR
+15895.359000	dphi	0.000049<<<VAR
+15941.502000	nWorld = 120
+15957.005000	Target detected:0.207303,0.031122
+15957.027000	targetPhi	0.031122<<<VAR
+15971.517000	dphi	-0.000000<<<VAR
+16043.683000	nWorld = 121
+16047.665000	dphi	0.000049<<<VAR
+16058.927000	Target detected:0.208258,0.030840
+16058.947000	targetPhi	0.030840<<<VAR
+16123.799000	dphi	0.000049<<<VAR
+16145.769000	nWorld = 122
+16154.751000	Target detected:0.207429,0.031123
+16154.770000	targetPhi	0.031123<<<VAR
+16200.003000	dphi	0.000049<<<VAR
+16248.120000	nWorld = 123
+16254.238000	Target detected:0.207327,0.031135
+16254.255000	targetPhi	0.031135<<<VAR
+16276.189000	dphi	0.000049<<<VAR
+16342.209000	nWorld = 124
+16352.333000	dphi	-0.000000<<<VAR
+16356.607000	Target detected:0.207338,0.031168
+16356.623000	targetPhi	0.031168<<<VAR
+16428.571000	dphi	-0.000000<<<VAR
+16444.066000	nWorld = 125
+16459.380000	Target detected:0.207506,0.031225
+16459.412000	targetPhi	0.031225<<<VAR
+16504.732000	dphi	-0.000000<<<VAR
+16546.266000	nWorld = 126
+16557.391000	Target detected:0.207541,0.031222
+16557.412000	targetPhi	0.031222<<<VAR
+16580.893000	dphi	-0.000000<<<VAR
+16640.595000	nWorld = 127
+16655.340000	Target detected:0.207370,0.031161
+16655.361000	targetPhi	0.031161<<<VAR
+16657.035000	dphi	0.000049<<<VAR
+16733.295000	dphi	-0.000000<<<VAR
+16742.763000	nWorld = 128
+16754.710000	Target detected:0.207357,0.031157
+16754.730000	targetPhi	0.031157<<<VAR
+16809.474000	dphi	0.000049<<<VAR
+16844.611000	nWorld = 129
+16855.551000	Target detected:0.207388,0.031150
+16855.570000	targetPhi	0.031150<<<VAR
+16885.604000	dphi	0.000049<<<VAR
+16946.928000	nWorld = 130
+16955.383000	Target detected:0.207481,0.031241
+16955.399000	targetPhi	0.031241<<<VAR
+16964.927000	dphi	-0.000000<<<VAR
+17037.951000	dphi	-0.000000<<<VAR
+17041.185000	nWorld = 131
+17056.229000	Target detected:0.207389,0.031149
+17056.249000	targetPhi	0.031149<<<VAR
+17114.139000	dphi	0.000049<<<VAR
+17143.294000	nWorld = 132
+17157.326000	Target detected:0.207418,0.031116
+17157.347000	targetPhi	0.031116<<<VAR
+17190.272000	dphi	-0.000000<<<VAR
+17245.433000	nWorld = 133
+17257.444000	Target detected:0.207388,0.031151
+17257.465000	targetPhi	0.031151<<<VAR
+17266.655000	dphi	-0.000000<<<VAR
+17342.637000	dphi	0.000049<<<VAR
+17347.309000	nWorld = 134
+17356.267000	Target detected:0.207358,0.031157
+17356.284000	targetPhi	0.031157<<<VAR
+17418.822000	dphi	-0.000000<<<VAR
+17441.630000	nWorld = 135
+17458.124000	Target detected:0.207335,0.031173
+17458.145000	targetPhi	0.031173<<<VAR
+17495.067000	dphi	-0.000000<<<VAR
+17543.719000	nWorld = 136
+17560.072000	Target detected:0.207367,0.031164
+17560.101000	targetPhi	0.031164<<<VAR
+17571.347000	dphi	0.000049<<<VAR
+17645.980000	nWorld = 137
+17647.351000	dphi	-0.000000<<<VAR
+17658.885000	Target detected:0.207388,0.031490
+17658.903000	targetPhi	0.031490<<<VAR
+17723.484000	dphi	-0.000000<<<VAR
+17740.240000	nWorld = 138
+17757.398000	Target detected:0.207385,0.031150
+17757.419000	targetPhi	0.031150<<<VAR
+17799.701000	dphi	0.000049<<<VAR
+17842.359000	nWorld = 139
+17859.565000	Target detected:0.207363,0.031165
+17859.598000	targetPhi	0.031165<<<VAR
+17875.874000	dphi	-0.000000<<<VAR
+17944.453000	nWorld = 140
+17952.033000	dphi	-0.000000<<<VAR
+17958.197000	Target detected:0.207384,0.031151
+17958.210000	targetPhi	0.031151<<<VAR
+18028.294000	dphi	0.000049<<<VAR
+18046.238000	nWorld = 141
+18057.782000	Target detected:0.207356,0.030777
+18057.801000	targetPhi	0.030777<<<VAR
+18104.396000	dphi	0.000049<<<VAR
+18140.598000	nWorld = 142
+18155.941000	Target detected:0.207367,0.031163
+18155.962000	targetPhi	0.031163<<<VAR
+18180.581000	dphi	-0.000000<<<VAR
+18242.715000	nWorld = 143
+18256.726000	dphi	-0.000000<<<VAR
+18259.252000	Target detected:0.207387,0.031491
+18259.272000	targetPhi	0.031491<<<VAR
+18332.925000	dphi	-0.000000<<<VAR
+18344.899000	nWorld = 144
+18359.661000	Target detected:0.207497,0.031250
+18359.701000	targetPhi	0.031250<<<VAR
+18409.161000	dphi	-0.000000<<<VAR
+18439.228000	nWorld = 145
+18455.179000	Target detected:0.207478,0.031263
+18455.201000	targetPhi	0.031263<<<VAR
+18485.265000	dphi	0.000049<<<VAR
+18540.955000	nWorld = 146
+18555.277000	Target detected:0.207368,0.031165
+18555.296000	targetPhi	0.031165<<<VAR
+18561.477000	dphi	-0.000000<<<VAR
+18637.634000	dphi	0.000049<<<VAR
+18643.122000	nWorld = 147
+18657.329000	Target detected:0.207369,0.031506
+18657.350000	targetPhi	0.031506<<<VAR
+18713.802000	dphi	0.000049<<<VAR
+18745.158000	nWorld = 148
+18754.938000	Target detected:0.207367,0.031163
+18754.955000	targetPhi	0.031163<<<VAR
+18790.022000	dphi	0.000049<<<VAR
+18839.565000	nWorld = 149
+18856.592000	Target detected:0.207365,0.031165
+18856.614000	targetPhi	0.031165<<<VAR
+18866.194000	dphi	-0.000000<<<VAR
+18941.787000	nWorld = 150
+18942.331000	dphi	-0.000000<<<VAR
+18955.475000	Target detected:0.207367,0.031163
+18955.493000	targetPhi	0.031163<<<VAR
+19018.496000	dphi	-0.000000<<<VAR
+19043.836000	nWorld = 151
+19056.425000	Target detected:0.207478,0.031263
+19056.446000	targetPhi	0.031263<<<VAR
+19094.748000	dphi	0.000049<<<VAR
+19146.036000	nWorld = 152
+19160.208000	Target detected:0.208266,0.030936
+19160.237000	targetPhi	0.030936<<<VAR
+19170.988000	dphi	0.000049<<<VAR
+19240.054000	nWorld = 153
+19247.082000	dphi	-0.000000<<<VAR
+19257.071000	Target detected:0.207485,0.031240
+19257.087000	targetPhi	0.031240<<<VAR
+19323.181000	dphi	-0.000000<<<VAR
+19342.228000	nWorld = 154
+19357.709000	Target detected:0.207497,0.031251
+19357.730000	targetPhi	0.031251<<<VAR
+19399.386000	dphi	-0.000000<<<VAR
+19444.492000	nWorld = 155
+19459.966000	Target detected:0.207410,0.031137
+19459.986000	targetPhi	0.031137<<<VAR
+19742.168000	END
