@@ -1,6 +1,6 @@
 #include "LSM6DSOX.h"
 #include "c1lidarrpi.h"
-#include "lib/configurator.h"
+#include "lib/configurator_reactive.h"
 #include "lib/const.h"
 #include "lib/debug.h"
 #include "lib/targetloc.h"
