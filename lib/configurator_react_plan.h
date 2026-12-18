@@ -222,9 +222,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * @param simulator The underlying simulator with the world and robot.
      * @param debugPath A path prefix for all the debug info.
      */
-    std::vector<State>
-    simulate (std::unique_ptr<AbstractTask> initialTask,
+    static std::vector<State>
+    reactive (std::unique_ptr<AbstractTask> initialTask,
               BaseConfigurator::TaskSimulator simulator,
+              int maxDepth,
               const std::string debugPath = "");
 
     /**
@@ -246,13 +247,6 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      */
     void setMaxTasks (int mt) { maxTasks = mt; }
 
-    /**
-     * @brief Set the Max Deph of the recursive simultions
-     * 
-     * @param _max The max depth.
-     */
-    void setMaxDepth (int _max) { maxDepth = _max; }
-
   protected:
     /**
      * @brief Event: the current task has signalled that it's terminated.
@@ -265,15 +259,14 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     /**
      * @brief Export the sequence of states to a .dot file for dataviz.
      */
-    void exportStateTreeToDot (const std::vector<State> &root,
+    static void exportStateTreeToDot (const std::vector<State> &root,
                                const std::string &filename);
 
   private:
-    void writeStateDot (const std::vector<State> &root, std::ofstream &out);
-    std::string formatLabel (const State &node);
+    static void writeStateDot (const std::vector<State> &root, std::ofstream &out);
+    static std::string formatLabel (const State &node);
 
   private:
     int maxTasks = 0xfffffff;
     int nTasks = 1;
-    int maxDepth = 5;
 };

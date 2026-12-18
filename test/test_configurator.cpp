@@ -59,6 +59,7 @@ void plan2avoid_obstacle_drive_to_target (std::string topic)
 {
     const float target_angle = 0.41;
     const float target_distance = 1.3;
+    const int maxDepth = 5;
 
     bratlogger.start ("/tmp", topic);
     printf ("->>> Planning configurator test:\n");
@@ -73,19 +74,17 @@ void plan2avoid_obstacle_drive_to_target (std::string topic)
         std::format ("/tmp/{}_bodies.tsv", topic).c_str ());
     BaseConfigurator::TaskSimulator simulator (world);
     simulator.setTarget (target_distance, target_angle);
-    AvoidancePlanningConfigurator configurator;
     auto task = std::make_unique<Waiting4TargetTask> ();
     task->registerMotorEvent (
         [&] (const float, const float) { printf ("."); });
-    configurator.setMaxDepth (10);
     auto start = std::chrono::steady_clock::now ();
-    auto states = configurator.simulate (std::move (task), simulator,
-                                         "/tmp/tree_" + topic);
+    auto states = AvoidancePlanningConfigurator::reactive (
+        std::move (task), simulator, maxDepth, "/tmp/tree_" + topic);
     auto end = std::chrono::steady_clock::now ();
     std::chrono::duration<double> elapsed = end - start;
     std::cout << std::format ("\nBuilding the tree of states took {} sec.\n",
                               elapsed.count ());
-    configurator.exportStateTreeToDot (states, "/tmp/tree_" + topic + ".dot");
+    AvoidancePlanningConfigurator::exportStateTreeToDot (states, "/tmp/tree_" + topic + ".dot");
     printf ("\n");
 }
 

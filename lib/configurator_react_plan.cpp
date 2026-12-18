@@ -1,9 +1,10 @@
 #include "configurator_react_plan.h"
 
 std::vector<AvoidancePlanningConfigurator::State>
-AvoidancePlanningConfigurator::simulate (
+AvoidancePlanningConfigurator::reactive (
     std::unique_ptr<AbstractTask> initialTask,
-    BaseConfigurator::TaskSimulator simulator, const std::string debugPath)
+    BaseConfigurator::TaskSimulator simulator, int maxDepth,
+    const std::string debugPath)
 {
     bratlogger.log ("AvoidancePlanningConfigurator: sim.");
     std::vector<State> states;
