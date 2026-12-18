@@ -94,17 +94,23 @@ class TDTargetTask : public AbstractTask
 
         bratlogger.logVariable ("distancePred", distancePredictor.predict ());
 
-        // fixme: all the AI is happening here
-
-        BaseConfigurator::TaskSimulator simulator (world);
-        auto task = std::make_unique<Waiting4TargetTask> ();
-        auto states = AvoidancePlanningConfigurator::simulate (std::move (task), simulator, "/tmp/tree_");
-
         // Do we need to terminate the task?
         CloseObjectDetector nearbyBody (NEARBY_OBSTACLE_DETECTION_RADIUS,
                                         NEARBY_MAX_OBSTACLE_DETECTION_ANGLE);
 
         threats = nearbyBody.detect (world, robot);
+
+        bool crash = false;
+        // fixme: add sim coordinates here!
+        torch::Tensor obs_t = torch::tensor ({ { { 0.80f, 0.25f } } });
+        torch::Tensor state
+            = torch::tensor ({ { getangularVelocity (), getLinearSpeed (),
+                                 threats.nLeft, threats.nRight } });
+
+        float steer = online_avoider.on_lidar_clusters_callback (obs_t, state,
+                                                                 crash, false);
+
+        setAngularVelocity(steer);
 
         if (threats.hasThreats () > 0)
         {
@@ -216,7 +222,7 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * @param simulator The underlying simulator with the world and robot.
      * @param debugPath A path prefix for all the debug info.
      */
-    static std::vector<State>
+    std::vector<State>
     simulate (std::unique_ptr<AbstractTask> initialTask,
               BaseConfigurator::TaskSimulator simulator,
               const std::string debugPath = "");
