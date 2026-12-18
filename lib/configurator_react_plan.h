@@ -3,147 +3,189 @@
 #include "configurator.h"
 #include "tdlambda.h"
 
+class AvoidancePlanningConfigurator;
+
 /**
- * @brief Task which is driving away from an obstacle either to the left or right.
+ * @brief Task which is driving towards a target.
  */
-class TDAvoidTask : public AbstractTask
+class TDTargetTask : public AbstractTask
 {
   public:
     virtual const std::string getTaskName () const override
     {
-        return "TDAvoidTask";
+        return "TargetTask";
     }
 
     /**
-     * @brief Number of LIDAR/World callbacks till we decide we are really out of the woods.
+     * @brief Default constructor with default values.
      */
-    int minLidarAvoidSamples = MIN_LIDAR_AVOID_SAMPLES;
+    TDTargetTask () = default;
 
     /**
-     * @brief Direction of the avoidance behaviour: to the left or right.
-     * This also implies where the obstacles are. For avoiding to the left
-     * it avoids till there is nothing on the right (given distance and angle)
-     * and vice versa.
+     * @brief Constructor receiving info from previous task.
      */
-    enum AvoidDirecton
-    {
-        LEFT,
-        RIGHT
-    };
-
-    /**
-     * @brief Distance from which obstacles are detected in the LIDAR input (=world).
-     * Default value defined in const.h in meter.
-     */
-    const float obstacleDetectionRadius;
-
-    /**
-     * @brief Viewing angle at which obstacles are detected.
-     * Default value defined in const. h in rad.
-     */
-    const float maxObstacleDetectionAngle;
-
-    /**
-     * @brief Avoid task constructor with the direction (left or right).
-     * @param ad Sets the avoidance direction either to the left or right.
-     * @param _obstacleDetectionRadius The detection radius for obstacle detection.
-     * @param _obstacleDetectionAngle The max detection angle +/- in rad.
-     * This forces the robot to either veer to the left or right.
-     */
-    TDAvoidTask (const AvoidDirecton ad,
-                 const float _obstacleDetectionRadius
-                 = NEARBY_OBSTACLE_AVOIDANCE_RADIUS,
-                 const float _maxObstacleDetectionAngle
-                 = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)
-        : AbstractTask (), obstacleDetectionRadius (_obstacleDetectionRadius),
-          maxObstacleDetectionAngle (_maxObstacleDetectionAngle),
-          avoidDirection (ad)
+    TDTargetTask (const std::shared_ptr<AbstractTask> at) : AbstractTask (at)
     {
     }
 
-    /**
-     * @brief Avoid task constructor absorbing all variables from its predecessor.
-      * This takes the previous task and copis over all parameters.
-      * @param a Sets the parameters of this task from the previous task.
-      * @param _obstacleDetectionRadius The detection radius for obstacle detection.
-      * @param _maxObstacleDetectionAngle The max detection angle +/- in rad.
-      * @param ad The direction the robot should be avoiding the obstacle: left or right.
+    /** 
+     * @brief Steering gain turning the target angle into a steering angle.
+     * Default is defined in const.h.
      */
-    TDAvoidTask (std::shared_ptr<AbstractTask> a, AvoidDirecton ad,
-                 const float _obstacleDetectionRadius
-                 = NEARBY_OBSTACLE_AVOIDANCE_RADIUS,
-                 const float _maxObstacleDetectionAngle
-                 = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)
-        : AbstractTask (a), obstacleDetectionRadius (_obstacleDetectionRadius),
-          maxObstacleDetectionAngle (_maxObstacleDetectionAngle),
-          avoidDirection (ad)
+    float targetSteeringGain = TARGET_STEERING_GAIN;
+
+    /**
+     * @brief Event: called when the task is starting. 
+     * We set the linear speed to the default speed defined in const.h
+     */
+    virtual void onStart () override
     {
+        setLinearSpeed (LINEAR_SPEED_DEFAULT);
+        bratlogger.log ("onStart: TargetTask");
     }
 
     /**
-     * @brief No default constructor as we need to set the direction at least.
-     * Doesn't make sense with a default constructor so deleting it.
+     * @brief Event checks if we have arrived or need to continue targeting.
+     * @param r The distance from the target (that's just a rough estimate).
+     * @param phi The direction of the target (should be precise).
+     * @param targetIndex No used yet. Ignore.
      */
-    TDAvoidTask () = delete;
+    virtual void onTargetDetected (const float r, const float phi,
+                                   const int index = 0) override
+    {
+        targetTracker->onTargetDetected (phi);
+        distancePredictor.update (r);
+        targetDistance = r;
+        bratlogger.logVariable ("targetDistance", r);
+        logTargetAngle ();
+        targetAngle2MotorAngularVelocity ();
+    }
 
     /**
-     * @brief Event: Called when the task is starting.
-     * Sets the default speed based on const.h.
+     * @brief Event: new robot rotation info.
+     * Task needs to take into account the new gyro readings
      */
-    virtual void onStart () override { bratlogger.log ("onStart: AvoidTask"); }
+    virtual void onGyroTurn (const float dphi) override
+    {
+        // We correct the target angle with the robot rotation.
+        targetTracker->onGyroTurn (dphi);
+        // loging how that was corrected
+        logTargetAngle ();
+        if (!getTargetAngle ())
+        {
+            bratlogger.log (
+                "BUG: We are in the TargetTask but we have no target angle.");
+        }
+        // We generate a new motor event based on the new target angle.
+        targetAngle2MotorAngularVelocity ();
+    }
 
     /**
-     * @brief Event: Called with a fresh LIDAR scan as World and the robot in it for simulation.
-     * In this event the avoidance behaviour is generated. As long as there is an obstacle
-     * detected turn to the left or right.
+     * @brief Event: New LIDAR scan.
+     * We need to check if we are crashing into an obstacle and to terminate
+     * the task!
      * @param world The box2d World generated from the LIDAR scan.
      * @param robot The location of the robot in the world.
      */
-    virtual void onLIDARworld (const std::shared_ptr<b2World> world,
-                               const Robot &robot) override
+    void onLIDARworld (const std::shared_ptr<b2World> world,
+                       const Robot &robot) override
     {
-        bool crash = false;
-        float x_dist = 0;
-        float y_dist = 0;
-        std::vector<Cluster2D> obs = { { x_dist, y_dist } };
-        torch::Tensor obs_t = torch::tensor ({ { { x_dist, 0.20f } } });
-        // State: [heading_error_rad, current_speed, goal_dx (+forward), goal_dy (+left)]
-        torch::Tensor state = torch::tensor (
-            { { 0.0f, 0.5f, 2.0f, 0.0f } }); // Goal 2m straight ahead
-        float steer = online_avoider.on_lidar_clusters_callback (
-            obs, obs_t, state, 0.0f, 0.5f, crash, false);
+        targetTracker->onLIDARworld (world, robot);
+
+        bratlogger.logVariable ("distancePred", distancePredictor.predict ());
+
+        // fixme: all the AI is happening here
+
+        BaseConfigurator::TaskSimulator simulator (world);
+        auto task = std::make_unique<Waiting4TargetTask> ();
+        auto states = AvoidancePlanningConfigurator::simulate (std::move (task), simulator, "/tmp/tree_");
+
+        // Do we need to terminate the task?
+        CloseObjectDetector nearbyBody (NEARBY_OBSTACLE_DETECTION_RADIUS,
+                                        NEARBY_MAX_OBSTACLE_DETECTION_ANGLE);
+
+        threats = nearbyBody.detect (world, robot);
+
+        if (threats.hasThreats () > 0)
+        {
+            if (terminatedEvent)
+            {
+                auto d = distancePredictor.predict ();
+                if (d)
+                {
+                    if (d.value () < targetArrivedDistance)
+                    {
+
+                        bratlogger.log (
+                            "onTargetDetected in TargetTask: We have "
+                            "arrived. r=%f < %f",
+                            d.value (), targetArrivedDistance);
+                        if (terminatedEvent)
+                        {
+                            TerminationMessage tm (
+                                TerminationMessage::TargetReached,
+                                shared_from_this ());
+                            terminatedEvent (tm);
+                        }
+                        return;
+                    }
+                }
+                bratlogger.log (
+                    "Task terminating because of obstacle: l=%d, r=%d",
+                    threats.nLeft, threats.nRight);
+                TerminationMessage tm (TerminationMessage::ObstacleDetected,
+                                       shared_from_this ());
+                // We also need to transmit the world it has happened to allow for
+                // simulations in it.
+                terminatedEvent (tm);
+            }
+        }
     }
 
+  private:
     /**
-     * @brief gyroEvent allowing to update the target angle.
-     * Most likely the camera can't see the target so
-     * we correct the target angle with the gyro readings.
-     * @param dphi The rotation of the robot in rad.
+     * @brief Adjusts steering angle that we drive towards the target.
+     * Closing the loop: a simple proportional controller translating the
+     * angle toewards the target to the angular velocity.
      */
-    void onGyroTurn (const float dphi) override
+    void targetAngle2MotorAngularVelocity ()
     {
-        targetTracker->onGyroTurn (dphi);
-        logTargetAngle ();
+        if (!targetTracker->getAngle ())
+            return;
+        setAngularVelocity (targetTracker->getAngle ().value ()
+                            * targetSteeringGain);
+        bratlogger.logVariable ("angularVelocity", angularVelocity);
     }
 
     /**
-    * @brief Event: new target distance and angle.
-    * Since we are avoiding the target direction and distance is just
-    * recorded but not acted upon.
-    * @param r The distance from the target (that's just a rough estimate).
-    * @param phi The direction of the target (should be precise).
-    * @param targetIndex No used yet. Ignore.
-    */
-    void onTargetDetected (const float r, const float phi, const int) override
+     * Predictor for the distance of the target.
+     */
+    class DistancePredictor
     {
-        targetDistance = r;
-        targetTracker->onTargetDetected (phi);
-        logTargetAngle ();
-    }
+      public:
+        using Clock = std::chrono::high_resolution_clock;
+        using TimePoint = std::chrono::time_point<Clock>;
 
-  protected:
-    int nSamplesWithoutThreat = 0;
-    const AvoidDirecton avoidDirection;
+        DistancePredictor (const double _alpha = 0.85,
+                           const double _beta = 0.05)
+            : alpha (_alpha), beta (_beta)
+        {
+        }
+
+        // Feed a new distance measurement.
+        void update (const float distance);
+
+        std::optional<float> predict () const;
+
+        const float alpha;
+        const float beta;
+
+        std::optional<float> position;
+        std::optional<float> velocity = 0;
+        TimePoint lastTime;
+    };
+
+    DistancePredictor distancePredictor;
     rl_avoider::RLObstacleAvoider online_avoider;
 };
 
@@ -174,9 +216,10 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
      * @param simulator The underlying simulator with the world and robot.
      * @param debugPath A path prefix for all the debug info.
      */
-    std::vector<State> simulate (std::unique_ptr<AbstractTask> initialTask,
-                                 BaseConfigurator::TaskSimulator simulator,
-                                 const std::string debugPath = "");
+    static std::vector<State>
+    simulate (std::unique_ptr<AbstractTask> initialTask,
+              BaseConfigurator::TaskSimulator simulator,
+              const std::string debugPath = "");
 
     /**
      * @brief Turns termination reason into a task.
