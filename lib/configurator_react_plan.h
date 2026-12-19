@@ -1,9 +1,11 @@
 #pragma once
 
 #include "configurator.h"
+#include "task.h"
 #include "tdlambda.h"
-
-class AvoidancePlanningConfigurator;
+#include <box2d/b2_math.h>
+#include <cstddef>
+#include <vector>
 
 /**
  * @brief Task which is driving towards a target.
@@ -81,6 +83,17 @@ class TDTargetTask : public AbstractTask
     }
 
     /**
+     * @brief Simulates the next steps ahead by using the reactive approach.
+     * @param initialTask The initial task to simulate.
+     * @param simulator The underlying simulator with the world and robot.
+     * @param debugPath A path prefix for all the debug info.
+     */
+    static std::vector<AbstractTask::TerminationMessage>
+    reactive (std::unique_ptr<AbstractTask> initialTask,
+              BaseConfigurator::TaskSimulator simulator, int maxDepth,
+              const std::string debugPath = "");
+
+    /**
      * @brief Event: New LIDAR scan.
      * We need to check if we are crashing into an obstacle and to terminate
      * the task!
@@ -90,6 +103,8 @@ class TDTargetTask : public AbstractTask
     void onLIDARworld (const std::shared_ptr<b2World> world,
                        const Robot &robot) override
     {
+        const int maxDepth = 10;
+
         targetTracker->onLIDARworld (world, robot);
 
         bratlogger.logVariable ("distancePred", distancePredictor.predict ());
@@ -100,17 +115,49 @@ class TDTargetTask : public AbstractTask
 
         threats = nearbyBody.detect (world, robot);
 
-        bool crash = false;
-        // fixme: add sim coordinates here!
-        torch::Tensor obs_t = torch::tensor ({ { { 0.80f, 0.25f } } });
-        torch::Tensor state
-            = torch::tensor ({ { getangularVelocity (), getLinearSpeed (),
-                                 threats.nLeft, threats.nRight } });
+        if (getTargetDistance () && getTargetAngle ())
+        {
+            BaseConfigurator::TaskSimulator simulator (world);
+            simulator.setTarget (getTargetDistance ().value (),
+                                 getTargetAngle ().value ());
+            auto task = std::make_unique<Waiting4TargetTask> ();
+            task->registerMotorEvent (
+                [&] (const float, const float) { printf ("."); });
+            auto states = reactive (std::move (task), simulator, maxDepth,
+                                    "/tmp/tree_TD");
+            std::vector<b2Vec2> threatCoords;
+            for (auto &v : states)
+            {
+                auto coords
+                    = v.taskWhichSentMessage->getThreats ().threatCoords;
+                for (auto &obstaclePos : coords)
+                {
+                    b2Vec2 delta = obstaclePos - robot.getPosition ();
+                    auto r = robot;
+                    b2Vec2 localDelta
+                        = b2MulT (r.getTransform ().q, delta);
+                    threatCoords.push_back (delta);
+                }
+            }
+            bool crash = false;
+            auto obs_t = torch::zeros (
+                { 1, static_cast<long> (states.size ()), 2 }, torch::kFloat32);
+            float *c_ptr = obs_t.data_ptr<float> ();
+            for (size_t i = 0; i < states.size (); ++i)
+            {
+                c_ptr[i * 2 + 0] = threatCoords[i].x;
+                c_ptr[i * 2 + 1] = threatCoords[i].y;
+            }
 
-        float steer = online_avoider.on_lidar_clusters_callback (obs_t, state,
-                                                                 crash, false);
+            torch::Tensor state
+                = torch::tensor ({ { getangularVelocity (), getLinearSpeed (),
+                                     threats.nLeft, threats.nRight } });
 
-        setAngularVelocity(steer);
+            float steer = online_avoider.on_lidar_clusters_callback (
+                obs_t, state, crash, false);
+
+            setAngularVelocity (steer);
+        }
 
         if (threats.hasThreats () > 0)
         {
@@ -217,18 +264,6 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     };
 
     /**
-     * @brief Simulates the next steps ahead by using the reactive approach.
-     * @param initialTask The initial task to simulate.
-     * @param simulator The underlying simulator with the world and robot.
-     * @param debugPath A path prefix for all the debug info.
-     */
-    static std::vector<State>
-    reactive (std::unique_ptr<AbstractTask> initialTask,
-              BaseConfigurator::TaskSimulator simulator,
-              int maxDepth,
-              const std::string debugPath = "");
-
-    /**
      * @brief Turns termination reason into a task.
      * Translates termination reasons from the termination message into
      * a new task. It constructs that new task and returns it.
@@ -259,12 +294,16 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     /**
      * @brief Export the sequence of states to a .dot file for dataviz.
      */
-    static void exportStateTreeToDot (const std::vector<State> &root,
-                               const std::string &filename);
+    static void exportStateTreeToDot (
+        const std::vector<AbstractTask::TerminationMessage> &root,
+        const std::string &filename);
 
   private:
-    static void writeStateDot (const std::vector<State> &root, std::ofstream &out);
-    static std::string formatLabel (const State &node);
+    static void
+    writeStateDot (const std::vector<AbstractTask::TerminationMessage> &root,
+                   std::ofstream &out);
+    static std::string
+    formatLabel (const AbstractTask::TerminationMessage &node);
 
   private:
     int maxTasks = 0xfffffff;

@@ -55,7 +55,7 @@ class Robot
      * The transform contains all the info about the robot so that it can be re-created
      * at this position.
      */
-    b2Transform getTransform ()
+    const b2Transform getTransform ()
     {
         if (m_body)
             return m_body->GetTransform ();
@@ -67,7 +67,7 @@ class Robot
      * @brief Gets a list of the fixtures.
      * Can be a nullptr even if the robot body exists.
      */
-    b2Fixture *getFixtureList () const
+    const b2Fixture *getFixtureList () const
     {
         if (m_body)
             return m_body->GetFixtureList ();
@@ -78,7 +78,7 @@ class Robot
     /**
      * @brief Gets the position of the robot.
      */
-    b2Vec2 getPosition () const
+    const b2Vec2 getPosition () const
     {
         if (m_body)
             return m_body->GetPosition ();

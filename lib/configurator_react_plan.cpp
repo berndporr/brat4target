@@ -1,31 +1,32 @@
 #include "configurator_react_plan.h"
+#include "lib/task.h"
 
-std::vector<AvoidancePlanningConfigurator::State>
-AvoidancePlanningConfigurator::reactive (
+std::vector<AbstractTask::TerminationMessage>
+TDTargetTask::reactive (
     std::unique_ptr<AbstractTask> initialTask,
     BaseConfigurator::TaskSimulator simulator, int maxDepth,
     const std::string debugPath)
 {
     bratlogger.log ("AvoidancePlanningConfigurator: sim.");
-    std::vector<State> states;
+    std::vector<AbstractTask::TerminationMessage> states;
     std::unique_ptr<AbstractTask> task;
     task = std::move (initialTask);
     for (int i = 0; i < maxDepth; i++)
     {
-        State state;
+        AbstractTask::TerminationMessage state;
         std::string debugout;
         if (!debugPath.empty ())
         {
             debugout = std::format ("{}_{}.tsv", debugPath, i);
         }
-        state.terminationMessage = simulator.run (std::move (task), debugout);
+        state = simulator.run (std::move (task), debugout);
         states.push_back (state);
         bratlogger.log (
             "AvoidancePlanningConfigurator, Task: %s\n",
-            state.terminationMessage.taskWhichSentMessage->getTaskName ()
+            state.taskWhichSentMessage->getTaskName ()
                 .c_str ());
         bool terminate;
-        task = terminationMessage2task (state.terminationMessage, terminate);
+        task = AvoidancePlanningConfigurator::terminationMessage2task (state, terminate);
         if (terminate)
             break;
     }
@@ -108,7 +109,7 @@ void AvoidancePlanningConfigurator::onTaskTerminated (
 }
 
 void AvoidancePlanningConfigurator::exportStateTreeToDot (
-    const std::vector<State> &root, const std::string &filename)
+    const std::vector<AbstractTask::TerminationMessage> &root, const std::string &filename)
 {
     std::ofstream out (filename);
     if (!out.is_open ())
@@ -126,32 +127,32 @@ void AvoidancePlanningConfigurator::exportStateTreeToDot (
 }
 
 void AvoidancePlanningConfigurator::writeStateDot (
-    const std::vector<State> &root, std::ofstream &out)
+    const std::vector<AbstractTask::TerminationMessage> &root, std::ofstream &out)
 {
     for (int i = 0; i < (int)root.size (); i++)
     {
         out << std::format ("  \"{}\" [label=\"{}\", fillcolor=\"{}\"];\n", i,
                             formatLabel (root[i]),
                             AbstractTask::TerminationMessage::toColor (
-                                root[i].terminationMessage.terminationReason));
+                                root[i].terminationReason));
         if (i < ((int)root.size () - 1))
         {
             auto edgeLabel
                 = root[i + 1]
-                      .terminationMessage.taskWhichSentMessage->getTaskName ();
+                      .taskWhichSentMessage->getTaskName ();
             out << std::format ("  \"{}\" -> \"{}\" [label=\"{}\"];\n", i,
                                 i + 1, edgeLabel);
         }
     }
 }
 
-std::string AvoidancePlanningConfigurator::formatLabel (const State &node)
+std::string AvoidancePlanningConfigurator::formatLabel (const AbstractTask::TerminationMessage &node)
 {
-    auto ta = node.terminationMessage.taskWhichSentMessage->getTargetAngle ();
+    auto ta = node.taskWhichSentMessage->getTargetAngle ();
     const AbstractTask::Threats thr
-        = node.terminationMessage.taskWhichSentMessage->getThreats ();
+        = node.taskWhichSentMessage->getThreats ();
     return std::format ("{}\ntarget@{}rd,threats:l={}/r={}",
                         AbstractTask::TerminationMessage::toString (
-                            node.terminationMessage.terminationReason),
+                            node.terminationReason),
                         ta ? ta.value () : -99, thr.nLeft, thr.nRight);
 }
