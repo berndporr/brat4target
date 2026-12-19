@@ -134,19 +134,20 @@ class TDTargetTask : public AbstractTask
                 {
                     b2Vec2 delta = obstaclePos - robot.getPosition ();
                     auto r = robot;
-                    b2Vec2 localDelta
-                        = b2MulT (r.getTransform ().q, delta);
-                    threatCoords.push_back (delta);
+                    b2Vec2 localDelta = b2MulT (r.getTransform ().q, delta);
+                    threatCoords.push_back (localDelta);
                 }
             }
             bool crash = false;
             auto obs_t = torch::zeros (
                 { 1, static_cast<long> (states.size ()), 2 }, torch::kFloat32);
-            float *c_ptr = obs_t.data_ptr<float> ();
+
+            auto accessor = obs_t.accessor<float, 3> ();
+
             for (size_t i = 0; i < states.size (); ++i)
             {
-                c_ptr[i * 2 + 0] = threatCoords[i].x;
-                c_ptr[i * 2 + 1] = threatCoords[i].y;
+                accessor[0][i][0] = threatCoords[i].x;
+                accessor[0][i][1] = threatCoords[i].y;
             }
 
             torch::Tensor state
