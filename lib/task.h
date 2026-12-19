@@ -39,7 +39,7 @@ class SimpleTargetTracker : public TargetTrackerInterface
     {
         if (targetAngle)
         {
-            targetAngle = keepAngleSymmetric(targetAngle.value () - dphi);
+            targetAngle = keepAngleSymmetric (targetAngle.value () - dphi);
         }
     }
 
@@ -434,6 +434,34 @@ class AbstractTask : public std::enable_shared_from_this<AbstractTask>
         }
     }
 
+    /**
+         * Predictor for the distance of the target.
+         */
+    class DistancePredictor
+    {
+      public:
+        using Clock = std::chrono::high_resolution_clock;
+        using TimePoint = std::chrono::time_point<Clock>;
+
+        DistancePredictor (const double _alpha = 0.85,
+                           const double _beta = 0.05)
+            : alpha (_alpha), beta (_beta)
+        {
+        }
+
+        // Feed a new distance measurement.
+        void update (const float distance);
+
+        std::optional<float> predict () const;
+
+        const float alpha;
+        const float beta;
+
+        std::optional<float> position;
+        std::optional<float> velocity = 0;
+        TimePoint lastTime;
+    };
+
     float linearSpeed = 0;
     float angularVelocity = 0;
     MotorEvent motorEvent;
@@ -706,34 +734,6 @@ class TargetTask : public AbstractTask
         bratlogger.logVariable ("angularVelocity", angularVelocity);
     }
 
-    /**
-     * Predictor for the distance of the target.
-     */
-    class DistancePredictor
-    {
-      public:
-        using Clock = std::chrono::high_resolution_clock;
-        using TimePoint = std::chrono::time_point<Clock>;
-
-        DistancePredictor (const double _alpha = 0.85,
-                           const double _beta = 0.05)
-            : alpha (_alpha), beta (_beta)
-        {
-        }
-
-        // Feed a new distance measurement.
-        void update (const float distance);
-
-        std::optional<float> predict () const;
-
-        const float alpha;
-        const float beta;
-
-        std::optional<float> position;
-        std::optional<float> velocity = 0;
-        TimePoint lastTime;
-    };
-
     DistancePredictor distancePredictor;
 };
 
@@ -789,8 +789,7 @@ class AvoidTask : public AbstractTask
                = NEARBY_OBSTACLE_AVOIDANCE_RADIUS,
                const float _maxObstacleDetectionAngle
                = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)
-        : AbstractTask (),
-          obstacleDetectionRadius (_obstacleDetectionRadius),
+        : AbstractTask (), obstacleDetectionRadius (_obstacleDetectionRadius),
           maxObstacleDetectionAngle (_maxObstacleDetectionAngle),
           avoidDirection (ad)
     {
@@ -809,8 +808,7 @@ class AvoidTask : public AbstractTask
                = NEARBY_OBSTACLE_AVOIDANCE_RADIUS,
                const float _maxObstacleDetectionAngle
                = NEARBY_MAX_OBSTACLE_DETECTION_ANGLE)
-        : AbstractTask (a),
-          obstacleDetectionRadius (_obstacleDetectionRadius),
+        : AbstractTask (a), obstacleDetectionRadius (_obstacleDetectionRadius),
           maxObstacleDetectionAngle (_maxObstacleDetectionAngle),
           avoidDirection (ad)
     {

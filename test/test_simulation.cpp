@@ -5,6 +5,7 @@
 #include "worldbuilder.h"
 #include <format>
 #include <memory>
+#include "configurator_react_plan.h"
 
 constexpr float target_angle = 0.44;
 constexpr float target_distance = 0.93;
@@ -76,9 +77,33 @@ void avoid_obstacle_drive_to_target (AvoidTask::AvoidDirecton ad)
     printf ("\n");
 }
 
+void drive_to_target_td ()
+{
+    printf ("Drive to target:\n");
+    bratlogger.start ("/tmp", "sim", "drive2target.txt");
+    auto task = std::make_shared<TDTargetTask> ();
+    task->setLinearSpeed (LINEAR_SPEED_DEFAULT);
+    CoordinateContainer coords = loadLIDARdata ("lidar_scans/far_obst_culdesac_far_target_left2.tsv");
+    WorldClusterBuilder worldBuilder;
+    std::shared_ptr<b2World> world
+        = worldBuilder.buildWorld (coords, b2Transform_zero);
+    worldBuilder.exportWorldToSVG ("/tmp/test_configur_td.svg");
+    worldBuilder.bodies_dump ("/tmp/test_configur_td.tsv");
+    task->registerMotorEvent ([&] (const float l, const float r) {
+        printf ("Motor event: %f,%f\n", l, r);
+    });
+    BaseConfigurator::TaskSimulator simulator (world);
+    simulator.setTarget (target_distance, target_angle);
+    simulator.run (task, "/tmp/test_configur_td.tsv");
+    printf ("\n");
+}
+
+
+
 int main (int, char **)
 {
     drive_to_target ();
     avoid_obstacle_drive_to_target (AvoidTask::LEFT);
     avoid_obstacle_drive_to_target (AvoidTask::RIGHT);
+    drive_to_target_td();
 }

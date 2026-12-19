@@ -120,16 +120,25 @@ class TDTargetTask : public AbstractTask
             BaseConfigurator::TaskSimulator simulator (world);
             simulator.setTarget (getTargetDistance ().value (),
                                  getTargetAngle ().value ());
-            auto task = std::make_unique<Waiting4TargetTask> ();
+            auto task
+                = std::make_unique<Waiting4TargetTask> (shared_from_this ());
             task->registerMotorEvent (
                 [&] (const float, const float) { printf ("."); });
             auto states = reactive (std::move (task), simulator, maxDepth,
                                     "/tmp/tree_TD");
             std::vector<b2Vec2> threatCoords;
-            for (auto &v : states)
+            bool crash = false;
+            bool trap = false;
+            for (const auto &v : states)
             {
                 auto coords
                     = v.taskWhichSentMessage->getThreats ().threatCoords;
+                if (v.terminationReason == AbstractTask::TerminationMessage::HardCollision) {
+                    crash = true;
+                }
+                if (v.terminationReason == AbstractTask::TerminationMessage::MaxDurationExceeded) {
+                    trap = true;
+                }
                 for (auto &obstaclePos : coords)
                 {
                     b2Vec2 delta = obstaclePos - robot.getPosition ();
@@ -138,24 +147,25 @@ class TDTargetTask : public AbstractTask
                     threatCoords.push_back (localDelta);
                 }
             }
-            bool crash = false;
             auto obs_t = torch::zeros (
-                { 1, static_cast<long> (states.size ()), 2 }, torch::kFloat32);
+                { 1, static_cast<long> (threatCoords.size ()), 2 },
+                torch::kFloat32);
 
             auto accessor = obs_t.accessor<float, 3> ();
 
-            for (size_t i = 0; i < states.size (); ++i)
+            for (size_t i = 0; i < threatCoords.size (); ++i)
             {
                 accessor[0][i][0] = threatCoords[i].x;
                 accessor[0][i][1] = threatCoords[i].y;
             }
 
-            torch::Tensor state
-                = torch::tensor ({ { getangularVelocity (), getLinearSpeed (),
-                                     threats.nLeft, threats.nRight } });
+            torch::Tensor state = torch::tensor (
+                { { getangularVelocity (), getLinearSpeed (),
+                    (float)threats.nLeft, (float)threats.nRight } },
+                torch::kFloat32);
 
             float steer = online_avoider.on_lidar_clusters_callback (
-                obs_t, state, crash, false);
+                obs_t, state, (float)crash, (float)trap);
 
             setAngularVelocity (steer);
         }
@@ -210,34 +220,6 @@ class TDTargetTask : public AbstractTask
                             * targetSteeringGain);
         bratlogger.logVariable ("angularVelocity", angularVelocity);
     }
-
-    /**
-     * Predictor for the distance of the target.
-     */
-    class DistancePredictor
-    {
-      public:
-        using Clock = std::chrono::high_resolution_clock;
-        using TimePoint = std::chrono::time_point<Clock>;
-
-        DistancePredictor (const double _alpha = 0.85,
-                           const double _beta = 0.05)
-            : alpha (_alpha), beta (_beta)
-        {
-        }
-
-        // Feed a new distance measurement.
-        void update (const float distance);
-
-        std::optional<float> predict () const;
-
-        const float alpha;
-        const float beta;
-
-        std::optional<float> position;
-        std::optional<float> velocity = 0;
-        TimePoint lastTime;
-    };
 
     DistancePredictor distancePredictor;
     rl_avoider::RLObstacleAvoider online_avoider;

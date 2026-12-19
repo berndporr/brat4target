@@ -203,7 +203,7 @@ void AbstractTask::emitTwoWheeledEvent ()
     motorEvent (l, r);
 }
 
-void TargetTask::DistancePredictor::update (const float distance)
+void AbstractTask::DistancePredictor::update (const float distance)
 {
     const TimePoint timestamp = Clock::now ();
 
@@ -238,7 +238,7 @@ void TargetTask::DistancePredictor::update (const float distance)
     lastTime = timestamp;
 }
 
-std::optional<float> TargetTask::DistancePredictor::predict () const
+std::optional<float> AbstractTask::DistancePredictor::predict () const
 {
     // We don't return anything till we have both a position and velocity estimate.
     if ((!position) || (!velocity))
