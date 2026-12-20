@@ -82,7 +82,8 @@ void drive_to_target_td ()
     printf ("Drive to target TD:\n");
     bratlogger.start ("/tmp", "sim", "drive2target_td.txt");
     AvoidancePlanningConfigurator avoidancePlanningConfigurator;
-    auto task = std::make_shared<TDTargetTask> ();
+    auto task = std::make_shared<TDTargetTask> (
+        avoidancePlanningConfigurator.tdavoider);
     task->setLinearSpeed (LINEAR_SPEED_DEFAULT);
     CoordinateContainer coords
         = loadLIDARdata ("lidar_scans/far_obst_culdesac_far_target_left2.tsv");
@@ -94,8 +95,8 @@ void drive_to_target_td ()
     task->registerMotorEvent ([&] (const float l, const float r) {
         printf ("Motor event: %f,%f\n", l, r);
     });
-    avoidancePlanningConfigurator.tdavoider.updateReactive (
-        world, target_distance, target_angle);
+    avoidancePlanningConfigurator.tdavoider.update (world, target_distance,
+                                                    target_angle);
     BaseConfigurator::TaskSimulator simulator (world);
     simulator.setTarget (target_distance, target_angle);
     simulator.run (task, "/tmp/test_configur_td.tsv");

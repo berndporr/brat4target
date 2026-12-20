@@ -9,6 +9,82 @@
 #include <vector>
 
 /**
+     * @brief Simulates the next steps ahead by using the reactive approach.
+     * @param initialTask The initial task to simulate.
+     * @param simulator The underlying simulator with the world and robot.
+     * @param debugPath A path prefix for all the debug info.
+     */
+std::vector<AbstractTask::TerminationMessage>
+reactiveSim (std::shared_ptr<AbstractTask> initialTask,
+             BaseConfigurator::TaskSimulator simulator, int maxDepth,
+             const std::string debugPath = "");
+
+class TDavoider
+{
+  public:
+    void update (const std::shared_ptr<b2World> world, float target_distance,
+                 float target_angle, int maxDepth = 10)
+    {
+        BaseConfigurator::TaskSimulator simulator (world);
+        simulator.setTarget (target_distance, target_angle);
+        auto initialTask = std::make_shared<Waiting4TargetTask> ();
+        initialTask->registerMotorEvent (
+            [&] (const float, const float) { printf ("."); });
+        auto states
+            = reactiveSim (initialTask, simulator, maxDepth, "/tmp/tree_TD");
+        threatCoords.clear();
+        for (const auto &v : states)
+        {
+            auto coords = v.taskWhichSentMessage->getThreats ().threatCoords;
+            if (v.terminationReason
+                == AbstractTask::TerminationMessage::HardCollision)
+            {
+                crash = true;
+            }
+            if (v.terminationReason
+                == AbstractTask::TerminationMessage::MaxDurationExceeded)
+            {
+                trap = true;
+            }
+            for (auto &obstaclePos : coords)
+            {
+                threatCoords.push_back (obstaclePos);
+            }
+        }
+    }
+
+    float learn (float linSpeed, float angularVel,
+                 AbstractTask::Threats threats)
+    {
+        auto obs_t
+            = torch::zeros ({ 1, static_cast<long> (threatCoords.size ()), 2 },
+                            torch::kFloat32);
+
+        auto accessor = obs_t.accessor<float, 3> ();
+
+        for (size_t i = 0; i < threatCoords.size (); ++i)
+        {
+            accessor[0][i][0] = threatCoords[i].x;
+            accessor[0][i][1] = threatCoords[i].y;
+        }
+
+        torch::Tensor state
+            = torch::tensor ({ { angularVel, linSpeed, (float)threats.nLeft,
+                                 (float)threats.nRight } },
+                             torch::kFloat32);
+
+        float steer = online_avoider.on_lidar_clusters_callback (
+            obs_t, state, (float)crash, (float)trap);
+
+        return steer;
+    }
+    bool crash = false;
+    bool trap = false;
+    rl_avoider::RLObstacleAvoider online_avoider;
+    std::vector<b2Vec2> threatCoords;
+};
+
+/**
  * @brief Task which is driving towards a target.
  */
 class TDTargetTask : public AbstractTask
@@ -16,18 +92,25 @@ class TDTargetTask : public AbstractTask
   public:
     virtual const std::string getTaskName () const override
     {
-        return "TargetTask";
+        return "TDTargetTask";
     }
 
     /**
      * @brief Default constructor with default values.
      */
-    TDTargetTask () = default;
+    TDTargetTask () = delete;
 
     /**
      * @brief Constructor receiving info from previous task.
      */
-    TDTargetTask (const std::shared_ptr<AbstractTask> at) : AbstractTask (at)
+    TDTargetTask (const std::shared_ptr<AbstractTask> at,
+                  TDavoider &_tdavoider)
+        : AbstractTask (at), tdavoider (_tdavoider)
+    {
+    }
+
+    TDTargetTask (TDavoider &_tdavoider)
+        : tdavoider (_tdavoider)
     {
     }
 
@@ -103,11 +186,10 @@ class TDTargetTask : public AbstractTask
 
         threats = nearbyBody.detect (world, robot);
 
-        if (getTargetDistance () && getTargetAngle ())
-        {
-            //fixme
-            setAngularVelocity (0);
-        }
+        float angle = tdavoider.learn (getLinearSpeed (),
+                                       getangularVelocity (), threats);
+
+        setAngularVelocity (angle);
 
         if (threats.hasThreats () > 0)
         {
@@ -160,29 +242,12 @@ class TDTargetTask : public AbstractTask
         bratlogger.logVariable ("angularVelocity", angularVelocity);
     }
     DistancePredictor distancePredictor;
+    TDavoider &tdavoider;
 };
 
 class AvoidancePlanningConfigurator : public BaseConfigurator
 {
   public:
-    /**
-   * @brief Cognitive map
-   * A sequence of tasks which have terminated. It's all included in the termination message.
-   */
-    struct State
-    {
-        /**
-         * @brief Termination reason of the task.
-         * This must be set.
-         */
-        AbstractTask::TerminationMessage terminationMessage;
-
-        /**
-         * @brief Default constructor mostly for constructing the tree.
-         */
-        State () = default;
-    };
-
     /**
      * @brief Turns termination reason into a task.
      * Translates termination reasons from the termination message into
@@ -217,83 +282,6 @@ class AvoidancePlanningConfigurator : public BaseConfigurator
     static void exportStateTreeToDot (
         const std::vector<AbstractTask::TerminationMessage> &root,
         const std::string &filename);
-
-    /**
-     * @brief Simulates the next steps ahead by using the reactive approach.
-     * @param initialTask The initial task to simulate.
-     * @param simulator The underlying simulator with the world and robot.
-     * @param debugPath A path prefix for all the debug info.
-     */
-    static std::vector<AbstractTask::TerminationMessage>
-    reactive (std::shared_ptr<AbstractTask> initialTask,
-              BaseConfigurator::TaskSimulator simulator, int maxDepth,
-              const std::string debugPath = "");
-
-    class TDavoider
-    {
-      public:
-        void updateReactive (const std::shared_ptr<b2World> world,
-                             float target_distance, float target_angle,
-                             int maxDepth = 10)
-        {
-            BaseConfigurator::TaskSimulator simulator (world);
-            simulator.setTarget (target_distance, target_angle);
-            auto initialTask = std::make_shared<Waiting4TargetTask> ();
-            initialTask->registerMotorEvent (
-                [&] (const float, const float) { printf ("."); });
-            auto states = AvoidancePlanningConfigurator::reactive (
-                initialTask, simulator, maxDepth, "/tmp/tree_TD");
-            for (const auto &v : states)
-            {
-                auto coords
-                    = v.taskWhichSentMessage->getThreats ().threatCoords;
-                if (v.terminationReason
-                    == AbstractTask::TerminationMessage::HardCollision)
-                {
-                    crash = true;
-                }
-                if (v.terminationReason
-                    == AbstractTask::TerminationMessage::MaxDurationExceeded)
-                {
-                    trap = true;
-                }
-                for (auto &obstaclePos : coords)
-                {
-                    threatCoords.push_back (obstaclePos);
-                }
-            }
-        }
-
-        float process (float angularVel, float linSpeed,
-                       AbstractTask::Threats threats)
-        {
-            auto obs_t = torch::zeros (
-                { 1, static_cast<long> (threatCoords.size ()), 2 },
-                torch::kFloat32);
-
-            auto accessor = obs_t.accessor<float, 3> ();
-
-            for (size_t i = 0; i < threatCoords.size (); ++i)
-            {
-                accessor[0][i][0] = threatCoords[i].x;
-                accessor[0][i][1] = threatCoords[i].y;
-            }
-
-            torch::Tensor state = torch::tensor (
-                { { angularVel, linSpeed, (float)threats.nLeft,
-                    (float)threats.nRight } },
-                torch::kFloat32);
-
-            float steer = online_avoider.on_lidar_clusters_callback (
-                obs_t, state, (float)crash, (float)trap);
-
-            return steer;
-        }
-        bool crash = false;
-        bool trap = false;
-        rl_avoider::RLObstacleAvoider online_avoider;
-        std::vector<b2Vec2> threatCoords;
-    };
 
   public:
     TDavoider tdavoider;

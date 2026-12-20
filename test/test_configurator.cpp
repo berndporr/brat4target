@@ -78,7 +78,7 @@ void plan2avoid_obstacle_drive_to_target (std::string topic)
     task->registerMotorEvent (
         [&] (const float, const float) { printf ("."); });
     auto start = std::chrono::steady_clock::now ();
-    auto states = TDTargetTask::reactive (
+    auto states = reactiveSim (
         std::move (task), simulator, maxDepth, "/tmp/tree_" + topic);
     auto end = std::chrono::steady_clock::now ();
     std::chrono::duration<double> elapsed = end - start;
