@@ -78,13 +78,14 @@ void plan2avoid_obstacle_drive_to_target (std::string topic)
     task->registerMotorEvent (
         [&] (const float, const float) { printf ("."); });
     auto start = std::chrono::steady_clock::now ();
-    auto states = reactiveSim (
-        std::move (task), simulator, maxDepth, "/tmp/tree_" + topic);
+    auto states = reactiveSim (std::move (task), simulator, maxDepth,
+                               "/tmp/tree_" + topic);
     auto end = std::chrono::steady_clock::now ();
     std::chrono::duration<double> elapsed = end - start;
     std::cout << std::format ("\nBuilding the tree of states took {} sec.\n",
                               elapsed.count ());
-    AvoidancePlanningConfigurator::exportStateTreeToDot (states, "/tmp/tree_" + topic + ".dot");
+    AvoidancePlanningConfigurator::exportStateTreeToDot (
+        states, "/tmp/tree_" + topic + ".dot");
     printf ("\n");
 }
 

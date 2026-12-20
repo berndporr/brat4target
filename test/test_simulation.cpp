@@ -91,7 +91,6 @@ void drive_to_target_td ()
     std::shared_ptr<b2World> world
         = worldBuilder.buildWorld (coords, b2Transform_zero);
     worldBuilder.exportWorldToSVG ("/tmp/test_configur_td.svg");
-    worldBuilder.bodies_dump ("/tmp/test_configur_td.tsv");
     task->registerMotorEvent ([&] (const float l, const float r) {
         printf ("Motor event: %f,%f\n", l, r);
     });

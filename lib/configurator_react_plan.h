@@ -1,6 +1,7 @@
 #pragma once
 
 #include "configurator.h"
+#include "const.h"
 #include "task.h"
 #include "tdlambda.h"
 #include <box2d/b2_math.h>
@@ -32,7 +33,7 @@ class TDavoider
             [&] (const float, const float) { printf ("."); });
         auto states
             = reactiveSim (initialTask, simulator, maxDepth, "/tmp/tree_TD");
-        threatCoords.clear();
+        threatCoords.clear ();
         for (const auto &v : states)
         {
             auto coords = v.taskWhichSentMessage->getThreats ().threatCoords;
@@ -53,7 +54,7 @@ class TDavoider
         }
     }
 
-    float learn (float linSpeed, float angularVel,
+    float learn (float target_angle, float speed,
                  AbstractTask::Threats threats)
     {
         auto obs_t
@@ -69,7 +70,7 @@ class TDavoider
         }
 
         torch::Tensor state
-            = torch::tensor ({ { angularVel, linSpeed, (float)threats.nLeft,
+            = torch::tensor ({ { target_angle, speed, (float)threats.nLeft,
                                  (float)threats.nRight } },
                              torch::kFloat32);
 
@@ -109,10 +110,7 @@ class TDTargetTask : public AbstractTask
     {
     }
 
-    TDTargetTask (TDavoider &_tdavoider)
-        : tdavoider (_tdavoider)
-    {
-    }
+    TDTargetTask (TDavoider &_tdavoider) : tdavoider (_tdavoider) {}
 
     /** 
      * @brief Steering gain turning the target angle into a steering angle.
@@ -186,10 +184,7 @@ class TDTargetTask : public AbstractTask
 
         threats = nearbyBody.detect (world, robot);
 
-        float angle = tdavoider.learn (getLinearSpeed (),
-                                       getangularVelocity (), threats);
-
-        setAngularVelocity (angle);
+        targetAngle2MotorAngularVelocity ();
 
         if (threats.hasThreats () > 0)
         {
@@ -237,8 +232,17 @@ class TDTargetTask : public AbstractTask
     {
         if (!targetTracker->getAngle ())
             return;
-        setAngularVelocity (targetTracker->getAngle ().value ()
-                            * targetSteeringGain);
+        if (!targetDistance.value ())
+            return;
+
+        float angle
+            = tdavoider.learn (targetDistance.value (),
+                               targetTracker->getAngle ().value (), threats);
+
+        fprintf (stderr, "We have an angle: %f\n", angle);
+
+        setAngularVelocity (angle * TDTARGET_STEERING_GAIN);
+
         bratlogger.logVariable ("angularVelocity", angularVelocity);
     }
     DistancePredictor distancePredictor;
