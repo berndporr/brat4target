@@ -65,6 +65,7 @@ class TDavoider
 
         for (size_t i = 0; i < threatCoords.size (); ++i)
         {
+            // fixme: translate that to the robot's relative coordinate system
             accessor[0][i][0] = threatCoords[i].x;
             accessor[0][i][1] = threatCoords[i].y;
         }

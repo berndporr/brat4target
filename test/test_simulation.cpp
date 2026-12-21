@@ -96,9 +96,12 @@ void drive_to_target_td ()
     });
     avoidancePlanningConfigurator.tdavoider.update (world, target_distance,
                                                     target_angle);
-    BaseConfigurator::TaskSimulator simulator (world);
-    simulator.setTarget (target_distance, target_angle);
-    simulator.run (task, "/tmp/test_configur_td.tsv");
+    for (int i = 0; i < 30; i++)
+    {
+        BaseConfigurator::TaskSimulator simulator (world);
+        simulator.setTarget (target_distance, target_angle);
+        simulator.run (task, std::format ("/tmp/test_configur_td{}.tsv", i));
+    }
     printf ("\n");
 }
 
