@@ -143,7 +143,6 @@ class TDTargetTask : public AbstractTask
         targetDistance = r;
         bratlogger.logVariable ("targetDistance", r);
         logTargetAngle ();
-        targetAngle2MotorAngularVelocity ();
     }
 
     /**
@@ -161,8 +160,6 @@ class TDTargetTask : public AbstractTask
             bratlogger.log (
                 "BUG: We are in the TargetTask but we have no target angle.");
         }
-        // We generate a new motor event based on the new target angle.
-        targetAngle2MotorAngularVelocity ();
     }
 
     /**
@@ -185,7 +182,16 @@ class TDTargetTask : public AbstractTask
 
         threats = nearbyBody.detect (world, robot);
 
-        targetAngle2MotorAngularVelocity ();
+        if (targetDistance && targetTracker->getAngle ())
+        {
+            float angle = tdavoider.learn (targetDistance.value (),
+                                           targetTracker->getAngle ().value (),
+                                           threats);
+
+            fprintf (stderr, "We have an angle: %f\n", angle);
+
+            setAngularVelocity (angle * TDTARGET_STEERING_GAIN);
+        }
 
         if (threats.hasThreats () > 0)
         {
@@ -229,23 +235,23 @@ class TDTargetTask : public AbstractTask
      * Closing the loop: a simple proportional controller translating the
      * angle toewards the target to the angular velocity.
      */
-    void targetAngle2MotorAngularVelocity ()
-    {
-        if (!targetTracker->getAngle ())
-            return;
-        if (!targetDistance.value ())
-            return;
-
-        float angle
-            = tdavoider.learn (targetDistance.value (),
-                               targetTracker->getAngle ().value (), threats);
-
-        fprintf (stderr, "We have an angle: %f\n", angle);
-
-        setAngularVelocity (angle * TDTARGET_STEERING_GAIN);
-
-        bratlogger.logVariable ("angularVelocity", angularVelocity);
-    }
+    //    void targetAngle2MotorAngularVelocity ()
+    //    {
+    //        if (!targetTracker->getAngle ())
+    //            return;
+    //        if (!targetDistance.value ())
+    //            return;
+    //
+    //        float angle
+    //            = tdavoider.learn (targetDistance.value (),
+    //                               targetTracker->getAngle ().value (), threats);
+    //
+    //        fprintf (stderr, "We have an angle: %f\n", angle);
+    //
+    //        setAngularVelocity (angle * TDTARGET_STEERING_GAIN);
+    //
+    //        bratlogger.logVariable ("angularVelocity", angularVelocity);
+    //    }
     DistancePredictor distancePredictor;
     TDavoider &tdavoider;
 };
