@@ -55,7 +55,7 @@ class TDavoider
         }
     }
 
-    float learn (float target_angle, float speed,
+    float learn (float target_angle, float speed, bool arrived,
                  AbstractTask::Threats threats, const Robot &robot)
     {
         auto obs_t
@@ -79,7 +79,7 @@ class TDavoider
                              torch::kFloat32);
 
         float steer = online_avoider.on_lidar_clusters_callback (
-            obs_t, state, (float)crash, (float)trap);
+            obs_t, state, crash, trap, arrived);
 
         return steer;
     }
@@ -185,48 +185,55 @@ class TDTargetTask : public AbstractTask
 
         threats = nearbyBody.detect (world, robot);
 
+        bool arrived = false;
+        if (threats.hasThreats () > 0)
+        {
+            auto d = distancePredictor.predict ();
+            if (d)
+            {
+                if (d.value () < targetArrivedDistance)
+                {
+                    arrived = true;
+                }
+            }
+        }
+
         if (targetDistance && targetTracker->getAngle ())
         {
             float angle = tdavoider.learn (targetDistance.value (),
                                            targetTracker->getAngle ().value (),
-                                           threats, robot);
+                                           arrived, threats, robot);
 
             fprintf (stderr, "We have an angle: %f\n", angle);
 
             setAngularVelocity (angle * TDTARGET_STEERING_GAIN);
         }
 
+        if (arrived)
+        {
+            bratlogger.log ("onLIDARWorld in "
+                            "TDTargetTask: We have "
+                            "arrived. r=%f < %f",
+                            distancePredictor.predict ().value (),
+                            targetArrivedDistance);
+            if (terminatedEvent)
+            {
+                TerminationMessage tm (TerminationMessage::TargetReached,
+                                       shared_from_this ());
+                terminatedEvent (tm);
+            }
+            return;
+        }
+
         if (threats.hasThreats () > 0)
         {
             if (terminatedEvent)
             {
-                auto d = distancePredictor.predict ();
-                if (d)
-                {
-                    if (d.value () < targetArrivedDistance)
-                    {
-
-                        bratlogger.log (
-                            "onTargetDetected in TargetTask: We have "
-                            "arrived. r=%f < %f",
-                            d.value (), targetArrivedDistance);
-                        if (terminatedEvent)
-                        {
-                            TerminationMessage tm (
-                                TerminationMessage::TargetReached,
-                                shared_from_this ());
-                            terminatedEvent (tm);
-                        }
-                        return;
-                    }
-                }
-                bratlogger.log (
-                    "Task terminating because of obstacle: l=%d, r=%d",
-                    threats.nLeft, threats.nRight);
+                bratlogger.log ("Task terminating because of "
+                                "obstacle: l=%d, r=%d",
+                                threats.nLeft, threats.nRight);
                 TerminationMessage tm (TerminationMessage::ObstacleDetected,
                                        shared_from_this ());
-                // We also need to transmit the world it has happened to allow for
-                // simulations in it.
                 terminatedEvent (tm);
             }
         }

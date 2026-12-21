@@ -96,7 +96,7 @@ void drive_to_target_td ()
     });
     avoidancePlanningConfigurator.tdavoider.update (world, target_distance,
                                                     target_angle);
-    for (int i = 0; i < 500; i++)
+    for (int i = 0; i < 1000; i++)
     {
         BaseConfigurator::TaskSimulator simulator (world);
         simulator.setTarget (target_distance, target_angle);

@@ -14,9 +14,7 @@ for file in All_files:
     if d.ndim == 2:
         x = d[:,0]
         y = d[:,1]
-        
-        plt.plot(x,y, label=file)
-        plt.tight_layout()
+        plt.plot(x,y)
 
-plt.legend(loc=0)
+plt.tight_layout()
 plt.show()
