@@ -100,7 +100,11 @@ void drive_to_target_td ()
     {
         BaseConfigurator::TaskSimulator simulator (world);
         simulator.setTarget (target_distance, target_angle);
-        simulator.run (task, std::format ("/tmp/test_configur_td{}.tsv", i));
+        auto msg = simulator.run (task, std::format ("/tmp/test_configur_td{}.tsv", i));
+        if (msg.terminationReason == AbstractTask::TerminationMessage::TargetReached) {
+            printf("Target reached.\n");
+            break;
+        }
     }
     printf ("\n");
 }
