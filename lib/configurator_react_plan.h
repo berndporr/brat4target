@@ -2,6 +2,7 @@
 
 #include "configurator.h"
 #include "const.h"
+#include "lib/robot.h"
 #include "task.h"
 #include "tdlambda.h"
 #include <box2d/b2_math.h>
@@ -55,7 +56,7 @@ class TDavoider
     }
 
     float learn (float target_angle, float speed,
-                 AbstractTask::Threats threats)
+                 AbstractTask::Threats threats, const Robot &robot)
     {
         auto obs_t
             = torch::zeros ({ 1, static_cast<long> (threatCoords.size ()), 2 },
@@ -65,9 +66,11 @@ class TDavoider
 
         for (size_t i = 0; i < threatCoords.size (); ++i)
         {
-            // fixme: translate that to the robot's relative coordinate system
-            accessor[0][i][0] = threatCoords[i].x;
-            accessor[0][i][1] = threatCoords[i].y;
+            b2Vec2 delta = threatCoords[i] - robot.getPosition ();
+            auto r = robot;
+            b2Vec2 localDelta = b2MulT (r.getTransform ().q, delta);
+            accessor[0][i][0] = localDelta.x;
+            accessor[0][i][1] = localDelta.y;
         }
 
         torch::Tensor state
@@ -186,7 +189,7 @@ class TDTargetTask : public AbstractTask
         {
             float angle = tdavoider.learn (targetDistance.value (),
                                            targetTracker->getAngle ().value (),
-                                           threats);
+                                           threats, robot);
 
             fprintf (stderr, "We have an angle: %f\n", angle);
 
@@ -230,28 +233,6 @@ class TDTargetTask : public AbstractTask
     }
 
   private:
-    /**
-     * @brief Adjusts steering angle that we drive towards the target.
-     * Closing the loop: a simple proportional controller translating the
-     * angle toewards the target to the angular velocity.
-     */
-    //    void targetAngle2MotorAngularVelocity ()
-    //    {
-    //        if (!targetTracker->getAngle ())
-    //            return;
-    //        if (!targetDistance.value ())
-    //            return;
-    //
-    //        float angle
-    //            = tdavoider.learn (targetDistance.value (),
-    //                               targetTracker->getAngle ().value (), threats);
-    //
-    //        fprintf (stderr, "We have an angle: %f\n", angle);
-    //
-    //        setAngularVelocity (angle * TDTARGET_STEERING_GAIN);
-    //
-    //        bratlogger.logVariable ("angularVelocity", angularVelocity);
-    //    }
     DistancePredictor distancePredictor;
     TDavoider &tdavoider;
 };
