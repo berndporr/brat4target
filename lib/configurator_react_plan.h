@@ -30,8 +30,6 @@ class TDavoider
         BaseConfigurator::TaskSimulator simulator (world);
         simulator.setTarget (target_distance, target_angle);
         auto initialTask = std::make_shared<Waiting4TargetTask> ();
-        initialTask->registerMotorEvent (
-            [&] (const float, const float) { printf ("."); });
         auto states
             = reactiveSim (initialTask, simulator, maxDepth, "/tmp/tree_TD");
         threatCoords.clear ();
@@ -193,7 +191,9 @@ class TDTargetTask : public AbstractTask
             {
                 if (d.value () < targetArrivedDistance)
                 {
-                    arrived = true;
+                    if (getTargetAngle ())
+                        if (fabs (getTargetAngle ().value ()) < targetArrivedMaxAngle)
+                            arrived = true;
                 }
             }
         }
@@ -203,8 +203,6 @@ class TDTargetTask : public AbstractTask
             float angle = tdavoider.learn (targetDistance.value (),
                                            targetTracker->getAngle ().value (),
                                            arrived, threats, robot);
-
-            fprintf (stderr, "We have an angle: %f\n", angle);
 
             setAngularVelocity (angle * TDTARGET_STEERING_GAIN);
         }
@@ -242,6 +240,7 @@ class TDTargetTask : public AbstractTask
   private:
     DistancePredictor distancePredictor;
     TDavoider &tdavoider;
+    const float targetArrivedMaxAngle = TDTARGET_ARRIVED_MAX_ANGLE;
 };
 
 class AvoidancePlanningConfigurator : public BaseConfigurator

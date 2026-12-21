@@ -7,9 +7,6 @@
 #include <format>
 #include <memory>
 
-constexpr float target_angle = 0.44;
-constexpr float target_distance = 0.93;
-
 CoordinateContainer loadLIDARdata (const char *filename)
 {
     FILE *f = fopen (filename, "rt");
@@ -25,6 +22,9 @@ CoordinateContainer loadLIDARdata (const char *filename)
 
 void drive_to_target ()
 {
+    const float target_angle = 0.44;
+    const float target_distance = 0.93;
+
     printf ("Drive to target:\n");
     bratlogger.start ("/tmp", "sim", "drive2target.txt");
     auto task = std::make_shared<TargetTask> ();
@@ -46,6 +46,9 @@ void drive_to_target ()
 
 void avoid_obstacle_drive_to_target (AvoidTask::AvoidDirecton ad)
 {
+    const float target_angle = 0.44;
+    const float target_distance = 0.93;
+
     printf ("->>> Avoid obstacle & drive to target:\n");
     std::string prefix = "/tmp/test_configur_close_obst_far_target_sim_ad";
     auto filename
@@ -79,6 +82,9 @@ void avoid_obstacle_drive_to_target (AvoidTask::AvoidDirecton ad)
 
 void drive_to_target_td ()
 {
+    const float target_angle = 0.4;
+    const float target_distance = 1.0;
+
     printf ("Drive to target TD:\n");
     bratlogger.start ("/tmp", "sim", "drive2target_td.txt");
     AvoidancePlanningConfigurator avoidancePlanningConfigurator;
@@ -91,20 +97,30 @@ void drive_to_target_td ()
     std::shared_ptr<b2World> world
         = worldBuilder.buildWorld (coords, b2Transform_zero);
     worldBuilder.exportWorldToSVG ("/tmp/test_configur_td.svg");
-    task->registerMotorEvent ([&] (const float l, const float r) {
-        printf ("Motor event: %f,%f\n", l, r);
+    auto t0 = std::chrono::steady_clock::now ();
+    task->registerMotorEvent ([&] (const float, const float) {
+        auto t1 = std::chrono::steady_clock::now ();
+        float ms = std::chrono::duration<float, std::milli> (t1 - t0).count ();
+        printf ("%d\r", (int)(ms / 1000));
     });
     avoidancePlanningConfigurator.tdavoider.update (world, target_distance,
                                                     target_angle);
-    for (int i = 0; i < 1000; i++)
+    bratlogger.stop ();
+    for (int i = 0; i < 500; i++)
     {
+        bratlogger.start ("/tmp", "sim",
+                          std::format ("drive2target_td{}.txt", i));
         BaseConfigurator::TaskSimulator simulator (world);
         simulator.setTarget (target_distance, target_angle);
-        auto msg = simulator.run (task, std::format ("/tmp/test_configur_td{}.tsv", i));
-        if (msg.terminationReason == AbstractTask::TerminationMessage::TargetReached) {
-            printf("Target reached.\n");
+        auto msg = simulator.run (
+            task, std::format ("/tmp/sim/test_configur_td{}.tsv", i));
+        if (msg.terminationReason
+            == AbstractTask::TerminationMessage::TargetReached)
+        {
+            printf ("\nTarget reached.\n");
             break;
         }
+        bratlogger.stop ();
     }
     printf ("\n");
 }

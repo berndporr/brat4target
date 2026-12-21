@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 lidar = np.loadtxt('lidar_scans/far_obst_culdesac_far_target_left2.tsv')
 plt.plot(lidar[:,0],lidar[:,1],"x")
 
-All_files = glob('/tmp/test_configur_td*.tsv')
+All_files = glob('/tmp/sim/test_configur_td*.tsv')
 
 for file in All_files:
 
