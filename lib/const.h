@@ -52,6 +52,7 @@ static const float NEARBY_OBSTACLE_DETECTION_RADIUS
     = std::max (ROBOT_HALFLENGTH, ROBOT_HALFWIDTH) * 2.1;
 constexpr float TARGET_STEERING_GAIN = 1.5;
 static const float TARGET_ARRIVED_DISTANCE = NEARBY_OBSTACLE_DETECTION_RADIUS * 1.1; // m
+constexpr float TARGET_ARRIVED_MAX_ANGLE = 0.1;
 
 // Avoidance task
 constexpr int MIN_LIDAR_AVOID_SAMPLES = 10;

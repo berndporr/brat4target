@@ -683,28 +683,32 @@ class TargetTask : public AbstractTask
 
         threats = nearbyBody.detect (world, robot);
 
-        if (threats.hasThreats () > 0)
+        if (terminatedEvent)
         {
-            if (terminatedEvent)
+            if (threats.hasThreats () > 0)
             {
                 auto d = distancePredictor.predict ();
                 if (d)
                 {
                     if (d.value () < targetArrivedDistance)
                     {
-
-                        bratlogger.log (
-                            "onTargetDetected in TargetTask: We have "
-                            "arrived. r=%f < %f",
-                            d.value (), targetArrivedDistance);
-                        if (terminatedEvent)
-                        {
-                            TerminationMessage tm (
-                                TerminationMessage::TargetReached,
-                                shared_from_this ());
-                            terminatedEvent (tm);
-                        }
-                        return;
+                        if (getTargetAngle ())
+                            if (fabs (getTargetAngle ().value ())
+                                < TARGET_ARRIVED_MAX_ANGLE)
+                            {
+                                bratlogger.log (
+                                    "onTargetDetected in TargetTask: We have "
+                                    "arrived. r=%f < %f",
+                                    d.value (), targetArrivedDistance);
+                                if (terminatedEvent)
+                                {
+                                    TerminationMessage tm (
+                                        TerminationMessage::TargetReached,
+                                        shared_from_this ());
+                                    terminatedEvent (tm);
+                                }
+                                return;
+                            }
                     }
                 }
                 bratlogger.log (
